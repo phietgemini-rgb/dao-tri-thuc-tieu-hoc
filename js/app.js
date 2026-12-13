@@ -217,6 +217,7 @@
 
     var tabs = [
       { id: "map", icon: "🏝️", label: "Bản đồ" },
+      { id: "park", icon: "🎮", label: "Sân chơi" },
       { id: "lifeskills", icon: "🛡️", label: "Kỹ năng" },
       { id: "pets", icon: "🐾", label: "Thú cưng" },
       { id: "badges", icon: "🏅", label: "Huy hiệu" },
@@ -235,7 +236,9 @@
       btn.onclick = function () {
         window.DaoAudio.playClick();
         var nextTab = btn.getAttribute("data-nav-tab");
+        window.DaoAudio.stopSpeech();
         ui.tab = nextTab;
+        if (nextTab === "park") ui.parkFilter=0;
         if (nextTab === "map") {
           ui.mapView = "world";
           ui.selectedSubjectId = null;
@@ -774,6 +777,129 @@ var probes = [
     });
   }
 
+  // Sân chơi luyện tự do dùng chung câu hỏi nhưng không gọi completeStage.
+  function renderPark(main) {
+    var data=getData(), available={};
+    Object.values(data.grades).forEach(function(g){
+      g.subjects.forEach(function(s){
+        s.stages.forEach(function(t){available[t.id]={stage:t,sub:s,g:g};});
+      });
+    });
+    data.lifeSkills.forEach(function(s){
+      s.levels.forEach(function(t){available[t.id]={stage:t,sub:{id:"lifeskills",name:s.name,color:s.color},g:data.grades[t.grade]};});
+    });
+    var games=[
+      ["Màu sắc","Tô khinh khí cầu","Tìm ba màu cơ bản","air","g1_nt_s1:0 g3_nghe_thuat_s2:2"],
+      ["Màu sắc","Phù thủy pha màu","Rót, pha rồi tìm màu giống nhau","jars","g1_nt_s1:2 g1_nt_s3:0 g1_nt_s4:0 g2_nt_s1:1"],
+      ["Màu sắc","Hai miền sắc màu","Tách gam nóng và gam lạnh","☀️ ❄️","g2_nt_s1:0 g3_nghe_thuat_s2:1 g5_nghe_thuat_s2:1"],
+      ["Màu sắc","Cánh bướm đổi màu","Thử các cặp màu tương phản","🦋","g4_nghe_thuat_s2:0"],
+      ["Màu sắc","Nắng vàng","Học tên màu tiếng Anh","🌻","g1_ta_s2:1 g1_ta_s2:2"],
+      ["Màu sắc","Họa sĩ thiên nhiên","Ghép cảnh vật với bảng màu","🏞️","g2_nt_s1:2"],
+      ["Âm nhạc & tạo hình","Phím đàn vui","Chơi một đoạn nhạc ngắn","🎹","g1_nt_s2:0 g2_nt_s2:0 g3_nghe_thuat_s1:0 g3_nghe_thuat_s1:2 g4_nghe_thuat_s1:0 g5_nghe_thuat_s1:0"],
+      ["Âm nhạc & tạo hình","Đội trống nhí","Gõ phách và tập nghỉ","🥁","g4_nghe_thuat_s1:2 g4_nghe_thuat_s3:1 g5_nghe_thuat_s1:2"],
+      ["Âm nhạc & tạo hình","Nốt dài, nốt ngắn","Thử độ dài của từng nốt","🎼","g3_nghe_thuat_s1:1 g5_nghe_thuat_s1:1"],
+      ["Âm nhạc & tạo hình","Xưởng hoa văn","In họa tiết và dệt đối xứng","🌸","g2_nt_s3:0 g3_nghe_thuat_s3:1 g4_nghe_thuat_s3:2"],
+      ["Âm nhạc & tạo hình","Vẽ phối cảnh","Trồng cây gần và xa","🌳","g5_nghe_thuat_s2:2"],
+      ["Toán","Đồng hồ của em","Đọc kim và đặt giờ","🕣","g1_toan_s4:0 g2_toan_s4:0 g2_toan_s4:1 g3_toan_s2:1"],
+      ["Toán","Thỏ hái táo","Thu hoạch và đếm quả","🍎","g1_toan_s1:0"],
+      ["Toán","Cắt giấy màu","Chia dải giấy và tô phân số","✂️","g4_toan_s3:0 g4_toan_s4:0"],
+      ["Toán","Thám tử hình học","Khám phá cạnh và kích thước","📐","g1_toan_s2:1 g5_toan_s3:0 g5_toan_s4:0"],
+      ["Ngôn ngữ & đời sống","Nối âm đầu","Tìm tranh cho b, m, c, đ","🔤","g1_tv_s1:0"],
+      ["Ngôn ngữ & đời sống","Chào buổi sáng","Ghép lời chào cô giáo","🌤️","g1_ta_s1:0"],
+      ["Ngôn ngữ & đời sống","Phố nhỏ","Thắp đèn và ghép biển báo","🚦","kns_giao_thong_g1:0 kns_giao_thong_g3:0 kns_giao_thong_g3:1"],
+      ["Ngôn ngữ & đời sống","Đèn cảm xúc","Tập dừng, nghĩ và hành động","💛","kns_cam_xuc_ung_xu_g3:0"],
+      ["Ngôn ngữ & đời sống","Trạm xanh","Đưa rác về đúng thùng","♻️","g1_hdtn_s3:0"]
+    ];
+    function lessons(game){
+      return game[4].split(" ").map(function(ref){
+        var parts=ref.split(":"),item=available[parts[0]];
+        if(item && item.stage.questions[parts[1]])return {info:item,q:item.stage.questions[parts[1]]};
+      }).filter(Boolean);
+    }
+    var categories=["Tất cả"].concat(Array.from(new Set(games.map(function(g){return g[0];}))));
+    var filter=ui.parkFilter || 0;
+    main.innerHTML='<section class="park"><header class="park-hero"><div><h1>Sân chơi khám phá</h1>'+
+      '<p>Chơi thử theo sở thích. Điểm và lộ trình của em vẫn được giữ nguyên.</p>'+
+      '<button class="btn" id="artist">🎨 Tô tranh tự do</button></div>'+window.DaoGameEngine.balloon()+'</header>'+
+      '<div class="park-tabs">'+categories.map(function(name,i){return '<button class="btn" data-area="'+i+'" aria-pressed="'+(filter===i)+'">'+name+'</button>';}).join("")+'</div>'+
+      '<div class="park-cards">'+games.map(function(g,i){
+        var set=lessons(g);
+        if(!set.length || filter && g[0]!==categories[filter])return "";
+        var art=g[3]==="air"?window.DaoGameEngine.balloon():g[3]==="jars"?["Đỏ","Vàng","Xanh lam"].map(window.DaoGameEngine.paintJar).join(""):g[3];
+        return '<button type="button" data-park="'+i+'"><span class="park-icon" aria-hidden="true">'+art+'</span><strong>'+g[1]+'</strong><span>'+g[2]+'</span><small>'+set.length+' thử thách　▶</small></button>';
+      }).join("")+'</div></section>';
+    main.querySelector("#artist").onclick=function(){openStudio(main);};
+    main.querySelectorAll("[data-area]").forEach(function(b){b.onclick=function(){
+      ui.parkFilter=Number(b.dataset.area); renderPark(main);
+    };});
+    main.querySelectorAll("[data-park]").forEach(function(b){b.onclick=function(){
+      var game=games[Number(b.dataset.park)],set=lessons(game),prevY=window.scrollY;
+      ui.isPlaying=true;renderTopBar();renderBottomNav();window.scrollTo(0,0);
+      function leave(){ui.isPlaying=false;render();window.scrollTo(0,prevY);}
+      function play(index){
+        var item=set[index],sub=item.info.sub,g=item.info.g;
+        window.DaoGameEngine.startStage({
+          container:main,gradeId:g.id,title:game[1]+" · "+(index+1)+"/"+set.length,subjectId:sub.id,
+          subjectName:sub.name,mascot:g.mascot,mascotName:g.mascotName,themeColor:sub.color,
+          questions:[item.q],practice:true,practiceIndex:index,practiceCount:set.length,onExit:leave,
+          onAdvance:function(){if(index+1<set.length)play(index+1);else leave();},
+          lastPractice:index+1===set.length
+        });
+      }
+      play(0);
+    };});
+  }
+
+  function openStudio(main){
+    var colors=["Đỏ","Cam","Vàng","Xanh lá","Xanh ngọc","Xanh lam","Tím","Hồng","Nâu","Trắng"];
+    var pieces=[
+      ["Bầu trời","M0 0H600V320H0Z"],["Mặt trời","M537 61a37 37 0 1 1-74 0a37 37 0 1 1 74 0"],
+      ["Mây trái","M32 91Q7 60 55 55Q81 6 111 53Q162 46 142 91Z"],["Mây phải","M323 83Q293 50 345 48Q371 5 395 47Q438 48 425 83Z"],
+      ["Núi xa","M0 184L130 104L256 195L417 111L600 202V300H0Z"],
+      ["Biển","M0 208Q120 183 252 205T600 191V320H0Z"],
+      ["Đảo","M0 224Q120 170 260 247Q287 274 0 284Z"],
+      ["Thân cây","M90 224Q107 177 83 137L99 132Q130 183 113 225Z"],
+      ["Lá cây","M90 140Q43 154 23 177Q19 118 72 121Q83 72 103 117Q165 84 157 150Q123 130 105 142Q160 146 158 189Q112 176 90 140Z"],
+      ["Thuyền","M345 237H526L492 277H378Z"],
+      ["Buồm lớn","M430 114V222H336Z"],["Buồm nhỏ","M446 144V222H514Z"],
+      ["Khinh khí cầu","M201 110C116 5 324 -12 249 110L237 131H213Z"],
+      ["Sọc bóng","M223 26Q186 47 220 130H232Q258 48 223 26Z"],
+      ["Giỏ mây","M204 145H246L241 169H210Z"]
+    ];
+    var undo=[],chosen=0;
+    main.innerHTML='<section class="park paint-book"><button class="btn btn-soft" id="studio-back">← Sân chơi</button><h1>Đảo trong mơ</h1>'+
+      '<p>Chọn màu rồi chạm từng vùng tranh. Em có thể tô lại bao nhiêu lần cũng được.</p>'+
+      '<svg class="canvas-kids" viewBox="0 0 600 320" stroke="#224566" stroke-width="3" stroke-linejoin="round">'+
+      pieces.map(function(item,i){return '<path role="button" tabindex="0" aria-label="'+item[0]+'" data-patch="'+i+'" fill="#fffdf6" d="'+item[1]+'"/>';}).join("")+
+      '<path fill="none" pointer-events="none" d="M213 132L216 144M237 132L234 144M26 300q18 8 36 0t36 0M300 288q18 8 36 0t36 0M487 294q18 8 36 0t36 0M167 227q16 6 32 0"/></svg>'+
+      '<div class="book-row">'+colors.map(function(n,i){return '<button data-brush="'+i+'" aria-pressed="'+(!i)+'">'+window.DaoGameEngine.paintJar(n)+n+'</button>';}).join("")+'</div>'+
+      '<div class="paint-foot"><button id="back-color" class="btn btn-soft" disabled>↶ Hoàn tác</button><output></output></div></section>';
+    window.scrollTo(0,0);
+    var back=main.querySelector("#back-color"), patches=main.querySelectorAll("[data-patch]"), brushes=main.querySelectorAll("[data-brush]");
+    function update(){
+      back.disabled=!undo.length;
+      var count=Array.from(patches).filter(function(el){return el.getAttribute("fill")!=="#fffdf6";}).length;
+      main.querySelector("output").textContent=count===patches.length?"🌟 Tranh đã đủ màu!":count+"/"+patches.length+" vùng";
+    }
+    main.querySelector("#studio-back").onclick=function(){renderPark(main);window.scrollTo(0,0);};
+    brushes.forEach(function(b,i){b.onclick=function(){
+      window.DaoAudio.sayPiece(colors[i], "nghe_thuat");
+      chosen=i;brushes.forEach(function(other,j){other.setAttribute("aria-pressed",String(j===i));});
+    };});
+    patches.forEach(function(el){
+      function apply(){
+        var before=el.getAttribute("fill"), after=window.DaoGameEngine.paintInk(colors[chosen]);
+        if(before===after)return;
+        undo.push([el,before]);el.setAttribute("fill",after);update();
+      }
+      el.onclick=apply;
+      el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();apply();}};
+    });
+    back.onclick=function(){var prior=undo.pop();if(prior)prior[0].setAttribute("fill",prior[1]);update();};
+    update();
+  }
+
+
   function renderMapTab(main) {
     if (ui.mapView === "subject") {
       renderSubjectStagesView(main);
@@ -940,12 +1066,13 @@ var probes = [
           }
           card.classList.add("reef-open");
           card.textContent = q.pairs[card.dataset.pair][card.dataset.side];
+          if (/màu/i.test(q.prompt) && card.dataset.side==="right") card.insertAdjacentHTML("afterbegin",window.DaoGameEngine.samplesFor(card.textContent));
           if (!selected) { selected = card; say("Tìm bạn ở cột bên kia!"); return; }
           if (selected.dataset.pair === card.dataset.pair) {
             found++;
             [card,selected].forEach(function (el) {
               el.disabled = true;
-              el.textContent = "✓ " + el.textContent;
+              el.prepend("✓ ");
             });
             selected = null;
             say("Đúng rồi! Tìm tiếp nào.");
@@ -1581,13 +1708,13 @@ var probes = [
       '<div class="voice-ai-box">' +
       '<div class="voice-ai-head">' +
       '<div class="setting-title">🎙️ Giọng đọc AI Tự Nhiên (Neural AI)</div>' +
-      '<div class="setting-desc">Giọng đọc truyền cảm chuẩn sư phạm, tự động phân vai giáo viên Việt/Anh và Bác Cú Thông Thái.</div>' +
+      '<div class="setting-desc">Bé nghe các bản ghi giọng AI tiếng Việt và tiếng Anh. Chọn giọng, chỉnh tốc độ rồi bấm nghe thử.</div>' +
       "</div>" +
       '<div class="voice-preset-grid">' +
       [
-        { id: "auto", icon: "🎭", name: "Phân vai AI thông minh", desc: "Tự động chọn Cô Hoài My, Bác Cú Nam Minh, Cô Ava & Chú Andrew theo môn học" },
-        { id: "female", icon: "👩", name: "Giọng Nữ (Cô Hoài My & Cô Ava)", desc: "Giọng cô giáo truyền cảm, nhẹ nhàng xuyên suốt mọi bài học" },
-        { id: "male", icon: "👨", name: "Giọng Nam (Bác Cú Nam Minh & Chú Andrew)", desc: "Giọng thầy giáo ấm áp, rõ ràng cho mọi chặng thử thách" }
+        { id: "auto", icon: "🎭", name: "Phân vai AI thông minh", desc: "Tự chọn giọng theo môn học. Chạm vào thẻ âm, dấu hoặc hũ màu để nghe." },
+        { id: "female", icon: "👩", name: "Giọng nữ · Cô giáo và cô Ava", desc: "Giọng cô giáo truyền cảm, nhẹ nhàng xuyên suốt mọi bài học" },
+        { id: "male", icon: "👨", name: "Giọng nam · Điềm Đạm và chú Andrew", desc: "Giọng thầy giáo ấm áp, rõ ràng cho mọi chặng thử thách" }
       ].map(function (vp) {
         var active = (st.voicePreset || "auto") === vp.id;
         return '<button type="button" class="voice-preset-card' + (active ? " is-active" : "") + '" data-voice-preset="' + vp.id + '">' +
@@ -1688,6 +1815,7 @@ var probes = [
       btn.onclick = function () {
         window.DaoAudio.playClick();
         var preset = btn.getAttribute("data-voice-preset");
+        window.DaoAudio.stopSpeech();
         window.DaoState.setVoicePreset(preset);
         showToast("Đã chọn chế độ giọng AI mới 🎙️");
         render();
@@ -1697,6 +1825,7 @@ var probes = [
       btn.onclick = function () {
         window.DaoAudio.playClick();
         var spd = parseFloat(btn.getAttribute("data-voice-speed"));
+        window.DaoAudio.stopSpeech();
         window.DaoState.setVoiceSpeed(spd);
         showToast("Đã chỉnh tốc độ đọc " + spd + "x ⏱️");
         render();
@@ -1808,6 +1937,9 @@ var probes = [
     }
 
     switch (ui.tab) {
+      case "park":
+        renderPark(main);
+        break;
       case "personal":
         renderPersonal(main);
         break;
@@ -1848,15 +1980,19 @@ var probes = [
     startStudyTimer();
   }
 
+  window.addEventListener("dao-voice-error", function () {
+    showToast("Chưa nghe được lời đọc. Con bấm loa để thử lại nhé!");
+  });
   document.addEventListener("DOMContentLoaded", function () {
     if (window.DaoAudio && typeof window.DaoAudio.onSpeechStateChange === "function") {
       window.DaoAudio.onSpeechStateChange(function (speaking) {
         var pqBtn = document.getElementById("btn-pq-speak");
         if (!pqBtn) return;
         pqBtn.classList.toggle("is-speaking", Boolean(speaking));
+        pqBtn.setAttribute("aria-label", speaking ? "Dừng đọc" : "Đọc câu hỏi");
         var lbl = pqBtn.querySelector(".btn-speak-label");
         if (lbl) {
-          lbl.textContent = speaking ? "Đang đọc..." : "Đọc câu hỏi";
+          lbl.textContent = speaking ? "Dừng đọc" : "Đọc câu hỏi";
         }
       });
     }

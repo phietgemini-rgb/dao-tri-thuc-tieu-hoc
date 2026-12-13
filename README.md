@@ -22,3 +22,11 @@
    ```
 3. Trên GitHub, vào **Settings → Pages → Source**, chọn **GitHub Actions** (đã có sẵn cấu hình `.github/workflows/deploy-pages.yml`). Sau khoảng 1 phút, ứng dụng sẵn sàng tại:
    `https://<ten-tai-khoan>.github.io/dao-tri-thuc-tieu-hoc/`
+
+## Giọng đọc và thẻ tương tác
+
+Giọng nam tiếng Việt được tổng hợp tại máy bằng [Piper Điềm Đạm](https://huggingface.co/vnhellboy/vietnamese-piper-voices). Các đoạn nữ bổ sung dùng [VAIS 1000](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium), dựa trên [kho tiếng Việt VAIS 1000](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus) theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Các đoạn đọc mới được chuyển số, phép tính và đơn vị thành lời, cân âm lượng và nén MP3. Ứng dụng chỉ phát tệp có sẵn và không cần gửi câu hỏi hoặc thông tin học sinh tới dịch vụ tạo giọng.
+
+Trong Góc phụ huynh, chọn phân vai tự động, giọng nữ hoặc giọng nam và dùng hai nút nghe thử. Trong bài ghép âm, chạm vào thẻ để nghe âm hoặc tiếng. Trong bài màu sắc, chạm hũ màu để nghe tên. Khi tắt âm thanh, các thẻ sẽ im lặng. Nút loa cho phép chủ động nghe lại lời đọc.
+
+Bảng giọng đọc giữ nguyên mã nhận diện câu hỏi. Giá trị 1 dùng tệp trùng mã. Giá trị chuỗi chỉ tệp đọc thay thế, chẳng hạn phần đọc thêm phép tính. Mục cues liên kết nhãn thẻ với âm đọc ngắn. Các tệp gốc được giữ lại.

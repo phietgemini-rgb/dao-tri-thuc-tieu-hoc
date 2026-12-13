@@ -55,6 +55,7 @@
     var startAt = ctx.currentTime + (delay || 0);
     var osc = ctx.createOscillator();
     var gain = ctx.createGain();
+    if (speakingState) gainVal = (gainVal || 0.14) * 0.32;
     osc.type = type || "sine";
     osc.frequency.setValueAtTime(freqStart, startAt);
     if (freqEnd && freqEnd !== freqStart) {
@@ -189,22 +190,6 @@
     return "female";
   }
 
-  function resolvePackWithManifest(hash, options) {
-    var preferred = resolveVoicePack(options);
-    var manifest = window.DAO_VOICE_MANIFEST;
-    if (!manifest || typeof manifest !== "object") {
-      return preferred;
-    }
-    if (manifest[preferred] && manifest[preferred][hash]) {
-      return preferred;
-    }
-    var fallback = preferred === "male" ? "female" : "male";
-    if (manifest[fallback] && manifest[fallback][hash]) {
-      return fallback;
-    }
-    return preferred;
-  }
-
   function notifySpeechListeners(next) {
     for (var i = 0; i < speechListeners.length; i++) {
       try {
@@ -253,63 +238,63 @@
     setSpeaking(false);
   }
 
-  function playVoiceFile(url, playbackRate) {
-    if (typeof Audio === "undefined") {
+  // Chỉ tìm đúng lời đọc của đề hiện tại. Tệp dự phòng phải cùng nội dung.
+  function voiceSources(key, preferred) {
+    var manifest = window.DAO_VOICE_MANIFEST;
+    var packs = [preferred, preferred === "male" ? "female" : "male"];
+    var urls = [];
+    packs.forEach(function (pack) {
+      var entry = manifest ? (manifest[pack] || {})[key] : 1;
+      if (!entry) return;
+      var file = typeof entry === "string" ? entry : key;
+      urls.push("./assets/voices/" + pack + "/" + file + ".mp3");
+    });
+    return urls;
+  }
+
+  function playVoice(key, preferred, manual) {
+    stopSpeech();
+    var urls = voiceSources(key, preferred);
+    var token = speechToken;
+    var speed = Number(getVoiceState().voiceSpeed) || 1;
+    function fail() {
+      if (token !== speechToken) return false;
+      currentAudio = null;
       setSpeaking(false);
+      if (manual) window.dispatchEvent(new Event("dao-voice-error"));
       return false;
     }
-
-    var token = ++speechToken;
-    var rate = Number(playbackRate) || 1.0;
-    var audio = new Audio(url);
-    currentAudio = audio;
-    audio.playbackRate = rate;
-
-    function finishIfCurrent() {
-      if (token !== speechToken) return;
-      if (currentAudio === audio) {
+    function next() {
+      if (token !== speechToken) return false;
+      if (!urls.length || typeof Audio === "undefined") return fail();
+      var audio = new Audio(urls.shift());
+      currentAudio = audio;
+      function active() {
+        return token === speechToken && currentAudio === audio;
+      }
+      function retry(error) {
+        if (!active()) return;
+        audio.onended = audio.onerror = audio.onloadedmetadata = null;
         currentAudio = null;
+        if (error && (error.name === "NotAllowedError" || error.name === "AbortError")) fail();
+        else next();
       }
-      setSpeaking(false);
-    }
-
-    audio.onended = finishIfCurrent;
-    audio.onerror = finishIfCurrent;
-    audio.onloadedmetadata = function () {
-      if (token === speechToken) {
-        try {
-          audio.playbackRate = rate;
-        } catch (e) {
-          // Ignore playbackRate assignment error
-        }
-      }
-    };
-
-    setSpeaking(true);
-    try {
-      var playPromise = audio.play();
-      if (playPromise && typeof playPromise.then === "function") {
-        playPromise.then(function () {
-          if (token === speechToken) {
-            try {
-              audio.playbackRate = rate;
-            } catch (e) {
-              // Ignore
-            }
-          }
-        }).catch(function (err) {
-          if (err && err.name === "NotAllowedError") {
-            finishIfCurrent();
-            return;
-          }
-          finishIfCurrent();
-        });
-      }
+      audio.onended = function () {
+        if (!active()) return;
+        currentAudio = null;
+        setSpeaking(false);
+      };
+      audio.onerror = retry;
+      audio.onloadedmetadata = function () { if (active()) audio.playbackRate = speed; };
+      audio.playbackRate = speed;
+      setSpeaking(true);
+      try {
+        var playing = audio.play();
+        if (playing && playing.catch) playing.catch(retry);
+      } catch (err) { retry(err); }
       return true;
-    } catch (e) {
-      finishIfCurrent();
-      return false;
     }
+    return next();
   }
 
   function speak(text, lang, options) {
@@ -317,35 +302,20 @@
     if (!opts.force && !isSoundEnabled()) return false;
     var cleaned = cleanSpeechText(text);
     if (!cleaned) return false;
-
-    stopSpeech();
-
-    var hash = fnv1aHex(cleaned);
-    var pack = resolvePackWithManifest(hash, opts);
-    var st = getVoiceState();
-    var speed = Number(st.voiceSpeed) || 1.0;
-    var url = "./assets/voices/" + pack + "/" + hash + ".mp3";
-    return playVoiceFile(url, speed);
+    return playVoice(fnv1aHex(cleaned), resolveVoicePack(opts), opts.force);
   }
 
   function playDemo(preset, lang) {
-    var st = getVoiceState();
-    var chosen = preset || st.voicePreset || "auto";
-    var pack = chosen === "male" ? "male" : "female";
-    var targetLang = lang === "en" ? "en" : "vi";
-    var demoKey = "demo_" + targetLang;
-    var manifest = window.DAO_VOICE_MANIFEST;
-    if (manifest && (!manifest[pack] || !manifest[pack][demoKey])) {
-      var alt = pack === "male" ? "female" : "male";
-      if (manifest[alt] && manifest[alt][demoKey]) {
-        pack = alt;
-      }
-    }
-    var speed = Number(st.voiceSpeed) || 1.0;
+    var chosen = preset || getVoiceState().voicePreset || "auto";
+    return playVoice(lang === "en" ? "demo_en" : "demo_vi", chosen === "male" ? "male" : "female", true);
+  }
 
-    stopSpeech();
-    var url = "./assets/voices/" + pack + "/" + demoKey + ".mp3";
-    return playVoiceFile(url, speed);
+
+  function sayPiece(label, subjectId) {
+    var manifest = window.DAO_VOICE_MANIFEST;
+    var key = manifest && manifest.cues && manifest.cues[label];
+    if (typeof key !== "string" || !isSoundEnabled()) return false;
+    return playVoice(key, resolveVoicePack({ subjectId: subjectId }), false);
   }
 
   function getVoiceMeta(options) {
@@ -357,9 +327,9 @@
     var label = "";
 
     if (actualPack === "male") {
-      label = isEn ? "Chú Andrew (AI)" : "Bác Cú Nam Minh (AI)";
+      label = isEn ? "Chú Andrew (AI)" : "Điềm Đạm (AI)";
     } else {
-      label = isEn ? "Cô Ava (AI)" : "Cô Hoài My (AI)";
+      label = isEn ? "Cô Ava (AI)" : "Cô giáo (AI)";
     }
 
     return {
@@ -384,6 +354,7 @@
     isSpeaking: isSpeaking,
     onSpeechStateChange: onSpeechStateChange,
     playDemo: playDemo,
+    sayPiece: sayPiece,
     speak: speak,
     stopSpeech: stopSpeech
   };
