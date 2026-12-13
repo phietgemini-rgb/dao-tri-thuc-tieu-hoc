@@ -1,55 +1,35 @@
-// Nhạc nền Vịnh Rái Cá. Phát từ thao tác thật, kể cả khi trình duyệt chỉ cho phép lúc nhấc tay.
+// Cầu nối tương thích cho BaySound, ủy quyền toàn bộ sang hệ thống DaoSound thống nhất.
 (()=>{
  const url=new URL('assets/bay.mp3',document.currentScript.src).href
- const song=new Audio()
- song.preload='none'
- song.loop=true
- song.src=url
- let preview=false,blocked=false,hidden=false,attempt=0
+ let fallbackSong=null,fallbackEffect=null
+ function hasEngine(){return Boolean(window.DaoSound)}
  function mode(){
-  if(!window.ready||hidden||document.hidden||Family.talking)return ''
-  if(typeof index==='undefined')return modeOfBay()
+  if(!window.ready||document.hidden||Family.talking)return ''
+  if(typeof index==='undefined')return typeof modeOfBay==='function'?modeOfBay():''
   if(index!==0||paused||result!==null)return ''
   return game?.bayMode?.()||''
  }
- function wanted(){
-  const m=mode()
-  return !muted&&(m==='play'||(m==='ready'&&preview))
- }
- function stop(){
-  if(!song.paused){attempt++;song.pause()}
- }
- function start(){
-  if(!wanted()){stop();return}
-  if(!song.paused)return
-  if(song.error)song.load()
-  const token=++attempt
-  const result=song.play()
-  result?.catch(()=>{if(token===attempt)blocked=true})
- }
- song.onplaying=()=>{blocked=false;if(!wanted())stop()}
- song.onerror=()=>{blocked=true}
- function gesture(e){
-  if(e.type==='keydown'&&(e.repeat||e.target.closest?.('button,dialog')))return
-  if(e.type!=='keydown'&&e.target!==cv)return
-  if(!window.ready||document.hidden||Family.talking)return
-  wake()
-  start()
- }
- let speaking=false
  function check(){
-  if(speaking&&!Family.talking)start()
-  speaking=!!Family.talking
-  const m=mode()
-  if(m!=='ready')preview=false
-  if(!wanted())stop()
+  if(hasEngine()){
+   const g=typeof index==='undefined'?0:index
+   const p=typeof paused==='undefined'?false:paused
+   const r=typeof result==='undefined'?null:result
+   window.DaoSound.syncState({
+    game:g,
+    paused:Boolean(p),
+    result:r,
+    bayMode:g===0?(typeof modeOfBay==='function'?modeOfBay():(typeof game!=='undefined'&&game?.bayMode?game.bayMode():'')):'',
+    familyTalking:Boolean(window.Family?.talking)
+   })
+   return
+  }
  }
  function toggle(){
-  if(!muted&&(!blocked&&(mode()!=='ready'||preview)))muted=true
-  else {muted=false;preview=mode()==='ready';wake();sound(530)}
-  start()
+  if(hasEngine())return window.DaoSound.toggleMute()
+  if(typeof muted!=='undefined'){muted=!muted}
  }
  function wakeContext(ctx){
+  if(hasEngine())return window.DaoSound.unlock(true)||ctx
   try{
    const AC=window.AudioContext||window.webkitAudioContext
    if(!AC)return ctx
@@ -58,21 +38,19 @@
   }catch{}
   return ctx
  }
- // Âm báo dự phòng cho trình duyệt chỉ phát được tệp âm thanh.
- let effect
  function tone(hz){
-  if(!effect)effect=new Audio(new URL('bay-chime.mp3',url).href)
-  effect.playbackRate=Math.min(2,Math.max(.5,hz/620))
-  effect.currentTime=0
-  effect.play()?.catch(()=>{})
+  if(hasEngine()){
+   window.DaoSound.sfx(0,'pickup_otter',{rate:Math.min(1.6,Math.max(.65,hz/620))})
+   return
+  }
+  if(!fallbackEffect)fallbackEffect=new Audio(new URL('bay-chime.mp3',url).href)
+  fallbackEffect.playbackRate=Math.min(2,Math.max(.5,hz/620))
+  fallbackEffect.currentTime=0
+  fallbackEffect.play()?.catch(()=>{})
  }
- window.BaySound={tone,toggle,wakeContext,check,icon:()=>muted?'×':blocked?'▶':'♫'}
- // Các trang gắn bộ điều khiển này sau phần điều khiển trò chơi.
- for(const event of ['pointerdown','pointerup','touchend','click','keydown']){
-  window.addEventListener(event,gesture,{passive:true})
+ function icon(){
+  if(hasEngine())return window.DaoSound.icon()
+  return typeof muted!=='undefined'&&muted?'×':'♫'
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()})
- window.addEventListener('pagehide',()=>{hidden=true;stop()})
- window.addEventListener('pageshow',()=>{hidden=false})
- window.addEventListener('blur',stop)
+ window.BaySound={tone,toggle,wakeContext,check,icon}
 })()

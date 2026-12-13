@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Vịnh Rái Cá • Đảo Tri Thức</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Vịnh Rái Cá • Đảo Tri Thức</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230EA5E9'/%3E%3Cpath d='M32 10l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 43.7l-13.2 6.9 2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23FBBF24' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>@font-face{font-family:Vinh;src:url(viet.ttf)}body{margin:0;background:#033457;display:grid;place-content:center;height:100dvh;overflow:hidden;touch-action:none}canvas{width:min(100vw,177.777dvh);height:auto;cursor:crosshair}aside{display:none}@media(orientation:portrait){aside{display:block;text-align:center;color:white;font:16px Vinh;margin:20px}}</style>
 <img hidden id="art" src="lands.png"><canvas width="1280" height="720"></canvas><aside>Xoay ngang để lái tàu dễ hơn nhé!</aside>
 <script src="../family.js?v=stars2"></script>
@@ -32,12 +32,12 @@ boat={x:149,y:411,vx:0,vy:0,a:0}
 rafts=maps[l].map(([x,y,n])=>({x,y,n,state:0,wait:0}));total=rafts.reduce((a,b)=>a+b.n,0)
 holes=[[[509,218,84,52],[640,521,93,46]],[[312,263,60,72],[599,427,55,95],[908,287,67,73]],[[303,322,82,45],[556,213,57,73],[494,512,60,76],[795,363,95,69]]][[0,1,1,2,1,2][l]].map(([x,y,w,h])=>({u:x,v:y,w,h,x,y}))
 }
-function sound(n,d=.17){if(muted||!n)return;if(!audio)return BaySound.tone(n,d);let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
+function sound(n,d=.17){if(muted||!n)return;if(window.DaoSound){DaoSound.sfx(0,'pickup_otter',{rate:Math.min(1.6,Math.max(.65,n/620))});return}if(!audio)return BaySound.tone(n,d);let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
 function wake(){audio=BaySound.wakeContext(audio)}
 function note(msg,x,y){notes.push({msg,x,y,life:1.55})}
 function splash(x,y,n,color){for(let i=0;i<n;i++)fx.push({x,y,vx:Math.random()*230-115,vy:Math.random()*220-110,r:2+Math.random()*6,color,life:.65})}
 function loadBoat(){return rafts.reduce((a,b)=>a+(b.state===1?b.n:0),0)}
-function boost(){if(cool<=0&&mode==='play'){dash=.68;cool=3.4;sound(830);splash(boat.x,boat.y,22,white)}}
+function boost(){if(cool<=0&&mode==='play'){dash=.68;cool=3.4;window.DaoSound?DaoSound.sfx(0,'boost'):sound(830);splash(boat.x,boat.y,22,white)}}
 function pause(){if(mode==='play'){mode='pause';keys={};drag=false}else if(mode==='pause')mode='play'}
 function proceed(){if(mode==='pause')pause();else if(mode==='won'||mode==='lost')reset(mode==='lost'?level:(level+1)%6);else{mode='play';boost()}}
 onkeydown=e=>{let k=e.key.toLowerCase();if(e.key.startsWith('Arrow')||k===' ')e.preventDefault();if(e.repeat)return;wake()
@@ -48,7 +48,7 @@ function pos(e){let b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)*12
 cv.onpointerdown=e=>{wake();let p=pos(e);if(p.x<200&&p.y<80){location.href="./?bay";return}if(mode!=='play'&&mode!=='ready'){if(p.y>375&&p.y<490&&Math.abs(p.x-640)<175)proceed();return}
 if(p.y<85&&p.x>1190)return pause()
 if(p.y<85&&p.x>1110){BaySound.toggle();return}
-if(mode==='ready')sound(620,.23);mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
+if(mode==='ready'){window.DaoSound?DaoSound.sfx(0,'sea_start'):sound(620,.23)}mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
 cv.setPointerCapture(e.pointerId);drag=true;target=p}
 cv.onpointermove=e=>{if(drag)target=pos(e)};cv.onpointerup=cv.onpointercancel=()=>drag=false
 function update(dt){
@@ -66,21 +66,22 @@ x=target.x-b.x;y=target.y-b.y;speed=min(speed,hypot(x,y)*6);if(hypot(x,y)<5){tar
 let len=hypot(x,y)||1
 b.vx+=(speed*x/len-b.vx)*min(1,dt*11);b.vy+=(speed*y/len-b.vy)*min(1,dt*11)
 if(hypot(b.vx,b.vy)>18){let diff=Math.atan2(b.vy,b.vx)-b.a;b.a+=Math.atan2(sin(diff),cos(diff))*min(1,dt*14)
-splash(b.x-48*cos(b.a),b.y-48*sin(b.a),dash>0?4:1,dash>0?gold:white)}
+splash(b.x-48*cos(b.a),b.y-48*sin(b.a),dash>0?4:1,dash>0?gold:white)
+if(hypot(b.vx,b.vy)>55&&window.DaoSound)DaoSound.sfx(0,'boat_move',{gain:.42,dedupeMs:520})}
 b.x=max(55,min(1222,b.x+b.vx*dt));b.y=max(124,min(658,b.y+b.vy*dt))
 if(b.x>1111&&b.y>555)b.y=555
 if(b.x>1045&&b.y<256)b.y=256
 for(let p of fx){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
 fx=fx.filter(p=>p.life>0);notes=notes.filter(n=>(n.life-=dt)>0)
 for(let h of holes)if(dash<=0&&shield<=0&&hypot(h.x-b.x,h.y-b.y)<52){
-hp--;shield=2.4;sound(119,.6);splash(b.x,b.y,30,'#ff8989');let last=rafts.filter(r=>r.state===1).sort((a,b)=>b.when-a.when)[0];if(last){last.state=0;last.wait=1}
-note(last?'Bè '+last.n+' bạn trôi lại!':'Coi chừng xoáy!',b.x,b.y);if(!hp){mode='lost';return}}
+hp--;shield=2.4;window.DaoSound?DaoSound.sfx(0,'whirlpool_hit'):sound(119,.6);splash(b.x,b.y,30,'#ff8989');let last=rafts.filter(r=>r.state===1).sort((a,b)=>b.when-a.when)[0];if(last){last.state=0;last.wait=1}
+note(last?'Bè '+last.n+' bạn trôi lại!':'Coi chừng xoáy!',b.x,b.y);if(!hp){mode='lost';window.DaoSound?.playCommon('level_fail');return}}
 for(let r of rafts){r.wait-=dt;if(!r.state&&r.wait<=0&&hypot(r.x-b.x,r.y-b.y)<68){
 let free=cap-loadBoat()
-if(r.n<=free){r.state=1;r.when=t;sound(555+30*r.n);splash(r.x,r.y,25,gold);note('+'+r.n+' bạn  •  '+(free===r.n?'Đầy tàu!':'Còn '+(free-r.n)+' chỗ'),r.x,r.y)}
-else{r.wait=2;note('Còn '+free+' chỗ • Về bến nhé!',r.x,r.y);sound(270)}}}
+if(r.n<=free){r.state=1;r.when=t;window.DaoSound?DaoSound.sfx(0,free===r.n?'boat_full':'pickup_otter',{rate:.94+.03*r.n}):sound(555+30*r.n);splash(r.x,r.y,25,gold);note('+'+r.n+' bạn  •  '+(free===r.n?'Đầy tàu!':'Còn '+(free-r.n)+' chỗ'),r.x,r.y)}
+else{r.wait=2;note('Còn '+free+' chỗ • Về bến nhé!',r.x,r.y);window.DaoSound?DaoSound.sfx(0,'boat_full',{rate:.86}):sound(270)}}}
 if(loadBoat()&&hypot(b.x-1056,b.y-289)<92){
-let n=loadBoat();trips++;home+=n;rafts.forEach(r=>{if(r.state===1)r.state=2});splash(b.x,b.y,45,gold);note('Về nhà +'+n+' bạn!',b.x,b.y);sound(985,.5);if(home===total){mode='won';try{localStorage.setItem('dao.missions.'+bay[level].id,'1')}catch{}}}
+let n=loadBoat();trips++;home+=n;rafts.forEach(r=>{if(r.state===1)r.state=2});splash(b.x,b.y,45,gold);note('Về nhà +'+n+' bạn!',b.x,b.y);window.DaoSound?DaoSound.sfx(0,'rescue_dock'):sound(985,.5);if(home===total){mode='won';window.DaoSound?.playCommon('level_win');try{localStorage.setItem('dao.missions.'+bay[level].id,'1')}catch{}}}
 }
 function sea(){
 box(0,0,1280,720,0,grad(0,720,'#4deddb','#06bccc','#0788ca','#0368ad'))
@@ -149,5 +150,5 @@ box(470,397,340,73,36,gold);txt(win?(level===5?'Chơi lại từ đầu':'Ra kh�
 }}
 Family.canvas(()=>0);function modeOfBay(){return mode}
 let prev;function loop(now){BaySound.check();if(Family.talking){prev=now;requestAnimationFrame(loop);return}let dt=min(.08,(now-prev)/1000||0);prev=now;while(dt>0){update(min(dt,1/60));dt-=1/60}frame();requestAnimationFrame(loop)}
-</script><script src="../bay-audio.js?v=1"></script><script>Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';reset(Math.max(0,Math.min(5,parseInt(new URLSearchParams(location.search).get("m"))||0)));window.ready=true;requestAnimationFrame(loop)})
+</script><script src="../audio-engine.js?v=261213a"></script><script src="../bay-audio.js?v=1"></script><script>Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';reset(Math.max(0,Math.min(5,parseInt(new URLSearchParams(location.search).get("m"))||0)));window.ready=true;requestAnimationFrame(loop)})
 </script></html>

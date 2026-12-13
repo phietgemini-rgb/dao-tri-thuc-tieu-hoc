@@ -73,12 +73,18 @@
  function stop(){
   if(sound){sound.pause();sound.onended=sound.onerror=null;sound=null}
   if(trigger){trigger.textContent=trigger.dataset.title;trigger.classList.remove('busy');trigger=null}
+  window.DaoSound?.setDucking(false,false)
  }
  function play(k,b){if(k===10)k='map';
   const same=trigger===b;stop();window.DaoAudio?.stopSpeech()
   if(same)return
   trigger=b;b.dataset.title=b.textContent;b.classList.add('busy');b.textContent='■ Dừng'
   sound=new Audio(new URL('assets/guide/'+k+'.mp3',root))
+  try{
+   const vVol=window.DaoSound?window.DaoSound.getVoiceVol():1
+   sound.volume=Math.max(0,Math.min(1,vVol))
+  }catch{}
+  window.DaoSound?.setDucking(true,false)
   try{sound.playbackRate=Number(JSON.parse(localStorage.dao_tri_thuc_v1).voiceSpeed)||1}catch{}
   const a=sound
   a.onended=stop

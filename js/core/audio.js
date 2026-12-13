@@ -43,7 +43,18 @@
     return audioCtx;
   }
 
+  function getSharedAudioPrefs() {
+    try {
+      var raw = JSON.parse(localStorage.getItem("dao_audio_settings_v1") || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
   function isSoundEnabled() {
+    var prefs = getSharedAudioPrefs();
+    if (prefs.muted === true) return false;
     return !(window.DaoState && window.DaoState.get().soundOn === false);
   }
 
@@ -55,7 +66,10 @@
     var startAt = ctx.currentTime + (delay || 0);
     var osc = ctx.createOscillator();
     var gain = ctx.createGain();
-    if (speakingState) gainVal = (gainVal || 0.14) * 0.32;
+    var prefs = getSharedAudioPrefs();
+    var sfxScale = typeof prefs.sfxVol === "number" ? Math.max(0, Math.min(1, prefs.sfxVol)) / 0.65 : 1;
+    var baseGain = (gainVal || 0.14) * sfxScale;
+    if (speakingState) baseGain = baseGain * 0.32;
     osc.type = type || "sine";
     osc.frequency.setValueAtTime(freqStart, startAt);
     if (freqEnd && freqEnd !== freqStart) {
@@ -63,7 +77,7 @@
     }
 
     gain.gain.setValueAtTime(0.0001, startAt);
-    gain.gain.exponentialRampToValueAtTime(gainVal || 0.14, startAt + 0.012);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, baseGain), startAt + 0.012);
     gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
     osc.connect(gain);
@@ -268,6 +282,10 @@
       if (token !== speechToken) return false;
       if (!urls.length || typeof Audio === "undefined") return fail();
       var audio = new Audio(urls.shift());
+      var prefs = getSharedAudioPrefs();
+      if (typeof prefs.voiceVol === "number") {
+        audio.volume = Math.max(0, Math.min(1, prefs.voiceVol));
+      }
       currentAudio = audio;
       function active() {
         return token === speechToken && currentAudio === audio;
