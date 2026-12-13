@@ -820,7 +820,7 @@ var probes = [
     var filter=ui.parkFilter || 0;
     main.innerHTML='<section class="park"><header class="park-hero"><div><h1>Sân chơi khám phá</h1>'+
       '<p>Chơi thử theo sở thích. Điểm và lộ trình của em vẫn được giữ nguyên.</p>'+
-      '<a class="btn btn-primary" href="./missions/">🏝️ Đảo nhiệm vụ</a><button class="btn" id="artist">🎨 Tô tranh tự do</button></div>'+window.DaoGameEngine.balloon()+'</header>'+
+      '<a class="btn btn-primary" href="./10-dao/">🎮 Chơi 10 đảo</a><a class="btn btn-primary" href="./missions/">🏝️ Đảo nhiệm vụ</a><button class="btn" id="artist">🎨 Tô tranh tự do</button></div>'+window.DaoGameEngine.balloon()+'</header>'+
       '<div class="park-tabs">'+categories.map(function(name,i){return '<button class="btn" data-area="'+i+'" aria-pressed="'+(filter===i)+'">'+name+'</button>';}).join("")+'</div>'+
       '<div class="park-cards">'+games.map(function(g,i){
         var set=lessons(g);
@@ -971,7 +971,7 @@ var probes = [
       '<span class="hero-pill">🗺️ Quần đảo Tri Thức</span>' +
       '<h1>Xin chào ' + esc(st.childName || "nhà thám hiểm") + '!</h1>' +
       "<p>Chọn một đảo để khám phá và kiếm sao nhé!</p>" +
-      '<div class="hero-actions"><a class="btn btn-primary" href="./missions/">🏝️ Đảo nhiệm vụ</a>' +
+      '<div class="hero-actions"><a class="btn btn-primary" href="./10-dao/">🎮 Chơi 10 đảo</a><a class="btn btn-primary" href="./missions/">🏝️ Đảo nhiệm vụ</a>' +
       (lessonShortcut(lesson, st.currentGrade) ||
         '<button type="button" class="btn btn-primary" id="btn-continue-my-grade">Ôn tập Lớp ' + st.currentGrade + "</button>") +
       (st.freeExplore ? '<span class="free-explore-badge">🔓 Đang bật Mở khóa Tự do</span>' : "") +
