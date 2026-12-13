@@ -162,7 +162,7 @@
       '<div class="topbar-pet-mini">' + window.DaoVisuals.renderPetSvg(st.activePet, petInfo.level) + "</div>" +
       '<div class="topbar-user">' +
       '<div class="topbar-name">' + esc(st.childName || "Bạn nhỏ") + "</div>" +
-      '<div class="topbar-grade">Lớp ' + st.currentGrade + " • Cấp " + petInfo.level + "</div>" +
+      '<div class="topbar-grade">' + (ui.tab==="personal"?"Cá nhân":"Lớp "+st.currentGrade) + " • Cấp " + petInfo.level + "</div>" +
       "</div>" +
       "</div>" +
       '<div class="topbar-pills">' +
@@ -216,11 +216,11 @@
     nav.classList.remove("hidden");
 
     var tabs = [
-      { id: "map", icon: "🏝️", label: "Bản Đồ Đảo" },
-      { id: "lifeskills", icon: "🛡️", label: "Kỹ Năng Sống" },
-      { id: "pets", icon: "🐾", label: "Vườn Thú Cưng" },
-      { id: "badges", icon: "🏅", label: "Huy Hiệu & Lộ Trình" },
-      { id: "parent", icon: "👨‍👩‍👧", label: "Góc Phụ Huynh" }
+      { id: "map", icon: "🏝️", label: "Bản đồ" },
+      { id: "lifeskills", icon: "🛡️", label: "Kỹ năng" },
+      { id: "pets", icon: "🐾", label: "Thú cưng" },
+      { id: "badges", icon: "🏅", label: "Huy hiệu" },
+      { id: "parent", icon: "👨‍👩‍👧", label: "Phụ huynh" }
     ];
 
     nav.innerHTML = tabs.map(function (t) {
@@ -246,6 +246,285 @@
     });
   }
 
+var probes = [
+  [
+    [
+      ["Cộng trong phạm vi 10", "Sóc có 3 hạt. Mẹ cho thêm 2 hạt. Sóc có tất cả mấy hạt?", ["1", "5", "6", "4"], 1, "Đếm thêm hai từ 3 được 4 rồi 5."],
+      ["Chục và đơn vị", "Số nào gồm 4 chục và 6 đơn vị?", ["64", "10", "40", "46"], 3, "Bốn chục là 40. Thêm 6 đơn vị được 46."]
+    ],
+    [
+      ["Trừ có nhớ", "Giỏ có 32 quả cam. Bé lấy ra 8 quả. Trong giỏ còn mấy quả?", ["24", "26", "34", "40"], 0, "Bớt 2 để còn 30, rồi bớt 6 nữa thì còn 24."],
+      ["Bảng chia 5", "Chia đều 20 nhãn dán cho 5 bạn. Mỗi bạn được mấy nhãn?", ["3", "5", "4", "15"], 2, "Vì 4 × 5 = 20 nên mỗi bạn được 4 nhãn."]
+    ],
+    [
+      ["Bảng nhân 7", "Có 7 hộp, mỗi hộp 6 viên bi. Tất cả có bao nhiêu viên bi?", ["36", "42", "13", "48"], 1, "Lấy 6 viên mỗi hộp nhân với 7 hộp được 42 viên."],
+      ["Diện tích hình chữ nhật", "Tấm bìa hình chữ nhật dài 8 cm, rộng 3 cm. Diện tích là bao nhiêu?", ["11 cm²", "22 cm²", "24 cm²", "16 cm²"], 2, "Nhân chiều dài với chiều rộng được 8 × 3 = 24 cm²."]
+    ],
+    [
+      ["Giá trị theo vị trí", "Trong số 3 725 018, chữ số 7 có giá trị bao nhiêu?", ["700 000", "7 000", "70 000", "7 000 000"], 0, "Chữ số 7 đứng ở hàng trăm nghìn."],
+      ["Phân số bằng nhau", "Phân số nào bằng 3/4?", ["3/8", "4/5", "5/6", "6/8"], 3, "Nhân cả tử số và mẫu số của 3/4 với 2 được 6/8."]
+    ],
+    [
+      ["So sánh số thập phân", "Dải ruy băng nào dài nhất?", ["1,08 m", "1,18 m", "1,8 m", "1,78 m"], 2, "Viết 1,8 thành 1,80. Số này lớn nhất trong bốn số."],
+      ["Tỉ số phần trăm", "Có 40 cây, trong đó có 10 cây xoài. Cây xoài chiếm bao nhiêu phần trăm?", ["10%", "25%", "30%", "40%"], 1, "10 chia 40 bằng 0,25, tức 25%."]
+    ]
+  ],
+  [
+    [
+      ["Nhận biết âm đầu", "Tiếng nào bắt đầu bằng âm m?", ["cá", "bà", "đỏ", "mẹ"], 3, "Chữ m đứng đầu tiếng mẹ."],
+      ["Đọc hiểu câu", "Bé Na cho mèo ăn cá. Bé Na cho con gì ăn?", ["Con mèo", "Con gà", "Con cá", "Con bò"], 0, "Mèo được ăn. Cá là thức ăn."]
+    ],
+    [
+      ["Từ chỉ hoạt động", "Trong câu “Chú thỏ nhảy qua suối”, từ nào chỉ hoạt động của thỏ?", ["chú", "thỏ", "nhảy", "suối"], 2, "Nhảy cho biết chú thỏ làm gì."],
+      ["Dấu câu", "Điền dấu nào vào cuối câu “Bạn đang đọc sách gì…” để hỏi bạn?", ["Dấu phẩy", "Dấu chấm hỏi", "Dấu chấm", "Dấu hai chấm"], 1, "Câu hỏi kết thúc bằng dấu chấm hỏi."]
+    ],
+    [
+      ["Hình ảnh so sánh", "“Mặt hồ trong như tấm gương.” Mặt hồ được so sánh với gì?", ["Tấm gương", "Mặt trời", "Dòng sông", "Bầu trời"], 0, "Từ như nối hình ảnh mặt hồ với tấm gương."],
+      ["Câu khiến", "Câu nào dùng để đề nghị bạn giúp mình?", ["Bạn đang vẽ gì?", "Bức tranh đẹp quá!", "Mai đang vẽ.", "Bạn đưa giúp mình bút nhé!"], 3, "Cụm từ đưa giúp mình thể hiện lời đề nghị."]
+    ],
+    [
+      ["Nhận biết tính từ", "Trong câu “Bông hoa tím biếc đung đưa trong gió”, từ nào chỉ đặc điểm?", ["bông hoa", "tím biếc", "đung đưa", "gió"], 1, "Tím biếc cho biết màu sắc của bông hoa."],
+      ["Nhân hóa", "Câu nào tả cây tre bằng một hoạt động của con người?", ["Tre mọc thành bụi.", "Lá tre mỏng và dài.", "Tre thì thầm kể chuyện.", "Thân tre thẳng tắp."], 2, "Kể chuyện là hoạt động của con người được dùng để tả cây tre."]
+    ],
+    [
+      ["Từ đồng nghĩa", "Từ nào có thể thay cho “chăm chỉ” trong câu “Lan chăm chỉ luyện đàn” mà ít làm thay đổi nghĩa nhất?", ["vội vàng", "lặng lẽ", "thỉnh thoảng", "siêng năng"], 3, "Siêng năng và chăm chỉ đều chỉ sự chịu khó, bền bỉ."],
+      ["Quan hệ giữa các vế câu", "Hai vế trong câu “Tuy trời mưa nhưng sân trường vẫn đông vui” có quan hệ gì?", ["Tương phản", "Nguyên nhân và kết quả", "Điều kiện và kết quả", "Tăng tiến"], 0, "Cặp từ tuy… nhưng… nối hai ý trái với điều thường dự đoán."]
+    ]
+  ],
+  [
+    [
+      ["Bộ phận của cây", "Phần nào của cây đậu thường nằm dưới đất?", ["Lá", "Hoa", "Rễ", "Quả"], 2, "Rễ cây đậu mọc dưới đất và giữ cây đứng vững."],
+      ["Giác quan", "Em dùng bộ phận nào để nghe tiếng chim hót?", ["Mũi", "Tai", "Mắt", "Lưỡi"], 1, "Tai giúp em nghe âm thanh."]
+    ],
+    [
+      ["Môi trường sống", "Con vật nào sống dưới nước suốt đời?", ["Gà", "Thỏ", "Mèo", "Cá chép"], 3, "Cá chép sống trong nước và thở bằng mang."],
+      ["Cơ quan hô hấp", "Khi em hít vào, không khí đi qua khí quản để đến đâu?", ["Phổi", "Dạ dày", "Tim", "Ruột non"], 0, "Không khí theo đường hô hấp đến hai lá phổi."]
+    ],
+    [
+      ["Cơ quan tuần hoàn", "Bộ phận nào co bóp để đẩy máu đi khắp cơ thể?", ["Phổi", "Dạ dày", "Tim", "Não"], 2, "Tim co bóp, đẩy máu vào các mạch máu."],
+      ["Trái Đất và bầu trời", "Hiện tượng nào tạo ra ngày và đêm luân phiên trên Trái Đất?", ["Mây che Mặt Trời", "Trái Đất tự quay quanh trục", "Mặt Trăng tròn dần", "Gió làm mây di chuyển"], 1, "Khi Trái Đất tự quay, nơi em ở lần lượt được chiếu sáng rồi khuất ánh sáng Mặt Trời."]
+    ],
+    [
+      ["Sự chuyển thể của nước", "Bên ngoài cốc nước đá khô ráo bỗng có giọt nước. Cốc không rò. Giọt nước chủ yếu từ đâu?", ["Hơi nước trong không khí", "Nước thấm qua thành cốc", "Đá xuyên qua cốc", "Không khí biến thành đá"], 0, "Hơi nước gặp thành cốc lạnh và ngưng tụ thành giọt."],
+      ["Chuỗi thức ăn", "Sâu ăn lá cải, chim ăn sâu. Chuỗi nào đi từ thức ăn đến con vật ăn thức ăn đó?", ["Chim → sâu → cải", "Cải → chim → sâu", "Sâu → cải → chim", "Cải → sâu → chim"], 3, "Lá cải nuôi sâu, còn sâu là thức ăn của chim."]
+    ],
+    [
+      ["Sự biến đổi của chất", "Trường hợp nào tạo ra chất mới?", ["Đá lạnh tan", "Đinh sắt bị gỉ", "Giấy bị xé nhỏ", "Nước đóng băng"], 1, "Gỉ sắt là chất mới. Những ví dụ còn lại chỉ thay đổi hình dạng hoặc trạng thái."],
+      ["Sinh sản của thực vật", "Ở cây đậu, sau khi thụ tinh, bộ phận nào của hoa phát triển thành quả?", ["Cánh hoa", "Bao phấn", "Bầu nhụy", "Đầu nhụy"], 2, "Bầu nhụy phát triển thành quả, còn noãn đã thụ tinh phát triển thành hạt."]
+    ]
+  ]
+];
+
+  // Lộ trình độc lập theo từng mạch. Chỉ dùng cấp lớp của học liệu làm mốc.
+  var strands = ["Toán", "Tiếng Việt", "Khám phá tự nhiên"];
+  var symbols = ["🧮","📚","🌱"];
+  var links = [[[0,2],[0,2],[0,3],[0,2],[0,1]],[[0,3],[0,2],[1,2],[0,1],[0,1]],[[2,3],[2,3],[2,3],[0,3],[0,2]]];
+  function personalEntry() {
+    return '<button type="button" class="btn compass-entry" data-personal>🧭 Cá nhân · Học theo sức em</button>';
+  }
+  function personalState() {
+    var p = window.DaoState.get().individual;
+    return p && p.version === 1 && Array.isArray(p.answers) && Array.isArray(p.history) &&
+      Array.isArray(p.paths) && (p.paths.length === 0 || (p.paths.length === 3 && p.paths.every(function(x){
+        return x && Number.isInteger(x.grade) && x.grade>=1 && x.grade<=5 && [0,1,2,3].includes(x.step);
+      }))) ? p : null;
+  }
+  function persistPersonal(p) {
+    // Lưu cùng hồ sơ để mã sao lưu và thao tác đặt lại bao gồm cả lộ trình.
+    var st=window.DaoState.get();
+    st.individual=p;
+    window.DaoState.setChildName(st.childName || "Nhà Thám Hiểm Nhí");
+  }
+  function showPersonal() {
+    ui.view="main"; ui.tab="personal"; ui.isPlaying=false;
+    render();
+    window.scrollTo(0,0);
+  }
+  function routeLesson(m,path) {
+    var g=getData().grades[path.grade];
+    var key=["toan","tieng_viet",path.grade<=3?"tnxh":"khoa_hoc"][m];
+    var sub=g.subjects.find(function(s){return s.id===key;});
+    return {grade:g,sub:sub,stage:sub.stages[path.step]};
+  }
+
+  // Hai câu ở mỗi mốc. Chỉ thăm dò mức cao hơn khi cả hai câu đều đúng.
+  function scanTrack(answers,m) {
+    var grade=3, best=0, seen=[];
+    var rows=answers.filter(function(a){return a.m===m;});
+    for (;;) {
+      var round=rows.filter(function(a){return a.g===grade;});
+      if(round.length<2) return {m:m,g:grade,i:round.length};
+      var hits=round.filter(function(a){return a.ok;}).length;
+      seen.push(grade);
+      if(hits===2) best=Math.max(best,grade);
+      var next=grade+(hits===2?1:-1);
+      if(next<1 || next>5 || seen.includes(next)) break;
+      grade=next;
+    }
+    var start=Math.max(1,best);
+    var weak=rows.find(function(a){return !a.ok && a.g===start+1;});
+    if(weak && rows.some(function(a){return a.g===weak.g && a.ok;})) start=weak.g;
+    weak=rows.find(function(a){return !a.ok && a.g===start;});
+    return {grade:start,step:weak?links[m][start-1][weak.i]:0,best:best,run:0};
+  }
+  function getScan(answers) {
+    return strands.map(function(_,m){return scanTrack(answers,m);});
+  }
+  function questionFor(a){return probes[a.m][a.g-1][a.i];}
+  function references(){
+    return '<details class="trail-info"><summary>Cách đánh giá và tài liệu tham chiếu</summary>'+
+      '<p>Mỗi mạch bắt đầu bằng hai câu ở mốc lớp 3. Đúng cả hai thì thử lên một mốc, còn lại thử xuống. Dừng khi gặp lại mốc cũ hoặc đến giới hạn. Bắt đầu ở mốc cao nhất đúng cả hai, hoặc ôn ở mốc kế nếu đúng một câu. Nếu chưa có mốc vững, bắt đầu từ lớp 1.</p>'+
+      '<p>Hai chặng khác nhau liên tiếp đạt từ 80% trong cùng mạch sẽ mở bài khó hơn. Hai lần liên tiếp dưới 50% sẽ quay về nền tảng trước đó. Các kết quả khác giữ mốc để luyện thêm. Giới hạn là lớp 1–5. Sau mỗi chặng, ứng dụng luân phiên ba mạch.</p>'+
+      '<p>Mốc lớp mô tả nội dung bài đã thử. Khảo sát ngắn chưa đo đầy đủ khả năng nghe, nói, viết, thực hành hay toàn bộ các môn. Đây là quy tắc gợi ý của ứng dụng, không phải bài thi chuẩn hóa hoặc kết luận xếp lớp của nhà trường.</p>'+
+      '<p>Tham chiếu Bộ GDĐT · <a target="_blank" rel="noopener" href="https://moet.gov.vn/content/vanban/Lists/VBPQ/Attachments/1483/vbhn-ttu-322018-202021-132022-ttbgddt.pdf">Chương trình GDPT 2018</a> · <a target="_blank" rel="noopener" href="https://vanban.chinhphu.vn/default.aspx?docid=215347&amp;pageid=27160">Sửa đổi năm 2025</a> · <a target="_blank" rel="noopener" href="https://vanban.chinhphu.vn/?docid=201006&amp;pageid=27160">Thông tư 27/2020 về đánh giá học sinh tiểu học</a>.</p></details>';
+  }
+  function startPersonal(m,p,main) {
+    var path=p.paths[m], lesson=routeLesson(m,path), stage=lesson.stage;
+    ui.isPlaying=true;
+    renderTopBar(); renderBottomNav(); window.scrollTo(0,0);
+    window.DaoGameEngine.startStage({
+      container:main,title:"Cá nhân · "+stage.title,subjectId:lesson.sub.id,subjectName:lesson.sub.name,
+      gradeId:path.grade,mascot:lesson.grade.mascot,mascotName:lesson.grade.mascotName,
+      themeColor:lesson.sub.color,rewardStars:stage.rewardStars,questions:stage.questions,
+      onExit:showPersonal,
+      onComplete:function(correct,total,results){
+        var fraction=correct/total, before=path.grade;
+        var row={m:m,grade:before,step:path.step,correct:correct,total:total,results:results};
+        var direction=fraction>=.8?1:fraction<.5?-1:0;
+        path.run=direction===0?0:(path.run*direction>0?path.run+direction:direction);
+        if(Math.abs(path.run)>=2){
+          path.grade=Math.min(5,Math.max(1,before+direction));path.run=0;
+        }
+        path.step=path.grade!==before?0:fraction<.5?path.step:(path.step+1)%4;
+        p.turn=(m+1)%3;
+        p.history.push(row);
+        var reward=window.DaoState.completeStage(stage.id,correct,total,stage.rewardStars);
+        var note=path.grade>before?"Sẵn sàng thử sức ở mốc cao hơn!":path.grade<before?"Cùng củng cố nền tảng nhé!":
+          fraction<.5?"Cùng ôn lại bài này nhé!":fraction>=.8?"Em làm tốt chủ đề này!":"Em đang tiến bộ. Cùng luyện thêm nhé!";
+        reward.trail='<div class="trail-result"><strong>'+strands[m]+' · Nội dung lớp '+before+' · '+correct+'/'+total+'</strong><p>'+note+
+          ' Lần tới với môn này, em sẽ học bài lớp '+path.grade+' · '+esc(routeLesson(m,path).stage.title)+'.</p></div>';
+        return reward;
+      }
+    });
+  }
+
+  // Mật mã số cho phép tự tạo kết quả. Bến thuyền dùng cho nhiệm vụ đọc và quan sát.
+  function missionBoard(options) {
+    var numeric=options.every(function(v){return /^[0-9 ]+(?: cm²?| bạn|%)?$/.test(v);});
+    if(numeric){
+      var unit=options[0].replace(/[0-9 ]/g,"");
+      return '<div class="voyage-code"><b>🔐 Ghép số mở rương</b><div class="voyage-screen"><output aria-live="polite">?</output> '+esc(unit)+'</div>'+
+        '<div class="voyage-pad">'+Array.from("1234567890").map(function(k){return '<button type="button" data-digit="'+k+'">'+k+'</button>';}).join("")+'</div>'+
+        '<button class="btn btn-soft" data-erase>⌫ Xóa</button> <button class="btn btn-primary" data-send disabled>Mở rương</button></div>';
+    }
+    return '<div class="voyage-sea"><b>Đưa thuyền tới bến có lời giải</b>'+
+      '<div class="voyage-ports">'+options.map(function(v,i){return '<button type="button" data-port="'+i+'" aria-pressed="'+(i===0)+'"><span>'+["🐚","🐬","🐠","🐢"][i]+'</span>'+esc(v)+'</button>';}).join("")+'</div>'+
+      '<div class="voyage-wave"><span>⛵</span></div>'+
+      '<div class="voyage-dock"><button class="btn btn-soft" aria-label="Sang trái" data-sail="-1">◀</button>'+
+      '<button class="btn btn-primary" data-send>⚓ Cập bến</button>'+
+      '<button class="btn btn-soft" aria-label="Sang phải" data-sail="1">▶</button></div></div>';
+  }
+  function playMission(main,options,submit){
+    var board=main.querySelector(".voyage-code,.voyage-sea");
+    if(!board)return;
+    var display=board.querySelector("output"), send=board.querySelector("[data-send]"), code="", port=0;
+    function digit(value){
+      if(value==="erase") code=code.slice(0,-1);
+      else if(code.length<8)code+=value;
+      display.textContent=code||"?";
+      send.disabled=!code;
+    }
+    function sail(i){
+      port=(i+options.length)%options.length;
+      board.querySelectorAll("[data-port]").forEach(function(el,j){el.setAttribute("aria-pressed",String(j===port));});
+      board.querySelector(".voyage-wave span").style.left=((port+.5)*100/options.length)+"%";
+    }
+    board.onclick=function(e){
+      var btn=e.target.closest("button");
+      if(!btn)return;
+      if(btn===send){
+        var idx=display?options.findIndex(function(v){return Number(v.replace(/[^0-9]/g,""))===Number(code);}):port;
+        submit(idx);
+      }else if(btn.hasAttribute("data-digit"))digit(btn.dataset.digit);
+      else if(btn.hasAttribute("data-erase"))digit("erase");
+      else if(btn.hasAttribute("data-port"))sail(Number(btn.dataset.port));
+      else if(btn.hasAttribute("data-sail"))sail(port+Number(btn.dataset.sail));
+    };
+    board.onkeydown=function(e){
+      if(display&&/^[0-9]$/.test(e.key))digit(e.key);
+      else if(display&&e.key==="Backspace")digit("erase");
+      else if(!display&&e.key==="ArrowLeft")sail(port-1);
+      else if(!display&&e.key==="ArrowRight")sail(port+1);
+      else return;
+      e.preventDefault();
+    };
+  }
+
+  function renderPersonal(main) {
+    var p=personalState();
+    function page(body){
+      main.innerHTML='<section class="trail"><div class="trail-top"><button class="btn btn-soft" id="leave-trail">← Bản đồ</button><strong>🧭 Cá nhân</strong></div>'+body+references()+'</section>';
+      main.querySelector("#leave-trail").onclick=function(){document.querySelector('[data-nav-tab="map"]').click();};
+    }
+    function begin(){
+      var fresh={version:1,answers:[],history:[],paths:[],turn:0};
+      persistPersonal(fresh);showPersonal();
+    }
+    if(!p){
+      page('<div class="trail-banner"><h1>Hành trình của riêng em</h1><p>Mỗi môn có một điểm xuất phát riêng. Không cần chọn lớp trước!</p></div>'+
+        '<div class="trail-panel"><h2>Khám phá điểm mạnh</h2><p>12–18 câu ngắn về Toán, Tiếng Việt và thế giới tự nhiên. Câu sau sẽ dễ hơn hoặc khó hơn tùy cách em trả lời.</p>'+
+        '<p>Không tính giờ, không trừ sao. Em có thể nghỉ rồi quay lại.</p><button class="btn btn-primary" id="begin-scan">Bắt đầu khám phá →</button></div>');
+      main.querySelector("#begin-scan").onclick=begin;
+      return;
+    }
+    if(!p.paths.length){
+      var tracks=getScan(p.answers), cursor=tracks.find(function(x){return x.i!==undefined;});
+      if(!cursor){p.paths=tracks;persistPersonal(p);showPersonal();return;}
+      var item=questionFor(cursor);
+      page('<div class="trail-panel"><div class="trail-step">'+symbols[cursor.m]+' '+strands[cursor.m]+' · Phần '+(cursor.m+1)+'/3 · Câu '+(p.answers.length+1)+'</div>'+
+        '<h2>'+esc(item[1])+'</h2>'+missionBoard(item[2])+
+        '<button class="btn btn-soft" data-probe="-1">Em chưa biết</button></div>');
+      playMission(main,item[2],answer);
+      main.querySelector("[data-probe]").onclick=function(){answer(-1);};
+      function answer(idx){
+        cursor.ok=idx===item[3];
+        p.answers.push(cursor);persistPersonal(p);showPersonal();
+      }
+      return;
+    }
+    var turn=p.turn, next=routeLesson(turn,p.paths[turn]);
+    var last=p.history[p.history.length-1];
+    var report=last?'<div class="trail-result"><strong>Chặng '+p.history.length+' · '+strands[last.m]+' · Lớp '+last.grade+' · '+last.correct+'/'+last.total+' câu đúng</strong><p>'+esc(routeLesson(last.m,last).stage.title)+'</p></div>':'';
+    page('<div class="trail-banner"><h1>'+ (last?"Chặng tiếp theo":"Đã tìm được điểm xuất phát!")+'</h1><p>'+symbols[turn]+' '+strands[turn]+' · '+esc(next.stage.title)+'</p>'+
+      '<button class="btn lesson-jump" data-start="'+turn+'">Chơi chặng '+(p.history.length+1)+' →</button></div>'+report+
+      '<h2>Bản đồ kiến thức của em</h2><div class="trail-list">'+p.paths.map(function(path,m){
+        var rows=p.history.filter(function(r){return r.m===m;});
+        var prev=rows[rows.length-1];
+        var summary=prev?'Gần nhất · lớp '+prev.grade+' · '+prev.correct+'/'+prev.total+' câu đúng':path.best?'Khảo sát · đúng 2/2 ở mốc lớp '+path.best:'Cần thêm bài để xác định mức';
+        return '<article><h3>'+symbols[m]+' '+strands[m]+'</h3><p>'+summary+'</p><strong>Đang luyện · lớp '+path.grade+'</strong><div class="trail-scale">'+[1,2,3,4,5].map(function(k){return '<span class="'+(k===path.grade?"here":"")+'">'+k+'</span>';}).join("")+'</div><p>'+esc(routeLesson(m,path).stage.title)+'</p><button class="btn btn-soft" data-start="'+m+'">Học môn này →</button></article>';
+      }).join("")+'</div><p>Mốc lớp chỉ áp dụng cho nội dung đã thử. Mỗi môn tiến bộ theo nhịp riêng.</p>'+
+      '<details class="trail-info"><summary>Xem kết quả từng chặng và bài cần ôn</summary>'+p.history.slice().reverse().map(function(r){
+        var s=routeLesson(r.m,r).stage;
+        return '<p><b>'+strands[r.m]+' · Lớp '+r.grade+' · '+r.correct+'/'+r.total+'</b> '+esc(s.title)+'</p>'+r.results.map(function(ok,i){return ok?"":'<p>Ôn thêm · '+esc(s.questions[i].prompt)+'</p>';}).join("");
+      }).join("")+'<h3>Khảo sát ban đầu</h3>'+p.answers.map(function(a){
+        var q=questionFor(a);
+        return '<p>'+symbols[a.m]+' Lớp '+a.g+' · '+esc(q[0])+(a.ok?' ✓':' · Ôn thêm<br>'+esc(q[1])+' '+esc(q[4]))+'</p>';
+      }).join("")+'</details><details class="trail-info"><summary>Khảo sát lại</summary><p>Thay lộ trình và lịch sử Cá nhân bằng kết quả mới. Sao và tiến độ các lớp được giữ nguyên.</p><button class="btn btn-soft" id="redo-scan">Xác nhận khảo sát lại</button></details>');
+    main.querySelectorAll("[data-start]").forEach(function(b){b.onclick=function(){startPersonal(Number(b.dataset.start),p,main);};});
+    main.querySelector("#redo-scan").onclick=begin;
+  }
+
+
+  document.addEventListener("click",function(event){
+    if(!event.target.closest("[data-personal]")) return;
+    var st=window.DaoState.get();
+    if(!st.profileCreated){
+      var input=document.getElementById("input-child-name");
+      window.DaoState.setupProfile(input ? input.value : "",st.currentGrade);
+    }
+    showPersonal();
+  });
+
   function renderWelcomeView(main) {
     var grades = getData().grades || {};
     var st = window.DaoState.get();
@@ -266,16 +545,17 @@
 
     main.innerHTML = '<section class="welcome-screen">' +
       '<div class="welcome-hero-card">' +
-      '<div class="welcome-badge">✨ Chuẩn Thông tư 32/2018 &amp; Công dân số 02/2025</div>' +
-      '<h1 class="welcome-title">Chào mừng đến với Đảo Tri Thức Tiểu Học!</h1>' +
-      '<p class="welcome-subtitle">Khám phá 5 hòn đảo rực rỡ từ Lớp 1 đến Lớp 5, rèn luyện Kỹ năng sống và nuôi dưỡng Thú Cưng thông minh.</p>' +
+      '<div class="welcome-badge"><img src="./assets/mascots/mascot_cu_meo.jpg" alt=""> Bác Cú chào em!</div>' +
+      '<h1 class="welcome-title">Đảo Tri Thức Tiểu Học</h1>' +
+      '<p class="welcome-subtitle">Chọn lớp để cùng Bác Cú khám phá các đảo và kiếm sao nuôi thú cưng nhé!</p>' +
       '<div class="welcome-name-box">' +
-      '<label for="input-child-name" class="welcome-label">Tên gọi thân mật của bé:</label>' +
+      '<label for="input-child-name" class="welcome-label">Bác Cú gọi em là gì? (Có thể bỏ qua)</label>' +
       '<input type="text" id="input-child-name" class="text-input" maxlength="32" placeholder="Ví dụ: Bông, Bin, Minh Anh..." value="' + esc(st.childName || "") + '" />' +
       "</div>" +
+      personalEntry() +
       '<div class="welcome-placement-cta">' +
-      '<button type="button" class="btn btn-accent btn-large" id="btn-start-placement">🧭 Làm bài kiểm tra xếp lớp (5 câu)</button>' +
-      '<div class="welcome-or">Hoặc chọn lớp học của bé để vào ngay:</div>' +
+      '<button type="button" class="btn btn-accent btn-large" id="btn-start-placement">🧭 Xếp lớp nhanh · 5 câu</button>' +
+      '<div class="welcome-or">Em đang học lớp mấy?</div>' +
       "</div>" +
       '<div class="welcome-grade-grid">' + gradeCards + "</div>" +
       "</div>" +
@@ -369,52 +649,8 @@
     var q = quiz[ui.placement.idx];
     var chosen = ui.placement.chosenIdx;
     var answered = chosen !== null;
-    var letters = ["A", "B", "C", "D"];
     var pGrade = q.gradeLevel || (ui.placement.idx + 1);
-    var pArt = window.DaoOptionArt;
-    var pHeroHtml = (pArt && typeof pArt.renderQuestionHeroBanner === "function")
-      ? '<div class="vis-card vis-hero-banner-card">' + pArt.renderQuestionHeroBanner(q, { subjectId: "toan", gradeId: pGrade }) + "</div>"
-      : "";
-    var hasLongPlacementOpt = (q.options || []).some(function (opt) { return String(opt || "").trim().length > 22; });
-
-    var optsHtml = (q.options || []).map(function (opt, i) {
-      var cls = "option-btn option-visual-card";
-      var optStr = String(opt == null ? "" : opt).trim();
-      var isShort = optStr.length > 0 && optStr.length <= 16 && optStr.split(/\s+/).filter(Boolean).length <= 4;
-      if (!isShort) cls += " is-long-opt";
-      if (answered) {
-        if (i === q.answer) cls += " is-right";
-        else if (i === chosen) cls += " is-wrong";
-      }
-      var letter = letters[i] || String(i + 1);
-      var badgeHtml = (pArt && typeof pArt.getLetterBadgeImg === "function")
-        ? pArt.getLetterBadgeImg(letter, 42)
-        : '<span class="option-badge">' + letter + "</span>";
-      var artHtml = (pArt && typeof pArt.renderOptionArt === "function")
-        ? pArt.renderOptionArt(optStr, {
-          subjectId: "toan",
-          gradeId: pGrade,
-          questionType: "quiz_visual",
-          prompt: q.prompt,
-          optionIdx: i
-        })
-        : "";
-      var labelHtml = (isShort && pArt && typeof pArt.renderGraphicWordImg === "function")
-        ? ('<div class="option-graphic-label">' +
-            pArt.renderGraphicWordImg(optStr, { maxChars: 16 }) +
-            '<span class="option-sub-text">' + esc(optStr) + "</span>" +
-          "</div>")
-        : '<span class="option-text">' + esc(optStr) + "</span>";
-
-      return '<button type="button" class="' + cls + '" data-pq-opt="' + i + '"' + (answered ? " disabled" : "") + ">" +
-        '<div class="option-card-top">' +
-        '<span class="option-letter-slot">' + badgeHtml + "</span>" +
-        (artHtml ? '<div class="option-art-frame">' + artHtml + "</div>" : "") +
-        "</div>" +
-        '<div class="option-card-bottom">' + labelHtml + "</div>" +
-        "</button>";
-    }).join("");
-
+    var optsHtml = answered ? '<div class="voyage-answer">🗝️ '+esc(q.options[q.answer])+'</div>' : missionBoard(q.options);
     var feedbackHtml = "";
     if (answered) {
       var ok = chosen === q.answer;
@@ -434,14 +670,13 @@
       '<div class="play-progress-text">Bài kiểm tra xếp lớp • Câu ' + (ui.placement.idx + 1) + "/" + quiz.length + "</div>" +
       '<span class="grade-chip">Thử sức Lớp ' + pGrade + "</span>" +
       "</div>" +
-      pHeroHtml +
       '<h2 class="question-prompt">' + esc(q.prompt) + "</h2>" +
       '<div class="placement-speak-row">' +
       '<button type="button" class="btn-speak btn-pq-speak' + (window.DaoAudio && window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking() ? " is-speaking" : "") + '" id="btn-pq-speak" aria-label="Đọc câu hỏi">' +
       '<span>🔊</span><span class="btn-speak-label">' + (window.DaoAudio && window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking() ? "Đang đọc..." : "Đọc câu hỏi") + "</span>" +
       "</button>" +
       "</div>" +
-      '<div class="options-grid' + (hasLongPlacementOpt ? " is-long-grid" : "") + '">' + optsHtml + "</div>" +
+      optsHtml +
       feedbackHtml +
       "</div>" +
       "</section>";
@@ -470,17 +705,14 @@
       render();
     };
 
-    main.querySelectorAll("[data-pq-opt]").forEach(function (btn) {
-      btn.onclick = function () {
+    playMission(main,q.options,function(idx){
         if (ui.placement.chosenIdx !== null) return;
-        var idx = parseInt(btn.getAttribute("data-pq-opt"), 10);
         ui.placement.chosenIdx = idx;
         var ok = idx === q.answer;
         if (ok) window.DaoAudio.playCorrect();
         else window.DaoAudio.playWrong();
         ui.placement.answers[ui.placement.idx] = { correct: ok, gradeLevel: q.gradeLevel };
         render();
-      };
     });
 
     var nextBtn = document.getElementById("btn-pq-next");
@@ -499,6 +731,49 @@
     }
   }
 
+  // Tiếp tục môn vừa học, chỉ chọn chặng đã được mở.
+  function nextLesson(grade, st) {
+    var options = [];
+    (grade && grade.subjects || []).forEach(function (sub) {
+      var latest = "";
+      var next = -1;
+      (sub.stages || []).forEach(function (stage, index) {
+        var done = st.completedStages[stage.id];
+        if (done && done.completedAt > latest) latest = done.completedAt;
+        if (!done && next < 0 && window.DaoState.isStageUnlocked(sub, index)) next = index;
+      });
+      if (next >= 0) options.push({ subject: sub, index: next, latest: latest });
+    });
+    return options.sort(function (a, b) { return b.latest.localeCompare(a.latest); })[0];
+  }
+
+  function lessonShortcut(lesson, gradeId) {
+    if (!lesson) return "";
+    return '<button type="button" class="btn lesson-jump" id="btn-continue-my-grade">' +
+      '<strong>Học tiếp ngay →</strong><span>Lớp ' + gradeId + ' · ' +
+      esc(lesson.subject.name) + ' · Chặng ' + (lesson.index + 1) + '</span></button>';
+  }
+
+  function resumeLesson(main, lesson, gradeId) {
+    ui.browseGrade = gradeId;
+    ui.selectedSubjectId = lesson.subject.id;
+    ui.mapView = "subject";
+    renderSubjectStagesView(main, lesson.index);
+  }
+
+  function enableCardKeys(main) {
+    main.querySelectorAll(".island-card, .subject-card").forEach(function (card) {
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.onkeydown = function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          card.click();
+        }
+      };
+    });
+  }
+
   function renderMapTab(main) {
     if (ui.mapView === "subject") {
       renderSubjectStagesView(main);
@@ -512,6 +787,7 @@
     // World Map View
     var st = window.DaoState.get();
     var grades = getData().grades || {};
+    var lesson = nextLesson(grades[st.currentGrade], st);
     var fallbacks = ["🐰", "🐿️", "🦊", "🐼", "🐉"];
 
     var islandsHtml = [1, 2, 3, 4, 5].map(function (gId) {
@@ -545,13 +821,13 @@
     }).join("");
 
     // Đảo Kỹ Năng Sống
-    var knsIslandHtml = '<article class="island-card is-kns" id="btn-open-kns-island" style="--island-color:#10B981">' +
+    var knsIslandHtml = '<article class="island-card is-kns" id="btn-open-kns-island" style="--island-color:#F97316">' +
       '<div class="island-card-top">' +
       '<div class="island-avatar-box"><div class="island-avatar-fallback">🛡️</div></div>' +
       '<div class="island-info">' +
-      '<div class="island-short">Kỹ năng thực tế • Thông tư 02/2025</div>' +
+      '<div class="island-short">Kỹ năng thực tế</div>' +
       '<h3 class="island-name">Đảo Kỹ Năng Sống &amp; Công Dân Số</h3>' +
-      '<p class="island-tagline">6 chuyên đề sinh tồn, giao tiếp, môi trường và an toàn trên không gian mạng cho cả 5 lớp.</p>' +
+      '<p class="island-tagline">Cùng học cách giao tiếp, bảo vệ mình và dùng mạng an toàn.</p>' +
       "</div>" +
       "</div>" +
       '<div class="island-card-foot">' +
@@ -561,15 +837,17 @@
       "</article>";
 
     main.innerHTML = '<section class="page-section">' +
+      personalEntry() +
       '<div class="world-hero-banner">' +
       '<img src="./assets/mascots/island_world_bg.jpg" alt="Bản đồ quần đảo Đảo Tri Thức" class="world-hero-bg" onerror="this.style.display=\'none\';" />' +
       '<div class="world-hero-overlay">' +
       '<div class="world-hero-content">' +
       '<span class="hero-pill">🗺️ Quần đảo Tri Thức</span>' +
-      '<h1>Xin chào ' + esc(st.childName || "nhà thám hiểm") + '! Hôm nay mình học gì nào?</h1>' +
-      "<p>Chọn một hòn đảo từ Lớp 1 đến Lớp 5 để bắt đầu hành trình chinh phục Sao Tri Thức.</p>" +
+      '<h1>Xin chào ' + esc(st.childName || "nhà thám hiểm") + '!</h1>' +
+      "<p>Chọn một đảo để khám phá và kiếm sao nhé!</p>" +
       '<div class="hero-actions">' +
-      '<button type="button" class="btn btn-primary" id="btn-continue-my-grade">🚀 Vào ngay Lớp ' + st.currentGrade + "</button>" +
+      (lessonShortcut(lesson, st.currentGrade) ||
+        '<button type="button" class="btn btn-primary" id="btn-continue-my-grade">Ôn tập Lớp ' + st.currentGrade + "</button>") +
       (st.freeExplore ? '<span class="free-explore-badge">🔓 Đang bật Mở khóa Tự do</span>' : "") +
       "</div>" +
       "</div>" +
@@ -581,9 +859,11 @@
       '<div class="islands-grid">' + islandsHtml + knsIslandHtml + "</div>" +
       "</section>";
 
+    enableCardKeys(main);
     var contBtn = document.getElementById("btn-continue-my-grade");
     if (contBtn) {
       contBtn.onclick = function () {
+        if (lesson) return resumeLesson(main, lesson, st.currentGrade);
         window.DaoAudio.playClick();
         ui.browseGrade = st.currentGrade;
         ui.mapView = "grade";
@@ -612,6 +892,89 @@
     }
   }
 
+  // Luyện riêng, không ghi điểm hoặc thay đổi tiến độ chặng.
+  function openReef(rounds) {
+    var box = document.createElement("dialog");
+    box.className = "reef";
+    box.setAttribute("aria-labelledby", "reef-title");
+    document.body.appendChild(box);
+    var timer, current = Math.floor(Math.random() * rounds.length);
+    box.onclose = function () { clearTimeout(timer); box.remove(); };
+    function mix(items) {
+      var arr = items.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+    function play() {
+      clearTimeout(timer);
+      var round = rounds[current], q = round.question;
+      var ids = q.pairs.map(function (_, i) { return i; });
+      var selected = null, found = 0, busy = false;
+      function column(side, icon) {
+        return '<div class="reef-col">' + mix(ids).map(function (id, index) {
+          return '<button class="reef-card" type="button" data-side="' + side + '" data-pair="' + id + '">' +
+            icon + ' ' + (index + 1) + '</button>';
+        }).join("") + '</div>';
+      }
+      box.innerHTML = '<div class="reef-head"><h2 id="reef-title">🐚 ' + esc(round.subject) + '</h2>' +
+        '<button type="button" class="btn btn-soft" aria-label="Đóng trò chơi">✕</button></div>' +
+        '<p>' + esc(q.prompt) + '</p><div class="reef-hint" role="status"></div>' +
+        '<div class="reef-board">' + column("left", "🐚") + column("right", "🪸") + '</div>' +
+        '<button type="button" class="btn reef-next">Đổi bộ thẻ ↻</button>';
+      box.querySelector(".reef-head button").onclick = function () { box.close(); };
+      var next = box.querySelector(".reef-next");
+      next.onclick = function () { current = (current + 1) % rounds.length; play(); box.scrollTop = 0; box.querySelector(".reef-card").focus({preventScroll:true}); };
+      var hint = box.querySelector(".reef-hint");
+      function say(message) { hint.textContent = found + "/" + ids.length + " · " + message; }
+      say("Lật một thẻ xanh và một thẻ tím nhé!");
+      box.querySelectorAll(".reef-card").forEach(function (card) {
+        var back = card.textContent;
+        card.onclick = function () {
+          if (busy || card === selected) return;
+          if (selected && selected.dataset.side === card.dataset.side) {
+            say("Thử thẻ bên kia nhé!");
+            return;
+          }
+          card.classList.add("reef-open");
+          card.textContent = q.pairs[card.dataset.pair][card.dataset.side];
+          if (!selected) { selected = card; say("Tìm bạn ở cột bên kia!"); return; }
+          if (selected.dataset.pair === card.dataset.pair) {
+            found++;
+            [card,selected].forEach(function (el) {
+              el.disabled = true;
+              el.textContent = "✓ " + el.textContent;
+            });
+            selected = null;
+            say("Đúng rồi! Tìm tiếp nào.");
+            if (found === ids.length) {
+              say("🎉 Em đã tìm đủ các cặp!");
+              next.textContent = "Chơi tiếp →";
+              next.focus();
+            }
+          } else {
+            busy = true;
+            say("Nhớ vị trí hai thẻ để thử lại nhé!");
+            timer = setTimeout(function () {
+              [card,selected].forEach(function (el) {
+                el.classList.remove("reef-open");
+                el.textContent = el.dataset.back;
+              });
+              selected = null;
+              busy = false;
+              say("Lật một thẻ xanh và một thẻ tím nhé!");
+            }, 1700);
+          }
+        };
+        card.dataset.back = back;
+      });
+    }
+    play();
+    box.showModal();
+  }
+
   function renderGradeSubjectsView(main) {
     var grades = getData().grades || {};
     var st = window.DaoState.get();
@@ -623,6 +986,19 @@
       return;
     }
 
+    var lesson = nextLesson(g, st);
+    var rounds = [];
+    g.subjects.forEach(function (sub) {
+      sub.stages.forEach(function (stage) {
+        stage.questions.forEach(function (q) {
+          if (q.type !== "drag_match" || !q.pairs || q.pairs.length < 2) return;
+          var distinct = ["left", "right"].every(function (side) {
+            return new Set(q.pairs.map(function (pair) { return pair[side]; })).size === q.pairs.length;
+          });
+          if (distinct) rounds.push({ subject: sub.name, question: q });
+        });
+      });
+    });
     var gradeTabs = [1, 2, 3, 4, 5].map(function (num) {
       return '<button type="button" class="grade-switch-pill' + (num === ui.browseGrade ? " is-active" : "") + '" data-switch-grade="' + num + '">Lớp ' + num + "</button>";
     }).join("");
@@ -671,6 +1047,10 @@
       '<p>' + esc(g.tagline || "") + " • Linh vật đồng hành: <b>" + esc(g.mascotName || "") + "</b></p>" +
       "</div>" +
       "</div>" +
+      personalEntry() +
+      '<div class="grade-jump reef-actions">' + lessonShortcut(lesson, ui.browseGrade) +
+      (rounds.length ? '<button type="button" class="btn reef-play" id="reef-play"><strong>🐚 Lật thẻ tìm cặp</strong><span>Chơi cùng ' + esc(g.mascotName) + '</span></button>' : "") +
+      "</div>" +
       '<div class="subjects-grid">' + subjectsHtml + "</div>" +
       "</section>";
 
@@ -680,6 +1060,14 @@
       render();
     };
 
+    enableCardKeys(main);
+    var reefPlay = main.querySelector("#reef-play");
+    if (reefPlay) reefPlay.onclick = function () { openReef(rounds); };
+    if (lesson) {
+      document.getElementById("btn-continue-my-grade").onclick = function () {
+        resumeLesson(main, lesson, ui.browseGrade);
+      };
+    }
     main.querySelectorAll("[data-switch-grade]").forEach(function (btn) {
       btn.onclick = function () {
         window.DaoAudio.playClick();
@@ -699,7 +1087,7 @@
     });
   }
 
-  function renderSubjectStagesView(main) {
+  function renderSubjectStagesView(main, resumeIndex) {
     var grades = getData().grades || {};
     var g = grades[ui.browseGrade];
     var st = window.DaoState.get();
@@ -724,6 +1112,11 @@
       if (sg.isBoss) bossStageIdx = idx;
     });
 
+    if (typeof resumeIndex === "number" && window.DaoState.isStageUnlocked(sub, resumeIndex)) {
+      launchStageByIdx(resumeIndex);
+      return;
+    }
+
     var nodesHtml = stages.map(function (sg, idx) {
       var unlocked = window.DaoState.isStageUnlocked(sub, idx);
       var completed = st.completedStages[sg.id];
@@ -738,12 +1131,12 @@
         '<h3 class="stage-node-title">' + esc(sg.title) + "</h3>" +
         '<div class="stage-node-foot">' +
         (completed
-          ? '<span class="stage-done-pill">✓ Đã đạt ' + bestStars + " ⭐</span>"
+          ? '<span class="stage-done-pill">Đã chinh phục · ' + bestStars + " ⭐</span>"
           : unlocked
-            ? '<span class="stage-ready-pill">Sẵn sàng chinh phục</span>'
-            : '<span class="stage-lock-pill">🔒 Hoàn thành chặng trước để mở</span>') +
+            ? '<span class="stage-ready-pill">🔥 Đang mở</span>'
+            : '<span class="stage-lock-pill">🔒 Sắp mở · Xong chặng trước nhé!</span>') +
         '<button type="button" class="btn ' + (sg.isBoss ? "btn-accent" : "btn-primary") + ' btn-play-stage" data-play-stage-idx="' + idx + '"' + (unlocked ? "" : " disabled") + ">" +
-        (completed ? "Ôn tập lại 🔄" : sg.isBoss ? "Đấu Boss Tổng Kết ⚔️" : "Chơi ngay ▶") +
+        (completed ? "Ôn tập lại 🔄" : sg.isBoss ? "Đấu Boss Tổng Kết ⚔️" : "Học tiếp ngay ▶") +
         "</button>" +
         "</div>" +
         "</div>" +
@@ -788,6 +1181,7 @@
       var sg = stages[idx];
       if (!sg) return;
       window.DaoAudio.playClick();
+      window.scrollTo(0, 0);
       ui.isPlaying = true;
       renderTopBar();
       renderBottomNav();
@@ -931,7 +1325,7 @@
     var petSelectorHtml = pets.map(function (p) {
       var info = window.DaoState.getPetInfo(p.id);
       var isAct = st.activePet === p.id;
-      return '<button type="button" class="pet-select-card' + (isAct ? " is-active" : "") + '" data-select-pet="' + esc(p.id) + '" style="--pet-color:' + esc(p.color || "#0EA5E9") + '">' +
+      return '<button type="button" class="pet-select-card' + (isAct ? " is-active" : "") + '" aria-pressed="' + isAct + '" data-select-pet="' + esc(p.id) + '" style="--pet-color:' + esc(p.color || "#0EA5E9") + '">' +
         '<div class="pet-select-svg">' + window.DaoVisuals.renderPetSvg(p.id, info.level) + "</div>" +
         '<div class="pet-select-name">' + esc(p.name) + "</div>" +
         '<div class="pet-select-lvl">Cấp ' + info.level + "/4</div>" +
@@ -950,9 +1344,9 @@
         "</div>" +
         '<p class="shop-item-desc">' + esc(item.desc) + "</p>" +
         '<div class="shop-item-foot">' +
-        '<span class="shop-exp-tag">+' + item.bonusExp + " EXP</span>" +
+        '<span class="shop-exp-tag">+' + item.bonusExp + " XP</span>" +
         '<button type="button" class="btn ' + (canAfford ? "btn-accent" : "btn-soft") + ' btn-buy-item" data-buy-item="' + esc(item.id) + '"' + (canAfford ? "" : " disabled") + ">" +
-        "⭐ " + item.price + " • Tặng ngay" +
+        "⭐ " + item.price + (canAfford ? " • Tặng ngay" : " • Thiếu " + (item.price - st.stars) + " sao") +
         "</button>" +
         "</div>" +
         "</div>" +
@@ -967,7 +1361,7 @@
       '<h1 class="pet-showcase-name">' + esc(activeInfo.pet.name) + "</h1>" +
       '<p class="pet-showcase-desc">' + esc(activeInfo.levelInfo.desc || activeInfo.pet.desc) + "</p>" +
       '<div class="pet-exp-box">' +
-      '<div class="pet-exp-labels"><span>Điểm trưởng thành: <b>' + activeInfo.exp + '</b></span><span>' +
+      '<div class="pet-exp-labels"><span>Điểm lớn lên (XP) <b>' + activeInfo.exp + '</b></span><span>' +
       (activeInfo.nextLevelInfo ? "Cấp " + (activeInfo.level + 1) + ": " + activeInfo.nextLevelInfo.minStars : "Đã đạt cấp tối đa! 👑") +
       "</span></div>" +
       '<div class="progress-track"><div class="progress-fill" style="width:' + activeInfo.progressPercent + '%"></div></div>' +
@@ -976,7 +1370,7 @@
       '<div class="pet-right-col">' +
       '<h2 class="sub-heading">🐾 Chọn bạn đồng hành</h2>' +
       '<div class="pet-selector-grid">' + petSelectorHtml + "</div>" +
-      '<h2 class="sub-heading" style="margin-top:20px;">🎁 Cửa hàng chăm sóc Thú Cưng (Sao hiện có: ⭐ ' + st.stars + ")</h2>" +
+      '<h2 class="sub-heading" style="margin-top:20px;">🎁 Tặng quà cho ' + esc(activeInfo.pet.name) + ' <span class="star-wallet">⭐ ' + st.stars + "</span></h2>" +
       '<div class="shop-items-grid">' + shopHtml + "</div>" +
       "</div>" +
       "</div>" +
@@ -1010,6 +1404,9 @@
           showToast("Đã tặng " + item.name + " (+" + item.bonusExp + " EXP)!", "success");
         }
         render();
+        var stage = main.querySelector(".pet-showcase-card");
+        stage.classList.add(res.leveledUp ? "pet-evolved" : "pet-fed");
+        stage.scrollIntoView({ block: "nearest" });
       };
     });
   }
@@ -1077,9 +1474,11 @@
       '<div class="section-head-row">' +
       "<h1>🏅 Bộ Sưu Tập Huy Hiệu (" + unlockedCount + "/" + badges.length + ")</h1>" +
       "</div>" +
+      '<div class="collection-meter"><span style="width:' + (100 * unlockedCount / Math.max(1, badges.length)) + '%"></span></div>' +
       '<div class="badges-grid">' + badgesHtml + "</div>" +
       '<div class="section-head-row" style="margin-top:28px;">' +
-      "<h2>🗺️ Lộ Trình Phát Triển Ứng Dụng (v1.0 → v2.0)</h2>" +
+      "</div><details class='more-info'><summary>Lộ trình và chương trình học</summary><div>" +
+      "<h2>🗺️ Lộ trình phát triển ứng dụng</h2>" +
       "</div>" +
       '<div class="roadmap-grid">' + roadmapHtml + "</div>" +
       '<div class="section-head-row" style="margin-top:28px;">' +
@@ -1096,7 +1495,7 @@
       "</div>" +
       "</div>" +
       (pillarsHtml ? '<div class="pillars-card"><h3>💻 5 Trụ cột Công dân số Tiểu học (TT 02/2025/TT-BGDĐT)</h3><ul>' + pillarsHtml + "</ul></div>" : "") +
-      "</section>";
+      "</details></section>";
   }
 
   function renderParentTab(main) {
@@ -1115,24 +1514,31 @@
         var stages = sub.stages || [];
         var done = 0;
         var sumPct = 0;
+        var scored = 0;
         stages.forEach(function (sg) {
           if (st.completedStages[sg.id]) {
             done += 1;
             var sc = st.stageScores[sg.id];
-            sumPct += sc ? sc.percent : 100;
+            var pct = sc ? sc.percent : st.completedStages[sg.id].percent;
+            if (typeof pct === "number") {
+              sumPct += pct;
+              scored++;
+            }
           }
         });
         var completionPct = stages.length > 0 ? Math.round((done / stages.length) * 100) : 0;
-        var accuracyPct = done > 0 ? Math.round(sumPct / done) : 0;
+        var accuracyPct = scored ? Math.round(sumPct / scored) : 0;
+        var insight = !scored ? "" : accuracyPct >= 80
+          ? '<span class="study-note">Điểm mạnh</span>'
+          : '<span class="study-note review">Nên ôn thêm</span>';
 
         return '<div class="chart-bar-row">' +
           '<div class="chart-bar-label">' +
           '<span class="chart-sub-name">' + esc(sub.name) + "</span>" +
-          '<span class="chart-sub-val">' + done + "/" + stages.length + " chặng • Độ chính xác " + accuracyPct + "%</span>" +
+          '<span class="chart-sub-val">' + done + "/" + stages.length + " chặng" + (scored ? " · Đúng " + accuracyPct + "%" : "") + "</span>" + insight +
           "</div>" +
           '<div class="chart-bar-track">' +
-          '<div class="chart-bar-fill" style="width:' + Math.max(completionPct, done > 0 ? 8 : 0) + "%;background:" + esc(sub.color || "#0EA5E9") + '">' +
-          (completionPct > 0 ? completionPct + "%" : "") +
+          '<div class="chart-bar-fill" style="width:' + completionPct + "%;background:" + esc(sub.color || "#0EA5E9") + '">' +
           "</div>" +
           "</div>" +
           "</div>";
@@ -1155,6 +1561,7 @@
       "<h2>📊 Biểu đồ năng lực theo môn học</h2>" +
       '<div class="grade-switch-bar">' + gradeSwitch + "</div>" +
       "</div>" +
+      '<p class="chart-key">Thanh màu thể hiện số chặng đã học. Môn có điểm trung bình từ 80% được đánh dấu là điểm mạnh, tính theo lần làm tốt nhất của từng chặng.</p>' +
       '<div class="chart-bars-list">' + (barsHtml || '<p class="muted-txt">Chưa có dữ liệu môn học.</p>') + "</div>" +
       "</div>" +
       '<div class="parent-panel">' +
@@ -1178,9 +1585,9 @@
       "</div>" +
       '<div class="voice-preset-grid">' +
       [
-        { id: "auto", icon: "🎭", name: "Phân vai AI thông minh", desc: "Tự động chọn Cô Vivienne, Bác Cú Remy, Cô Ava & Chú Andrew theo môn học" },
-        { id: "female", icon: "👩", name: "Giọng Nữ (Cô Vivienne & Cô Ava)", desc: "Giọng cô giáo truyền cảm, nhẹ nhàng xuyên suốt mọi bài học" },
-        { id: "male", icon: "👨", name: "Giọng Nam (Bác Cú Remy & Chú Andrew)", desc: "Giọng thầy giáo ấm áp, rõ ràng cho mọi chặng thử thách" }
+        { id: "auto", icon: "🎭", name: "Phân vai AI thông minh", desc: "Tự động chọn Cô Hoài My, Bác Cú Nam Minh, Cô Ava & Chú Andrew theo môn học" },
+        { id: "female", icon: "👩", name: "Giọng Nữ (Cô Hoài My & Cô Ava)", desc: "Giọng cô giáo truyền cảm, nhẹ nhàng xuyên suốt mọi bài học" },
+        { id: "male", icon: "👨", name: "Giọng Nam (Bác Cú Nam Minh & Chú Andrew)", desc: "Giọng thầy giáo ấm áp, rõ ràng cho mọi chặng thử thách" }
       ].map(function (vp) {
         var active = (st.voicePreset || "auto") === vp.id;
         return '<button type="button" class="voice-preset-card' + (active ? " is-active" : "") + '" data-voice-preset="' + vp.id + '">' +
@@ -1208,8 +1615,8 @@
       '<button type="button" class="btn btn-soft btn-voice-demo" id="btn-demo-voice-en">🔊 Nghe thử Tiếng Anh</button>' +
       "</div>" +
       "</div>" +
-      '<div class="setting-row">' +
-      '<div><div class="setting-title">👀 Nhắc nghỉ mắt (20-20-20)</div><div class="setting-desc">Tổng thời gian học đã lưu: <b>' + formatStudyTime(st.totalStudySeconds + ui.sessionStudySeconds) + '</b>. Tự động nhắc mỗi 20 phút.</div></div>' +
+      '<div class="setting-row eye-break">' +
+      '<div><div class="setting-title">👀 Nghỉ mắt 20-20-20</div><div class="setting-desc">Cứ 20 phút, nhìn xa khoảng 6 mét trong 20 giây.<br>Tổng thời gian học: <b>' + formatStudyTime(st.totalStudySeconds + ui.sessionStudySeconds) + '</b>. Tự động nhắc mỗi 20 phút.</div></div>' +
       '<button type="button" class="btn btn-soft" id="btn-test-eyecare">Xem nhắc nghỉ mắt</button>' +
       "</div>" +
       '<div class="profile-edit-box">' +
@@ -1401,6 +1808,9 @@
     }
 
     switch (ui.tab) {
+      case "personal":
+        renderPersonal(main);
+        break;
       case "lifeskills":
         renderLifeSkillsTab(main);
         break;
@@ -1412,6 +1822,7 @@
         break;
       case "parent":
         renderParentTab(main);
+        main.insertAdjacentHTML("afterbegin",personalEntry());
         break;
       case "map":
       default:
@@ -1428,6 +1839,7 @@
       ui.browseGrade = st.currentGrade;
       ui.knsGrade = st.currentGrade;
       ui.parentChartGrade = st.currentGrade;
+      if(personalState() && !personalState().paths.length) ui.tab="personal";
       window.DaoState.evaluateBadges();
     } else {
       ui.view = "welcome";

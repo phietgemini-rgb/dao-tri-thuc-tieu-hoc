@@ -333,10 +333,18 @@
     var chosen = preset || st.voicePreset || "auto";
     var pack = chosen === "male" ? "male" : "female";
     var targetLang = lang === "en" ? "en" : "vi";
+    var demoKey = "demo_" + targetLang;
+    var manifest = window.DAO_VOICE_MANIFEST;
+    if (manifest && (!manifest[pack] || !manifest[pack][demoKey])) {
+      var alt = pack === "male" ? "female" : "male";
+      if (manifest[alt] && manifest[alt][demoKey]) {
+        pack = alt;
+      }
+    }
     var speed = Number(st.voiceSpeed) || 1.0;
 
     stopSpeech();
-    var url = "./assets/voices/" + pack + "/demo_" + targetLang + ".mp3";
+    var url = "./assets/voices/" + pack + "/" + demoKey + ".mp3";
     return playVoiceFile(url, speed);
   }
 
@@ -349,9 +357,9 @@
     var label = "";
 
     if (actualPack === "male") {
-      label = isEn ? "Chú Andrew (AI)" : "Bác Cú Remy (AI)";
+      label = isEn ? "Chú Andrew (AI)" : "Bác Cú Nam Minh (AI)";
     } else {
-      label = isEn ? "Cô Ava (AI)" : "Cô Vivienne (AI)";
+      label = isEn ? "Cô Ava (AI)" : "Cô Hoài My (AI)";
     }
 
     return {
