@@ -32,8 +32,8 @@ boat={x:149,y:411,vx:0,vy:0,a:0}
 rafts=maps[l].map(([x,y,n])=>({x,y,n,state:0,wait:0}));total=rafts.reduce((a,b)=>a+b.n,0)
 holes=[[[509,218,84,52],[640,521,93,46]],[[312,263,60,72],[599,427,55,95],[908,287,67,73]],[[303,322,82,45],[556,213,57,73],[494,512,60,76],[795,363,95,69]]][[0,1,1,2,1,2][l]].map(([x,y,w,h])=>({u:x,v:y,w,h,x,y}))
 }
-function sound(n,d=.17){if(!audio||muted)return;let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
-function wake(){if(!audio&&window.AudioContext)audio=new AudioContext();if(audio&&audio.state==='suspended')audio.resume()}
+function sound(n,d=.17){if(muted||!n)return;if(!audio)return BaySound.tone(n,d);let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
+function wake(){audio=BaySound.wakeContext(audio)}
 function note(msg,x,y){notes.push({msg,x,y,life:1.55})}
 function splash(x,y,n,color){for(let i=0;i<n;i++)fx.push({x,y,vx:Math.random()*230-115,vy:Math.random()*220-110,r:2+Math.random()*6,color,life:.65})}
 function loadBoat(){return rafts.reduce((a,b)=>a+(b.state===1?b.n:0),0)}
@@ -47,8 +47,8 @@ onkeyup=e=>delete keys[e.key.toLowerCase()];onblur=()=>{if(mode==='play')pause()
 function pos(e){let b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)*1280/b.width,y:(e.clientY-b.top)*720/b.height}}
 cv.onpointerdown=e=>{wake();let p=pos(e);if(p.x<200&&p.y<80){location.href="./?bay";return}if(mode!=='play'&&mode!=='ready'){if(p.y>375&&p.y<490&&Math.abs(p.x-640)<175)proceed();return}
 if(p.y<85&&p.x>1190)return pause()
-if(p.y<85&&p.x>1110){muted=!muted;sound(530);return}
-mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
+if(p.y<85&&p.x>1110){BaySound.toggle();return}
+if(mode==='ready')sound(620,.23);mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
 cv.setPointerCapture(e.pointerId);drag=true;target=p}
 cv.onpointermove=e=>{if(drag)target=pos(e)};cv.onpointerup=cv.onpointercancel=()=>drag=false
 function update(dt){
@@ -124,7 +124,7 @@ badge(305,16,158,56);for(let i=0;i<3;i++){at(342+i*42,44,.85);path('M0 19 C-46 -
 badge(475,16,352,56);txt('Còn '+(cap-loadBoat())+' chỗ',550,44,19);let n=loadBoat()
 for(let i=0;i<cap;i++){let x=621+(i%8)*25,y=cap>8?32+24*Math.floor(i/8):44;oval(x,y,10,10,i<n?gold:'#155b78',i<n?gold:'#75d7f6',2);if(i<n)pup(x,y,.34)}
 badge(839,16,258,56);txt('Đã cứu',899,43,20);txt(home+'/'+total,985,44,24,gold);pup(1057,43,.68)
-badge(1111,16,65,56);txt(muted?'×':'♫',1143,43,28)
+badge(1111,16,65,56);txt(BaySound.icon(),1143,43,28)
 badge(1188,16,70,56);for(let x of [1211,1228])box(x,32,8,24,3,white)
 at(1189,632);oval(0,4,62,62,navy);oval(0,0,60,60,cool>0?'#35709c':grad(-60,120,'#ffed72','#ffa300','#ff7326'),white,4)
 path('M2 -44 L-21 -10 -6 -10 -13 9 21 -24 6 -24 14 -44',white,navy,3);txt(cool>0?cool.toFixed(1)+' s':'Lướt',0,26,22,white,navy);end()
@@ -147,6 +147,7 @@ if(win){let count=1+(trips===Math.ceil(total/cap))+(hp===3);for(let i=0;i<3;i++)
 else txt('R để chơi lại vùng biển này',640,358,19,'#94eefc')
 box(470,397,340,73,36,gold);txt(win?(level===5?'Chơi lại từ đầu':'Ra khơi tiếp'):lost?'Thử lại':'Tiếp tục',640,434,27,navy)
 }}
-Family.canvas(()=>0);let prev;function loop(now){if(Family.talking){prev=now;requestAnimationFrame(loop);return}let dt=min(.08,(now-prev)/1000||0);prev=now;while(dt>0){update(min(dt,1/60));dt-=1/60}frame();requestAnimationFrame(loop)}
-Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';reset(Math.max(0,Math.min(5,parseInt(new URLSearchParams(location.search).get("m"))||0)));window.ready=true;requestAnimationFrame(loop)})
+Family.canvas(()=>0);function modeOfBay(){return mode}
+let prev;function loop(now){BaySound.check();if(Family.talking){prev=now;requestAnimationFrame(loop);return}let dt=min(.08,(now-prev)/1000||0);prev=now;while(dt>0){update(min(dt,1/60));dt-=1/60}frame();requestAnimationFrame(loop)}
+</script><script src="../bay-audio.js?v=1"></script><script>Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';reset(Math.max(0,Math.min(5,parseInt(new URLSearchParams(location.search).get("m"))||0)));window.ready=true;requestAnimationFrame(loop)})
 </script></html>

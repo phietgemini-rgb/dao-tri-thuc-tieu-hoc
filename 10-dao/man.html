@@ -35,8 +35,7 @@ function pup(x,y,s,hat=false){
 }
 
 let audio,muted=false;
-function sound(n,d=.17,type='sine'){
- if(!audio||muted||!n)return;
+function sound(n,d=.17,type='sine'){if(muted||!n)return;if(!audio)return BaySound.tone(n,d);
  try{
   let a=audio,o=a.createOscillator(),g=a.createGain();
   o.type=type;o.frequency.value=n;o.connect(g);g.connect(a.destination);
@@ -45,7 +44,7 @@ function sound(n,d=.17,type='sine'){
   o.start();o.stop(a.currentTime+d);
  }catch(_){}
 }
-function wake(){if(!audio&&(window.AudioContext||window.webkitAudioContext)){const AC=window.AudioContext||window.webkitAudioContext;audio=new AC()}if(audio&&audio.state==='suspended')audio.resume().catch(()=>{})}
+function wake(){audio=BaySound.wakeContext(audio)}
 
 // PRNG tat dinh cho cac man co yeu to ngau nhien (giu seed co dinh de tai hien)
 function makeRng(seed=1){
@@ -1205,7 +1204,7 @@ window.LEVELS_00 = [
      if(mode === 'ended') return;
      const p = pos(e);
      if(p.y < 86) return;
-     mode = 'play';
+     if(mode==='ready')sound(620,.23);mode = 'play';
      if(hypot(p.x - 1189, p.y - 632) < 71){
       boost();
       return;
@@ -1686,7 +1685,7 @@ window.LEVELS_00 = [
 
     // Âm thanh & Tạm nghỉ khớp end.js (1108..1185 và >1185)
     badge(1111, 16, 65, 56);
-    txt(muted ? '×' : '♫', 1143, 43, 28);
+    txt(BaySound.icon(), 1143, 43, 28);
     badge(1188, 16, 70, 56);
     for(const x of [1211, 1228]) box(x, 32, 8, 24, 3, white);
 
@@ -1774,6 +1773,7 @@ window.LEVELS_00 = [
      }
      frame();
     },
+    bayMode:()=>mode,
     ev,
     onkeydown,
     onkeyup,
@@ -21959,7 +21959,7 @@ function triggerOverlayAction(act){
  else if(act==='menu'){openMenu()}
 }
 
-function render(now){
+function render(now){BaySound.check();
  let dt=min(.05,(now-prev)/1000||0);prev=now;time+=dt;
  if(screen==='menu'){requestAnimationFrame(render);return}
  else if(screen==='levelSelect')drawLevelSelect();
@@ -22122,7 +22122,7 @@ cv.onpointerdown=e=>{
   if(index===0){
    if(y<82&&x<204)return openLevelSelect(0);
    if(y<82&&x>1185){clearKeys();paused=true;overlayBtnIdx=0;return}
-   if(y<82&&x>1108&&x<=1185){muted=!muted;sound(530);return}
+   if(y<82&&x>1108&&x<=1185){BaySound.toggle();return}
    if(game.ev&&game.ev.onpointerdown)game.ev.onpointerdown(e);
    return;
   }
@@ -22190,7 +22190,7 @@ window.__DAO_QA__={
 };
 
 Family.canvas(()=>index<0?10:index)
-Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{
+</script><script src="../bay-audio.js?v=1"></script><script>Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{
  c.lineJoin=c.lineCap='round';
  window.ready=true;
  parseHashBoot();

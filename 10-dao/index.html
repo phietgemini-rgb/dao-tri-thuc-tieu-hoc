@@ -33,8 +33,8 @@ function badge(x,y,w,h){box(x,y+4,w,h,h/2,'#00679799');box(x,y,w,h,h/2,'#07365af
 function star(x,y,s){at(x,y,s);path('M0 -21 L7 -8 22 -6 11 5 14 20 0 13 -14 20 -11 5 -22 -6 -7 -8 Z',grad(-19,40,'#fffaaa','#ffce15','#ff9309'),'#a45112',2);end()}
 
 const games=[],keys={};let audio, muted=false;
-function sound(n,d=.17){if(!audio||muted)return;let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
-function wake(){if(!audio&&window.AudioContext)audio=new AudioContext();if(audio&&audio.state==='suspended')audio.resume()}
+function sound(n,d=.17){if(muted||!n)return;if(!audio)return BaySound.tone(n,d);let a=audio,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.13,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.start();o.stop(a.currentTime+d)}
+function wake(){audio=BaySound.wakeContext(audio)}
 
 function pup(x,y,s,hat=false){
 at(x,y,s);oval(0,12,19,20,'#ad5526',brown);oval(0,14,13,15,'#ffe1a9')
@@ -90,7 +90,7 @@ function choose(i){
   add(main,(m?.cleared?'★ ':'')+n+' · '+title,()=>Family.ask(key,()=>{
     if(i===6)window.rabbitLevel(j)
     else if(i===7){stageChoice=j;openGame(7)}
-    else location.assign('man.html?v=stars2#g='+i+'&l='+n)
+    else location.assign('man.html?v=stars2-bay#g='+i+'&l='+n)
   },()=>choose(i)))
   Family.mark(main.lastChild,key)
  })
@@ -111,8 +111,8 @@ onkeyup=e=>delete keys[e.key.toLowerCase()];onblur=()=>{if(mode==='play')pause()
 function pos(e){let b=cv.getBoundingClientRect();return {x:(e.clientX-b.left)*1280/b.width,y:(e.clientY-b.top)*720/b.height}}
 ev.onpointerdown=e=>{wake();let p=pos(e);if(p.y<84&&p.x<298&&mode==='ready'){reset((level+1)%9);return}if(mode!=='play'&&mode!=='ready'){if(p.y>375&&p.y<490&&Math.abs(p.x-640)<175)proceed();return}
 if(p.y<85&&p.x>1190)return pause()
-if(p.y<85&&p.x>1110){muted=!muted;sound(530);return}
-mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
+if(p.y<85&&p.x>1110){BaySound.toggle();return}
+if(mode==='ready')sound(620,.23);mode='play';if(hypot(p.x-1189,p.y-632)<71)return boost()
 cv.setPointerCapture(e.pointerId);drag=true;target=p}
 ev.onpointermove=e=>{if(drag)target=pos(e)};ev.onpointerup=ev.onpointercancel=()=>drag=false
 function update(dt){
@@ -191,7 +191,7 @@ badge(305,16,158,56);for(let i=0;i<3;i++){at(342+i*42,44,.85);path('M0 19 C-46 -
 badge(475,16,352,56);txt('Còn '+(cap-loadBoat())+' chỗ',550,44,19);let n=loadBoat()
 for(let i=0;i<cap;i++){let x=621+(i%8)*25,y=cap>8?32+24*Math.floor(i/8):44;oval(x,y,10,10,i<n?gold:'#155b78',i<n?gold:'#75d7f6',2);if(i<n)pup(x,y,.34)}
 badge(839,16,258,56);txt('Đã cứu',899,43,20);txt(home+'/'+total,985,44,24,gold);pup(1057,43,.68)
-badge(1111,16,65,56);txt(muted?'×':'♫',1143,43,28)
+badge(1111,16,65,56);txt(BaySound.icon(),1143,43,28)
 badge(1188,16,70,56);for(let x of [1211,1228])box(x,32,8,24,3,white)
 at(1189,632);oval(0,4,62,62,navy);oval(0,0,60,60,cool>0?'#35709c':grad(-60,120,'#ffed72','#ffa300','#ff7326'),white,4)
 path('M2 -44 L-21 -10 -6 -10 -13 9 21 -24 6 -24 14 -44',white,navy,3);txt(cool>0?cool.toFixed(1)+' s':'Lướt',0,26,22,white,navy);end()
@@ -220,7 +220,7 @@ else txt('R để chơi lại vùng biển này',640,358,19,'#94eefc')
 box(470,397,340,73,36,gold);txt(win?(level===maps.length-1?'Chơi lại từ đầu':'Ra khơi tiếp'):lost?'Thử lại':'Tiếp tục',640,434,27,navy)
 }}
 
-let saved=0;try{saved=Number(localStorage.getItem("arch.bay"))||0}catch{}reset(saved>=0&&saved<9&&!Family.locked(Family.bay(saved))?saved:0);return {draw(dt){while(dt>0){update(min(dt,1/60));dt-=1/60}frame()},ev,onkeydown,onkeyup,onblur}
+let saved=0;try{saved=Number(localStorage.getItem("arch.bay"))||0}catch{}reset(saved>=0&&saved<9&&!Family.locked(Family.bay(saved))?saved:0);return {draw(dt){while(dt>0){update(min(dt,1/60));dt-=1/60}frame()},bayMode:()=>mode,ev,onkeydown,onkeyup,onblur}
 }
 
 games[1]=()=>{
@@ -2347,7 +2347,7 @@ c.restore()
 }
 badge(225,651,830,53);txt('Chọn đảo để chơi   •   N để nghe   •   '+(Family.enabled?Family.balance()+' sao học tập':'Chơi tự do')+'',640,678,20)
 }
-function render(now){
+function render(now){BaySound.check();
 let dt=min(.05,(now-prev)/1000||0);prev=now;time+=dt
 if(index===-1)menu()
 else if(Family.talking){return requestAnimationFrame(render)}
@@ -2401,7 +2401,7 @@ function choose(i){
   add(main,(m?.cleared?'★ ':'')+n+' · '+title,()=>Family.ask(key,()=>{
     if(i===6)window.rabbitLevel(j)
     else if(i===7){stageChoice=j;openGame(7)}
-    else location.assign('man.html?v=stars2#g='+i+'&l='+n)
+    else location.assign('man.html?v=stars2-bay#g='+i+'&l='+n)
   },()=>choose(i)))
   Family.mark(main.lastChild,key)
  })
@@ -2426,6 +2426,7 @@ keys[k]=1;game.key(k)}
 onkeyup=e=>{delete keys[e.key.toLowerCase()];if(index===0)game.onkeyup(e);else if(index===5&&!paused)game.release(e.key.toLowerCase())}
 onblur=()=>{clearKeys();if(!index)game.onblur();else if(index>0&&result===null)paused=true}
 function pt(e){let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*1280/b.width,(e.clientY-b.top)*720/b.height]}
+cv.addEventListener('touchend',e=>{if(panel.open)e.preventDefault()},{passive:false})
 cv.onpointerdown=e=>{if(index===5&&(!e.isPrimary||e.button!==0))return;wake();let [x,y]=pt(e)
 if(index<0){if(y<85&&x<275){location.href='../';return}let i=Math.floor((x-25)/246),j=Math.floor((y-102)/270);if(i>=0&&i<5&&j>=0&&j<2)choose(i+j*5);return}
 if(y<86&&x<192)return openGame(-1)
@@ -2444,7 +2445,7 @@ cv.onlostpointercapture=e=>{if(index===5&&held&&e.isPrimary){held=false;game.can
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&index===5)clearKeys()})
 Family.canvas(()=>index<0?10:index)
 panel.addEventListener('close',Family.stop)
-Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';if(location.hash==='#dan'||decodeURI(location.pathname).endsWith('/San_khau_8_not.html'))openGame(7);else if(location.hash==="#tho"||location.pathname.endsWith("/Tho_nhay_may.html"))openGame(6);if(/^#chon[0-9]$/.test(location.hash))choose(Number(location.hash.slice(-1)))
+</script><script src="../bay-audio.js?v=1"></script><script>Promise.all([art.decode(),document.fonts.load('20px Vinh')]).then(()=>{c.lineJoin=c.lineCap='round';if(location.hash==='#dan'||decodeURI(location.pathname).endsWith('/San_khau_8_not.html'))openGame(7);else if(location.hash==="#tho"||location.pathname.endsWith("/Tho_nhay_may.html"))openGame(6);if(/^#chon[0-9]$/.test(location.hash))choose(Number(location.hash.slice(-1)))
  history.replaceState(null,'',location.pathname+location.search)
  window.onhashchange=()=>{if(location.hash==='#dan'||location.hash==='#tho')location.reload()}
  window.ready=true;requestAnimationFrame(render)})
