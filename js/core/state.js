@@ -18,6 +18,20 @@
     return Math.round((b - a) / 86400000);
   }
 
+  var VALID_VOICE_PRESETS = ["auto", "female", "male"];
+  var VALID_VOICE_SPEEDS = [0.9, 1.0, 1.12];
+
+  function normalizeVoiceSpeed(val) {
+    var num = Number(val);
+    if (!isFinite(num)) return 1.0;
+    for (var i = 0; i < VALID_VOICE_SPEEDS.length; i++) {
+      if (Math.abs(num - VALID_VOICE_SPEEDS[i]) < 0.015) {
+        return VALID_VOICE_SPEEDS[i];
+      }
+    }
+    return 1.0;
+  }
+
   function createDefaultState() {
     return {
       childName: "",
@@ -38,14 +52,18 @@
       autoRead: true,
       autoReadOverride: false,
       soundOn: true,
+      voicePreset: "auto",
+      voiceSpeed: 1.0,
       totalStudySeconds: 0
     };
   }
 
+  var DEFAULT_STATE = createDefaultState();
+
   var state = loadState();
   var listeners = [];
 
-  function sanitizeState(raw) {
+  function normalizeState(raw) {
     var def = createDefaultState();
     if (!raw || typeof raw !== "object") return def;
 
@@ -69,6 +87,8 @@
     merged.autoRead = Boolean(merged.autoRead);
     merged.autoReadOverride = Boolean(merged.autoReadOverride);
     merged.soundOn = merged.soundOn === undefined ? true : Boolean(merged.soundOn);
+    merged.voicePreset = VALID_VOICE_PRESETS.indexOf(merged.voicePreset) !== -1 ? merged.voicePreset : "auto";
+    merged.voiceSpeed = normalizeVoiceSpeed(merged.voiceSpeed);
     merged.totalStudySeconds = Math.max(0, Number(merged.totalStudySeconds) || 0);
     return merged;
   }
@@ -77,7 +97,7 @@
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
-      return sanitizeState(JSON.parse(raw));
+      return normalizeState(JSON.parse(raw));
     } catch (e) {
       return createDefaultState();
     }
@@ -334,6 +354,19 @@
     saveState();
   }
 
+  function setVoicePreset(preset) {
+    if (VALID_VOICE_PRESETS.indexOf(preset) === -1) return state.voicePreset;
+    state.voicePreset = preset;
+    saveState();
+    return state.voicePreset;
+  }
+
+  function setVoiceSpeed(speed) {
+    state.voiceSpeed = normalizeVoiceSpeed(speed);
+    saveState();
+    return state.voiceSpeed;
+  }
+
   function toggleSetting(key) {
     if (key === "freeExplore") {
       state.freeExplore = !state.freeExplore;
@@ -477,7 +510,7 @@
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         return { ok: false, error: "Mã sao lưu không đúng định dạng Đảo Tri Thức." };
       }
-      state = sanitizeState(parsed);
+      state = normalizeState(parsed);
       saveState();
       evaluateBadges();
       return { ok: true, message: "Đã khôi phục tiến độ của bé " + (state.childName || "") + " thành công!" };
@@ -492,6 +525,7 @@
   }
 
   window.DaoState = {
+    DEFAULT_STATE: DEFAULT_STATE,
     get: function () {
       return state;
     },
@@ -501,6 +535,8 @@
     setGrade: setGrade,
     setChildName: setChildName,
     toggleSetting: toggleSetting,
+    setVoicePreset: setVoicePreset,
+    setVoiceSpeed: setVoiceSpeed,
     isStageUnlocked: isStageUnlocked,
     completeStage: completeStage,
     selectPet: selectPet,

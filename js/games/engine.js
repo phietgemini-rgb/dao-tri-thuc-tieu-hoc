@@ -170,6 +170,37 @@
       qState: null
     };
 
+    var unsubscribeSpeech = null;
+
+    function cleanupSpeechListener() {
+      if (unsubscribeSpeech) {
+        unsubscribeSpeech();
+        unsubscribeSpeech = null;
+      }
+    }
+
+    function getVoiceCycleLabel(preset) {
+      if (preset === "female") return "👩 Cô Vivienne";
+      if (preset === "male") return "👨 Bác Cú Remy";
+      return "🎙️ Phân vai AI";
+    }
+
+    function syncSpeakButtonState(speaking) {
+      var btn = document.getElementById("btn-speak-q");
+      if (!btn) return;
+      var q = questions[session.idx];
+      var isOn = Boolean(speaking);
+      btn.classList.toggle("is-speaking", isOn);
+      var lbl = btn.querySelector(".btn-speak-label");
+      if (lbl) {
+        lbl.textContent = isOn ? "Đang đọc..." : (q && q.lang === "en" ? "Nghe EN" : "Đọc đề");
+      }
+    }
+
+    if (window.DaoAudio && typeof window.DaoAudio.onSpeechStateChange === "function") {
+      unsubscribeSpeech = window.DaoAudio.onSpeechStateChange(syncSpeakButtonState);
+    }
+
     function getSpeechText(q) {
       if (q.speech) return q.speech;
       if (q.type === "story_choice" && q.story) {
@@ -181,7 +212,12 @@
     function autoReadIfNeeded(q) {
       var st = window.DaoState.get();
       if (st.soundOn && st.autoRead) {
-        window.DaoAudio.speak(getSpeechText(q), q.lang || "vi", { force: false });
+        window.DaoAudio.speak(getSpeechText(q), q.lang || "vi", {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          role: "question",
+          force: false
+        });
       }
     }
 
@@ -316,19 +352,29 @@
     }
 
     function renderOwlBar(q) {
-      var speechText = getSpeechText(q);
+      var st = window.DaoState.get();
+      var preset = st.voicePreset || "auto";
+      var speaking = Boolean(window.DaoAudio && typeof window.DaoAudio.isSpeaking === "function" && window.DaoAudio.isSpeaking());
+      var voiceMeta = (window.DaoAudio && typeof window.DaoAudio.getVoiceMeta === "function")
+        ? window.DaoAudio.getVoiceMeta({ subjectId: config.subjectId, gradeId: config.gradeId, lang: q.lang || "vi", role: "question" })
+        : { label: "Giọng AI Tự Nhiên" };
       return '<div class="play-owl-bar">' +
-        '<div class="owl-avatar-wrap">' +
+        '<div class="owl-avatar-wrap owl-clickable" id="btn-owl-avatar" role="button" tabindex="0" title="Bấm để nghe Bác Cú cổ vũ" aria-label="Nghe Bác Cú cổ vũ">' +
         '<img src="./assets/mascots/mascot_cu_meo.jpg" alt="Bác Cú Thông Thái" class="owl-avatar-img" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
         '<div class="owl-avatar-fallback" style="display:none;">' + window.DaoVisuals.renderOwlHelperAvatar() + "</div>" +
         "</div>" +
-        '<div class="owl-bubble">' +
-        '<div class="owl-name">Bác Cú Thông Thái</div>' +
+        '<div class="owl-bubble owl-clickable" id="btn-owl-bubble" role="button" tabindex="0" title="Bấm để nghe Bác Cú cổ vũ">' +
+        '<div class="owl-name">Bác Cú Thông Thái • <span class="owl-voice-tag">' + esc(voiceMeta.label) + "</span></div>" +
         '<div class="owl-text">' + esc(session.owlText) + "</div>" +
         "</div>" +
-        '<button type="button" class="btn-speak" id="btn-speak-q" title="Nghe đọc câu hỏi" aria-label="Nghe đọc câu hỏi">' +
-        '<span>🔊</span><span class="btn-speak-label">' + (q.lang === "en" ? "Nghe EN" : "Đọc đề") + "</span>" +
+        '<div class="owl-actions">' +
+        '<button type="button" class="btn-voice-cycle" id="btn-voice-cycle" title="Đổi nhanh chế độ giọng đọc AI">' +
+        esc(getVoiceCycleLabel(preset)) +
         "</button>" +
+        '<button type="button" class="btn-speak' + (speaking ? " is-speaking" : "") + '" id="btn-speak-q" title="Nghe đọc câu hỏi hoặc bấm lại để dừng" aria-label="Nghe đọc câu hỏi">' +
+        '<span>🔊</span><span class="btn-speak-label">' + (speaking ? "Đang đọc..." : (q.lang === "en" ? "Nghe EN" : "Đọc đề")) + "</span>" +
+        "</button>" +
+        "</div>" +
         "</div>";
     }
 
@@ -687,6 +733,7 @@
         exitBtn.onclick = function () {
           window.DaoAudio.playClick();
           window.DaoAudio.stopSpeech();
+          cleanupSpeechListener();
           if (config.onExit) config.onExit();
         };
       }
@@ -695,9 +742,60 @@
       if (speakBtn) {
         speakBtn.onclick = function () {
           window.DaoAudio.playClick();
-          window.DaoAudio.speak(getSpeechText(q), q.lang || "vi", { force: true });
+          if (window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking()) {
+            window.DaoAudio.stopSpeech();
+            return;
+          }
+          window.DaoAudio.speak(getSpeechText(q), q.lang || "vi", {
+            subjectId: config.subjectId,
+            gradeId: config.gradeId,
+            role: "question",
+            force: true
+          });
         };
       }
+
+      var voiceCycleBtn = document.getElementById("btn-voice-cycle");
+      if (voiceCycleBtn) {
+        voiceCycleBtn.onclick = function () {
+          window.DaoAudio.playClick();
+          var order = ["auto", "female", "male"];
+          var cur = (window.DaoState.get().voicePreset || "auto");
+          var next = order[(order.indexOf(cur) + 1) % order.length];
+          window.DaoState.setVoicePreset(next);
+          voiceCycleBtn.textContent = getVoiceCycleLabel(next);
+          var voiceTag = container.querySelector(".owl-voice-tag");
+          if (voiceTag && window.DaoAudio && typeof window.DaoAudio.getVoiceMeta === "function") {
+            voiceTag.textContent = window.DaoAudio.getVoiceMeta({
+              subjectId: config.subjectId,
+              gradeId: config.gradeId,
+              lang: q.lang || "vi",
+              role: "question"
+            }).label;
+          }
+        };
+      }
+
+      function speakOwlCheer() {
+        window.DaoAudio.playPop();
+        window.DaoAudio.speak(session.owlText, "vi", {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          role: "owl",
+          force: true
+        });
+      }
+
+      [document.getElementById("btn-owl-avatar"), document.getElementById("btn-owl-bubble")].forEach(function (el) {
+        if (!el) return;
+        el.onclick = speakOwlCheer;
+        el.onkeydown = function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            speakOwlCheer();
+          }
+        };
+      });
 
       var nextBtn = document.getElementById("btn-next-q");
       if (nextBtn) {
@@ -1037,6 +1135,7 @@
       if (replayBtn) {
         replayBtn.onclick = function () {
           window.DaoAudio.playClick();
+          cleanupSpeechListener();
           startStage(config);
         };
       }
@@ -1044,6 +1143,7 @@
       if (finishBtn) {
         finishBtn.onclick = function () {
           window.DaoAudio.playClick();
+          cleanupSpeechListener();
           if (config.onExit) config.onExit();
         };
       }

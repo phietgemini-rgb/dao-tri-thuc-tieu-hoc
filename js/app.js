@@ -436,13 +436,36 @@
       "</div>" +
       pHeroHtml +
       '<h2 class="question-prompt">' + esc(q.prompt) + "</h2>" +
+      '<div class="placement-speak-row">' +
+      '<button type="button" class="btn-speak btn-pq-speak' + (window.DaoAudio && window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking() ? " is-speaking" : "") + '" id="btn-pq-speak" aria-label="Đọc câu hỏi">' +
+      '<span>🔊</span><span class="btn-speak-label">' + (window.DaoAudio && window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking() ? "Đang đọc..." : "Đọc câu hỏi") + "</span>" +
+      "</button>" +
+      "</div>" +
       '<div class="options-grid' + (hasLongPlacementOpt ? " is-long-grid" : "") + '">' + optsHtml + "</div>" +
       feedbackHtml +
       "</div>" +
       "</section>";
 
+    var pqSpeakBtn = document.getElementById("btn-pq-speak");
+    if (pqSpeakBtn) {
+      pqSpeakBtn.onclick = function () {
+        window.DaoAudio.playClick();
+        if (window.DaoAudio.isSpeaking && window.DaoAudio.isSpeaking()) {
+          window.DaoAudio.stopSpeech();
+          return;
+        }
+        window.DaoAudio.speak(q.prompt || "", q.lang || "vi", {
+          subjectId: "toan",
+          gradeId: pGrade,
+          role: "question",
+          force: true
+        });
+      };
+    }
+
     document.getElementById("btn-pq-exit").onclick = function () {
       window.DaoAudio.playClick();
+      window.DaoAudio.stopSpeech();
       ui.view = "welcome";
       render();
     };
@@ -464,6 +487,7 @@
     if (nextBtn) {
       nextBtn.onclick = function () {
         window.DaoAudio.playClick();
+        window.DaoAudio.stopSpeech();
         if (ui.placement.idx < quiz.length - 1) {
           ui.placement.idx += 1;
           ui.placement.chosenIdx = null;
@@ -1147,6 +1171,43 @@
       '<div><div class="setting-title">🔊 Hiệu ứng âm thanh vui nhộn</div><div class="setting-desc">Âm thanh phản hồi khi chọn đáp án, mở khóa và hoàn thành chặng.</div></div>' +
       '<button type="button" class="switch-btn' + (st.soundOn ? " is-on" : "") + '" id="btn-set-sound">' + (st.soundOn ? "ĐANG BẬT" : "ĐANG TẮT") + "</button>" +
       "</div>" +
+      '<div class="voice-ai-box">' +
+      '<div class="voice-ai-head">' +
+      '<div class="setting-title">🎙️ Giọng đọc AI Tự Nhiên (Neural AI)</div>' +
+      '<div class="setting-desc">Giọng đọc truyền cảm chuẩn sư phạm, tự động phân vai giáo viên Việt/Anh và Bác Cú Thông Thái.</div>' +
+      "</div>" +
+      '<div class="voice-preset-grid">' +
+      [
+        { id: "auto", icon: "🎭", name: "Phân vai AI thông minh", desc: "Tự động chọn Cô Vivienne, Bác Cú Remy, Cô Ava & Chú Andrew theo môn học" },
+        { id: "female", icon: "👩", name: "Giọng Nữ (Cô Vivienne & Cô Ava)", desc: "Giọng cô giáo truyền cảm, nhẹ nhàng xuyên suốt mọi bài học" },
+        { id: "male", icon: "👨", name: "Giọng Nam (Bác Cú Remy & Chú Andrew)", desc: "Giọng thầy giáo ấm áp, rõ ràng cho mọi chặng thử thách" }
+      ].map(function (vp) {
+        var active = (st.voicePreset || "auto") === vp.id;
+        return '<button type="button" class="voice-preset-card' + (active ? " is-active" : "") + '" data-voice-preset="' + vp.id + '">' +
+          '<div class="voice-preset-top"><span class="voice-preset-icon">' + vp.icon + '</span><span class="voice-preset-name">' + vp.name + "</span></div>" +
+          '<div class="voice-preset-desc">' + vp.desc + "</div>" +
+          "</button>";
+      }).join("") +
+      "</div>" +
+      '<div class="voice-speed-wrap">' +
+      '<span class="voice-sub-label">⏱️ Tốc độ đọc:</span>' +
+      '<div class="voice-speed-group">' +
+      [
+        { val: 0.9, label: "0.9x Chậm" },
+        { val: 1.0, label: "1.0x Chuẩn" },
+        { val: 1.12, label: "1.12x Nhanh" }
+      ].map(function (sp) {
+        var curSpeed = Number(st.voiceSpeed) || 1.0;
+        var active = Math.abs(curSpeed - sp.val) < 0.015;
+        return '<button type="button" class="voice-speed-btn' + (active ? " is-active" : "") + '" data-voice-speed="' + sp.val + '">' + sp.label + "</button>";
+      }).join("") +
+      "</div>" +
+      "</div>" +
+      '<div class="voice-demo-row">' +
+      '<button type="button" class="btn btn-soft btn-voice-demo" id="btn-demo-voice-vi">🔊 Nghe thử Tiếng Việt</button>' +
+      '<button type="button" class="btn btn-soft btn-voice-demo" id="btn-demo-voice-en">🔊 Nghe thử Tiếng Anh</button>' +
+      "</div>" +
+      "</div>" +
       '<div class="setting-row">' +
       '<div><div class="setting-title">👀 Nhắc nghỉ mắt (20-20-20)</div><div class="setting-desc">Tổng thời gian học đã lưu: <b>' + formatStudyTime(st.totalStudySeconds + ui.sessionStudySeconds) + '</b>. Tự động nhắc mỗi 20 phút.</div></div>' +
       '<button type="button" class="btn btn-soft" id="btn-test-eyecare">Xem nhắc nghỉ mắt</button>' +
@@ -1212,8 +1273,35 @@
     document.getElementById("btn-set-sound").onclick = function () {
       var val = window.DaoState.toggleSetting("soundOn");
       if (val) window.DaoAudio.playClick();
+      else window.DaoAudio.stopSpeech();
       showToast(val ? "Đã bật âm thanh 🔊" : "Đã tắt âm thanh 🔇");
       render();
+    };
+    main.querySelectorAll("[data-voice-preset]").forEach(function (btn) {
+      btn.onclick = function () {
+        window.DaoAudio.playClick();
+        var preset = btn.getAttribute("data-voice-preset");
+        window.DaoState.setVoicePreset(preset);
+        showToast("Đã chọn chế độ giọng AI mới 🎙️");
+        render();
+      };
+    });
+    main.querySelectorAll("[data-voice-speed]").forEach(function (btn) {
+      btn.onclick = function () {
+        window.DaoAudio.playClick();
+        var spd = parseFloat(btn.getAttribute("data-voice-speed"));
+        window.DaoState.setVoiceSpeed(spd);
+        showToast("Đã chỉnh tốc độ đọc " + spd + "x ⏱️");
+        render();
+      };
+    });
+    document.getElementById("btn-demo-voice-vi").onclick = function () {
+      window.DaoAudio.playClick();
+      window.DaoAudio.playDemo(window.DaoState.get().voicePreset, "vi");
+    };
+    document.getElementById("btn-demo-voice-en").onclick = function () {
+      window.DaoAudio.playClick();
+      window.DaoAudio.playDemo(window.DaoState.get().voicePreset, "en");
     };
     document.getElementById("btn-test-eyecare").onclick = function () {
       showEyeCareReminder();
@@ -1348,6 +1436,19 @@
     startStudyTimer();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.DaoAudio && typeof window.DaoAudio.onSpeechStateChange === "function") {
+      window.DaoAudio.onSpeechStateChange(function (speaking) {
+        var pqBtn = document.getElementById("btn-pq-speak");
+        if (!pqBtn) return;
+        pqBtn.classList.toggle("is-speaking", Boolean(speaking));
+        var lbl = pqBtn.querySelector(".btn-speak-label");
+        if (lbl) {
+          lbl.textContent = speaking ? "Đang đọc..." : "Đọc câu hỏi";
+        }
+      });
+    }
+    init();
+  });
   window.DaoApp = { render: render };
 })();
