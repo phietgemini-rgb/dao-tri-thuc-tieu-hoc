@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đảo nhiệm vụ</title>
+<style>@font-face{font-family:Viet;src:url(viet.ttf)}*{box-sizing:border-box}body{margin:0;color:#073558;background:linear-gradient(#91edff,#e4fff8 70%);min-height:100vh;font:18px/1.5 Viet,Arial,sans-serif;text-align:center}main{max-width:1150px;margin:auto;padding:16px}button,a{display:inline-block;background:white;color:#12426a;font:inherit;border:2px solid #a5ddee;box-shadow:0 4px #5babc8;border-radius:18px;padding:9px 15px;margin:5px;text-decoration:none;cursor:pointer}button:hover,a:hover,:focus-visible{outline:4px solid #ffb113}button:active{transform:translateY(3px)}header{display:flex;align-items:center;justify-content:space-between}h1,h2,p{margin:12px auto}h1{font-size:clamp(25px,4vw,42px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:10px}.grid button{padding:14px 4px;background:linear-gradient(#fff,#eafaff);font-size:21px}.isle{display:block;background:url(lands.png);background-size:500% 200%;width:min(205px,90%);aspect-ratio:1;margin:auto}.tag{display:block;font-size:16px;color:#087262}details,.panel{background:#ffffffb5;border:3px solid white;border-radius:24px;padding:16px;margin:20px 0}summary{cursor:pointer}.ok{background:#cbffb7}.go{background:#ffdb57;border-color:#ffc13e}#stage{margin:14px auto}#intro{max-width:990px;font-size:clamp(17px,2vw,22px)}dialog{border:4px solid #9af6ff;border-radius:30px;color:#073558;max-width:min(600px,93%)}dialog::backdrop{background:#002441aa}@media(max-width:650px){body{font-size:15px}main{padding:7px}.grid{grid-template-columns:1fr 1fr;gap:2px}.grid button{font-size:16px}.tag{font-size:13px}button,a{padding:7px;margin:4px}}</style>
+<main><header><a href="../">‹ Trang chủ</a><button id="back">Các đảo</button></header><section id="content"></section></main>
+<dialog id="success"><h2>⭐ Hoàn thành!</h2><p id="why"></p><button onclick="list()">Chọn nhiệm vụ</button><button id="next" class="go">Tiếp tục ›</button></dialog>
+<script src="data.js"></script><script src="ben.js"></script><script src="thu.js"></script><script src="robot.js"></script>
+<script>
+const names=['Bến hàng tí hon','Bưu điện rừng xanh','Robot cứu hộ','Vịnh Rái Cá'],groups=['ben','thu','robot','vrc'],sets=groups.map((g,i)=>i===3?bay:tasks.filter(q=>q.tro===g)),view=document.getElementById('content'),dialog=document.querySelector('dialog')
+let id=0
+function done(q){try{return !!localStorage.getItem('dao.missions.'+q.id)}catch{return false}}
+function menu(){dialog.close();view.innerHTML='<h1>Đảo nhiệm vụ</h1><p>Chọn một hòn đảo để bắt đầu!</p><div class="grid">'+names.map((name,i)=>'<button onclick="list('+i+')"><span class="isle" style="background-position:'+([0,25,25,100][i])+'% '+(i===2?100:0)+'%"></span>'+name+'<span class="tag">'+sets[i].filter(done).length+' / '+sets[i].length+' '+(i===3?'màn':'nhiệm vụ')+'</span></button>').join('')+'</div><details><summary>Góc ý tưởng • Hai trò đang đề xuất</summary>'+ideas.map(g=>'<h3>'+g.ten_tro+'</h3><p>'+g.muc_tieu+'</p>').join('')+'</details>'}
+document.getElementById('back').onclick=menu
+function list(i=id){dialog.close();id=i;view.innerHTML='<h1>'+names[i]+'</h1><div class="panel">'+sets[i].map((q,n)=>'<button class="'+(done(q)?'ok':'')+'" onclick="play('+n+')">'+(done(q)?'✓ ':'')+(i===3?q.ten_man:('Nhiệm vụ '+(n+1)+' · Mức '+q.muc))+'</button>').join('')+'</div>';window.scrollTo(0,0)}
+function play(n){dialog.close();let q=sets[id][n];if(!q)return list();if(id===3){location.href='vinh.html?m='+n;return}
+view.innerHTML='<button onclick="list()">‹ '+names[id]+' · '+(n+1)+'/20</button><button onclick="play('+n+')">↻ Làm lại</button><p id="intro"></p><div id="stage"></div><details><summary>💡 Gợi ý</summary><p id="hint"></p></details>'
+document.getElementById('intro').textContent=q.loi_dan
+document.getElementById('hint').textContent=[q.goi_y].flat().join(' ')
+let root=document.getElementById('stage')
+;[ben,thu,robot][id](root,q,()=>{if(!root.isConnected||dialog.open)return;try{localStorage.setItem('dao.missions.'+q.id,'1')}catch{}
+document.getElementById('why').textContent=q.giai_thich||q.ky_nang
+document.getElementById('next').onclick=()=>play(n+1);dialog.showModal()})
+window.scrollTo(0,0)}
+if(location.search==='?bay')list(3);else menu()
+</script></html>
