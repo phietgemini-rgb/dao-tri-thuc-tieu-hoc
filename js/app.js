@@ -338,7 +338,7 @@ var probes = [
     st.individual=p;
     window.DaoState.setChildName(st.childName || "Nhà Thám Hiểm Nhí");
   }
-  function showPersonal() {
+  function showPersonal() {Family.stop();
     ui.view="main"; ui.tab="personal"; ui.isPlaying=false;
     render();
     window.scrollTo(0,0);
@@ -487,6 +487,7 @@ var probes = [
       page('<div class="trail-panel"><div class="trail-step">'+symbols[cursor.m]+' '+strands[cursor.m]+' · Phần '+(cursor.m+1)+'/3 · Câu '+(p.answers.length+1)+'</div>'+
         '<h2>'+esc(item[1])+'</h2>'+missionBoard(item[2])+
         '<button class="btn btn-soft" data-probe="-1">Em chưa biết</button></div>');
+      main.querySelector('.trail-panel h2').after(Family.btn('probe'+probes.flat(2).indexOf(item),'🔊 Đọc đề'));
       playMission(main,item[2],answer);
       main.querySelector("[data-probe]").onclick=function(){answer(-1);};
       function answer(idx){
@@ -778,7 +779,7 @@ var probes = [
   }
 
   // Sân chơi luyện tự do dùng chung câu hỏi nhưng không gọi completeStage.
-  function renderPark(main) {
+  function renderPark(main) {Family.stop();
     var data=getData(), available={};
     Object.values(data.grades).forEach(function(g){
       g.subjects.forEach(function(s){
@@ -828,15 +829,22 @@ var probes = [
         var art=g[3]==="air"?window.DaoGameEngine.balloon():g[3]==="jars"?["Đỏ","Vàng","Xanh lam"].map(window.DaoGameEngine.paintJar).join(""):g[3];
         return '<button type="button" data-park="'+i+'"><span class="park-icon" aria-hidden="true">'+art+'</span><strong>'+g[1]+'</strong><span>'+g[2]+'</span><small>'+set.length+' thử thách　▶</small></button>';
       }).join("")+'</div></section>';
-    main.querySelector("#artist").onclick=function(){openStudio(main);};
+    var info=main.querySelector('.park-hero p');
+      info.textContent=Family.enabled?'Con có '+Family.balance()+' ⭐ · Màn đầu miễn phí. Học bài để mở thêm màn từ 1 ⭐.':'Con có thể chơi tất cả các màn.';
+      info.after(Family.btn(10,'🔊 Nghe'));
+      var artButton=main.querySelector('#artist');
+      artButton.onclick=function(){openStudio(main);};
     main.querySelectorAll("[data-area]").forEach(function(b){b.onclick=function(){
       ui.parkFilter=Number(b.dataset.area); renderPark(main);
     };});
-    main.querySelectorAll("[data-park]").forEach(function(b){b.onclick=function(){
+    main.querySelectorAll("[data-park]").forEach(function(b){
+      b.onclick=function(){Family.stop();
       var game=games[Number(b.dataset.park)],set=lessons(game),prevY=window.scrollY;
       ui.isPlaying=true;renderTopBar();renderBottomNav();window.scrollTo(0,0);
       function leave(){ui.isPlaying=false;render();window.scrollTo(0,prevY);}
       function play(index){
+        const key=index?'park-'+b.dataset.park+'-'+index:null
+        if(Family.locked(key))return Family.ask(key,()=>play(index),leave)
         var item=set[index],sub=item.info.sub,g=item.info.g;
         window.DaoGameEngine.startStage({
           container:main,gradeId:g.id,title:game[1]+" · "+(index+1)+"/"+set.length,subjectId:sub.id,
@@ -866,7 +874,7 @@ var probes = [
       ["Sọc bóng","M223 26Q186 47 220 130H232Q258 48 223 26Z"],
       ["Giỏ mây","M204 145H246L241 169H210Z"]
     ];
-    var undo=[],chosen=0;
+    Family.stop();var undo=[],chosen=0;
     main.innerHTML='<section class="park paint-book"><button class="btn btn-soft" id="studio-back">← Sân chơi</button><h1>Đảo trong mơ</h1>'+
       '<p>Chọn màu rồi chạm từng vùng tranh. Em có thể tô lại bao nhiêu lần cũng được.</p>'+
       '<svg class="canvas-kids" viewBox="0 0 600 320" stroke="#224566" stroke-width="3" stroke-linejoin="round">'+
@@ -874,6 +882,7 @@ var probes = [
       '<path fill="none" pointer-events="none" d="M213 132L216 144M237 132L234 144M26 300q18 8 36 0t36 0M300 288q18 8 36 0t36 0M487 294q18 8 36 0t36 0M167 227q16 6 32 0"/></svg>'+
       '<div class="book-row">'+colors.map(function(n,i){return '<button data-brush="'+i+'" aria-pressed="'+(!i)+'">'+window.DaoGameEngine.paintJar(n)+n+'</button>';}).join("")+'</div>'+
       '<div class="paint-foot"><button id="back-color" class="btn btn-soft" disabled>↶ Hoàn tác</button><output></output></div></section>';
+    main.querySelector('#studio-back').after(Family.btn(12,'🔊 Cách tô'));
     window.scrollTo(0,0);
     var back=main.querySelector("#back-color"), patches=main.querySelectorAll("[data-patch]"), brushes=main.querySelectorAll("[data-brush]");
     function update(){
@@ -1024,7 +1033,7 @@ var probes = [
     box.className = "reef";
     box.setAttribute("aria-labelledby", "reef-title");
     document.body.appendChild(box);
-    var timer, current = Math.floor(Math.random() * rounds.length);
+    var timer, current = 0;
     box.onclose = function () { clearTimeout(timer); box.remove(); };
     function mix(items) {
       var arr = items.slice();
@@ -1051,8 +1060,13 @@ var probes = [
         '<div class="reef-board">' + column("left", "🐚") + column("right", "🪸") + '</div>' +
         '<button type="button" class="btn reef-next">Đổi bộ thẻ ↻</button>';
       box.querySelector(".reef-head button").onclick = function () { box.close(); };
+      box.querySelector('.reef-head').after(Family.btn(16,'🔊 Cách chơi'));
+      box.onclose=Family.stop
       var next = box.querySelector(".reef-next");
-      next.onclick = function () { current = (current + 1) % rounds.length; play(); box.scrollTop = 0; box.querySelector(".reef-card").focus({preventScroll:true}); };
+      const nextIndex=(current+1)%rounds.length
+      const key=nextIndex?'reef-'+ui.browseGrade+'-'+nextIndex:null
+      Family.mark(next,key)
+      next.onclick = function () { if(Family.locked(key))return Family.ask(key,()=>next.click());current=nextIndex; play(); box.scrollTop = 0; box.querySelector(".reef-card").focus({preventScroll:true}); };
       var hint = box.querySelector(".reef-hint");
       function say(message) { hint.textContent = found + "/" + ids.length + " · " + message; }
       say("Lật một thẻ xanh và một thẻ tím nhé!");
@@ -1189,7 +1203,7 @@ var probes = [
 
     enableCardKeys(main);
     var reefPlay = main.querySelector("#reef-play");
-    if (reefPlay) reefPlay.onclick = function () { openReef(rounds); };
+    if (reefPlay) {reefPlay.onclick = function () { openReef(rounds); };}
     if (lesson) {
       document.getElementById("btn-continue-my-grade").onclick = function () {
         resumeLesson(main, lesson, ui.browseGrade);
@@ -1921,6 +1935,7 @@ var probes = [
   }
 
   function render() {
+    Family.stop();Family.refresh();
     var main = document.getElementById("main-content");
     if (!main) return;
 
@@ -1954,15 +1969,20 @@ var probes = [
         break;
       case "parent":
         renderParentTab(main);
+        main.insertAdjacentHTML("afterbegin",'<section class="family-panel"><h2>Dùng sao học tập mở màn</h2><button type="button" id="learn-switch" class="switch-btn '+(Family.enabled?'is-on':'')+'" role="switch" aria-checked="'+Family.enabled+'">'+(Family.enabled?'Đang bật':'Đang tắt')+'</button><p>Tất cả trò chơi đều mở sẵn màn đầu. Bé học bài để kiếm sao, rồi chọn màn muốn mở với giá từ 1 đến 8 sao. Chơi lại miễn phí.</p><p>Màn 2–3 mất 1 sao, 4–5 mất 2 sao, 6–10 mất 3 sao, 11–15 mất 5 sao và 16–20 mất 8 sao.</p><strong>Còn '+Family.balance()+' sao · Đã mở '+Object.keys(window.DaoState.get().openedGames||{}).length+' màn bằng sao</strong><p>Tắt để chơi mọi màn miễn phí. Bật lại vẫn giữ các màn đã mua. Sao dùng chung với cửa hàng thú cưng.</p></section>');
+        main.querySelector('#learn-switch').onclick=function(){window.DaoState.toggleSetting("learnBeforePlay");render();main.querySelector('#learn-switch').focus()};
         main.insertAdjacentHTML("afterbegin",personalEntry());
         break;
       case "map":
       default:
         renderMapTab(main);
+        const hero=main.querySelector('.hero-actions');
+        if(hero)hero.prepend(Family.btn(15,'🔊 Nghe'));
         break;
     }
   }
 
+  window.addEventListener('wallet',()=>renderTopBar())
   function init() {
     window.DaoState.updateStreak();
     var st = window.DaoState.get();

@@ -109,7 +109,7 @@
     } catch (e) {
       // Ignore storage quota / private mode errors gracefully
     }
-    notify();
+    window.Family?.refresh();notify();
   }
 
   function notify() {
@@ -368,6 +368,7 @@
   }
 
   function toggleSetting(key) {
+    if(key==="learnBeforePlay"){state.learnBeforePlay=state.learnBeforePlay===false;saveState();return state.learnBeforePlay;}
     if (key === "freeExplore") {
       state.freeExplore = !state.freeExplore;
     } else if (key === "autoRead") {
