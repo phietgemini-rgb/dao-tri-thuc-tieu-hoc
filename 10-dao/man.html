@@ -1252,7 +1252,7 @@ window.LEVELS_00 = [
 
 /* === g01_vuon_ca_rot : levels.js === */
 
-// g01_vuon_ca_rot - Dữ liệu màn chơi Đợt 1 (Màn 1, 10, 20)
+// g01_vuon_ca_rot - Dữ liệu màn chơi Đợt 2 (10 màn: 1, 2, 3, 5, 6, 8, 10, 11, 15, 20)
 window.LEVELS_01 = [
  {
   code: 'G01_L01',
@@ -1307,6 +1307,349 @@ window.LEVELS_01 = [
       { type: 'click', x: 438, y: 494, afterMs: 50 },
       { type: 'click', x: 720, y: 494, afterMs: 50 },
       { type: 'click', x: 1075, y: 496, afterMs: 50 },
+      { type: 'wait', ms: 400 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L02',
+  num: 2,
+  stage: 1,
+  isSafeIntro: false,
+  origin: 'new',
+  title: 'Nhịp hái gọi mưa',
+  goal: 'Hái liên tiếp 3 củ để gọi mưa tưới miễn phí và thu đủ 14 củ cà rốt',
+  hint: 'Hái 3 củ liên tiếp trong 2.5 giây sẽ kích hoạt mưa tưới miễn phí 5 giây',
+  skillTag: 'G01_SKILL_COMBO_RAIN',
+  skillLabel: 'Tận dụng nhịp thu hoạch liên tiếp ×3 để kích hoạt mưa miễn phí',
+  novelty: 'Mở khóa độ ẩm nhẹ + bể dự trữ lớn 14 đơn vị + combo hái ×3 gọi mưa miễn phí',
+  winRule: 'Thu hoạch đủ 14 củ cà rốt trong 72 giây',
+  bonusRule: 'Đạt 3 sao khi không để củ héo và còn dư từ 25% thời gian',
+  seed: 1102,
+  signature: 'G01_SIG_02_6P_CARROT14_COMBORAIN_INTRO',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['carrot'],
+   initialPlots: [
+    { crop: 'carrot', stage: 2, t: 2.5, moisture: 80 },
+    { crop: 'carrot', stage: 2, t: 2.5, moisture: 80 },
+    { crop: 'carrot', stage: 2, t: 2.5, moisture: 80 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 25 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 25 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 35 },
+   ],
+   timeLimit: 72,
+   waterStart: 4,
+   waterCap: 6,
+   tankStart: 12,
+   tankCap: 14,
+   waterPower: 70,
+   evapRate: 0.8,
+   drinkScale: 0.7,
+   wellRecharge: 0.25,
+   rainEvents: [],
+   orders: [{ title: 'Thu hoạch Combo', req: { carrot: 14 } }],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 156, y: 494, afterMs: 60 },
+    { type: 'click', x: 438, y: 494, afterMs: 60 },
+    { type: 'click', x: 720, y: 494, afterMs: 60 },
+    { type: 'wait', ms: 1700 },
+    { type: 'click', x: 156, y: 272, afterMs: 50 },
+    { type: 'click', x: 438, y: 272, afterMs: 50 },
+    { type: 'click', x: 720, y: 272, afterMs: 50 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 55000,
+     actions: [
+      { type: 'click', x: 156, y: 272, afterMs: 45 },
+      { type: 'click', x: 438, y: 272, afterMs: 45 },
+      { type: 'click', x: 720, y: 272, afterMs: 45 },
+      { type: 'click', x: 156, y: 494, afterMs: 45 },
+      { type: 'click', x: 438, y: 494, afterMs: 45 },
+      { type: 'click', x: 720, y: 494, afterMs: 45 },
+      { type: 'click', x: 1075, y: 496, afterMs: 45 },
+      { type: 'wait', ms: 380 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L03',
+  num: 3,
+  stage: 1,
+  isSafeIntro: false,
+  origin: 'new',
+  title: 'Đất khô đón rào',
+  goal: 'Vượt qua đất khô ban đầu, đón cơn mưa rào phút 9s để thu 15 củ cà rốt',
+  hint: 'Nước đầu ván ít • Canh cơn mưa rào tự nhiên hồi ẩm đất và đầy bể nước',
+  skillTag: 'G01_SKILL_NATURAL_RAIN_TIMING',
+  skillLabel: 'Quản lý nước tiết kiệm trước khi đón mưa rào tự nhiên',
+  novelty: 'Đất đầu ván khô (15% ẩm), bể nước 10 đơn vị, đón 1 cơn mưa rào lớn giữa ván',
+  winRule: 'Thu hoạch đủ 15 củ cà rốt trong 75 giây',
+  bonusRule: 'Đạt 3 sao khi không để củ héo và còn dư từ 25% thời gian',
+  seed: 1103,
+  signature: 'G01_SIG_03_6P_CARROT15_TANK10_RAIN1',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['carrot'],
+   initialPlots: [
+    { crop: 'carrot', stage: 1, t: 0, moisture: 18 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 18 },
+    { crop: 'carrot', stage: 2, t: 1.2, moisture: 60 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 15 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 15 },
+    { crop: 'carrot', stage: 2, t: 0.5, moisture: 55 },
+   ],
+   timeLimit: 75,
+   waterStart: 3,
+   waterCap: 5,
+   tankStart: 6,
+   tankCap: 10,
+   waterPower: 65,
+   evapRate: 1.5,
+   drinkScale: 0.9,
+   wellRecharge: 0.1,
+   rainEvents: [{ start: 9, duration: 7, tankGain: 0.9, plotGain: 12 }],
+   orders: [{ title: 'Đơn Chợ Sớm', req: { carrot: 15 } }],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 156, y: 272, afterMs: 55 },
+    { type: 'click', x: 438, y: 272, afterMs: 55 },
+    { type: 'click', x: 156, y: 494, afterMs: 55 },
+    { type: 'click', x: 438, y: 494, afterMs: 55 },
+    { type: 'click', x: 1075, y: 496, afterMs: 55 },
+    { type: 'wait', ms: 2600 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 60000,
+     actions: [
+      { type: 'click', x: 156, y: 272, afterMs: 45 },
+      { type: 'click', x: 438, y: 272, afterMs: 45 },
+      { type: 'click', x: 720, y: 272, afterMs: 45 },
+      { type: 'click', x: 156, y: 494, afterMs: 45 },
+      { type: 'click', x: 438, y: 494, afterMs: 45 },
+      { type: 'click', x: 720, y: 494, afterMs: 45 },
+      { type: 'click', x: 1075, y: 496, afterMs: 45 },
+      { type: 'wait', ms: 380 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L05',
+  num: 5,
+  stage: 1,
+  isSafeIntro: false,
+  origin: 'new',
+  title: 'Chốt đơn hai nhịp',
+  goal: 'Dùng bình tưới nhỏ 4 ô giao liền 2 đơn hàng cà rốt (tổng 16 củ)',
+  hint: 'Bình chỉ chứa 4 giọt • Chịu khó ra bể bơm hoặc hái liên tiếp ×3 gọi mưa',
+  skillTag: 'G01_SKILL_SMALL_CAN_2ORDERS',
+  skillLabel: 'Tối ưu lượt bơm bình tưới nhỏ 4 ô cho 2 đơn hàng liên tiếp',
+  novelty: 'Bình tưới thu gọn 4 ô + chia 2 đơn hàng nối tiếp chốt Chặng 1',
+  winRule: 'Hoàn thành cả 2 đơn (16 củ cà rốt) trong 82 giây',
+  bonusRule: 'Đạt 3 sao khi không để củ héo và còn dư từ 25% thời gian',
+  seed: 1105,
+  signature: 'G01_SIG_05_6P_CARROT16_CAP4_2ORDERS',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['carrot'],
+   initialPlots: [
+    { crop: 'carrot', stage: 2, t: 1.5, moisture: 70 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 20 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 30 },
+    { crop: 'carrot', stage: 2, t: 1.5, moisture: 70 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 20 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 30 },
+   ],
+   timeLimit: 82,
+   waterStart: 4,
+   waterCap: 4,
+   tankStart: 8,
+   tankCap: 12,
+   waterPower: 65,
+   evapRate: 1.7,
+   drinkScale: 1.0,
+   wellRecharge: 0.16,
+   rainEvents: [{ start: 12, duration: 6, tankGain: 0.9, plotGain: 11 }],
+   orders: [
+    { title: 'Đơn Chiều', req: { carrot: 8 } },
+    { title: 'Đơn Tối', req: { carrot: 8 } },
+   ],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 438, y: 272, afterMs: 55 },
+    { type: 'click', x: 720, y: 272, afterMs: 55 },
+    { type: 'click', x: 438, y: 494, afterMs: 55 },
+    { type: 'click', x: 720, y: 494, afterMs: 55 },
+    { type: 'click', x: 1075, y: 496, afterMs: 55 },
+    { type: 'wait', ms: 2600 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 65000,
+     actions: [
+      { type: 'click', x: 156, y: 272, afterMs: 45 },
+      { type: 'click', x: 438, y: 272, afterMs: 45 },
+      { type: 'click', x: 720, y: 272, afterMs: 45 },
+      { type: 'click', x: 156, y: 494, afterMs: 45 },
+      { type: 'click', x: 438, y: 494, afterMs: 45 },
+      { type: 'click', x: 720, y: 494, afterMs: 45 },
+      { type: 'click', x: 1075, y: 496, afterMs: 45 },
+      { type: 'wait', ms: 380 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L06',
+  num: 6,
+  stage: 2,
+  isSafeIntro: true,
+  origin: 'new',
+  title: 'Vườn cải xanh mát',
+  goal: 'Mở khóa Cải xanh chín nhanh 3 giây, phối hợp với Cà rốt giao rổ rau 12 cây',
+  hint: 'Nhấn phím 1/2 hoặc chạm khay trên để đổi giữa Cải xanh (3s) và Cà rốt (4s)',
+  skillTag: 'G01_SKILL_UNLOCK_GREENS',
+  skillLabel: 'Làm quen chuyển đổi 2 loại hạt giống với chu kỳ chín khác nhau',
+  novelty: 'Màn mở đầu Chặng 2 (isSafeIntro), mở khóa cây Cải xanh 3 giây & khay chọn hạt',
+  winRule: 'Thu hoạch đủ 8 Cải xanh và 4 Cà rốt trong 78 giây',
+  bonusRule: 'Đạt 3 sao khi không để cây héo và còn dư từ 25% thời gian',
+  seed: 1106,
+  signature: 'G01_SIG_06_6P_GREENS8_CARROT4_SAFEINTRO',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['greens', 'carrot'],
+   initialPlots: [
+    { crop: 'greens', stage: 2, t: 1.0, moisture: 80 },
+    { crop: 'greens', stage: 2, t: 1.0, moisture: 80 },
+    { crop: 'greens', stage: 1, t: 0, moisture: 30 },
+    { crop: 'carrot', stage: 2, t: 1.0, moisture: 80 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 35 },
+    { crop: 'greens', stage: 0, t: 0, moisture: 40 },
+   ],
+   timeLimit: 78,
+   waterStart: 5,
+   waterCap: 6,
+   tankStart: 12,
+   tankCap: 14,
+   waterPower: 65,
+   evapRate: 1.2,
+   drinkScale: 0.85,
+   wellRecharge: 0.2,
+   rainEvents: [{ start: 11, duration: 6, tankGain: 0.8, plotGain: 10 }],
+   orders: [{ title: 'Rổ Rau Sạch', req: { greens: 8, carrot: 4 } }],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 720, y: 272, afterMs: 55 },
+    { type: 'click', x: 122, y: 124, afterMs: 55 },
+    { type: 'click', x: 720, y: 494, afterMs: 55 },
+    { type: 'click', x: 326, y: 124, afterMs: 55 },
+    { type: 'click', x: 438, y: 494, afterMs: 55 },
+    { type: 'click', x: 1075, y: 496, afterMs: 55 },
+    { type: 'wait', ms: 2200 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 60000,
+     actions: [
+      { type: 'click', x: 122, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 272, afterMs: 40 },
+      { type: 'click', x: 438, y: 272, afterMs: 40 },
+      { type: 'click', x: 720, y: 272, afterMs: 40 },
+      { type: 'click', x: 720, y: 494, afterMs: 40 },
+      { type: 'click', x: 326, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 494, afterMs: 40 },
+      { type: 'click', x: 438, y: 494, afterMs: 40 },
+      { type: 'click', x: 1075, y: 496, afterMs: 40 },
+      { type: 'wait', ms: 380 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L08',
+  num: 8,
+  stage: 2,
+  isSafeIntro: false,
+  origin: 'new',
+  title: 'Nắng gắt giữa trưa',
+  goal: 'Chống bay hơi nhanh 2.1/s bằng 2 cơn mưa ngắn và tưới bù để hoàn thành 2 đơn',
+  hint: 'Trời nắng gắt làm đất khô nhanh • Canh mưa giây 9 & 26 và hái ×3 gọi mưa',
+  skillTag: 'G01_SKILL_HOT_EVAP_2RAIN',
+  skillLabel: 'Giữ độ ẩm trong điều kiện nắng gắt bay hơi nhanh với 2 cơn mưa ngắn',
+  novelty: 'Tốc độ bay hơi cao 2.1/s + 2 cơn mưa ngắn xen kẽ + lệch pha đơn Cải & Cà rốt',
+  winRule: 'Hoàn thành cả 2 đơn (9 Cải xanh + 8 Cà rốt) trong 88 giây',
+  bonusRule: 'Đạt 3 sao khi không để cây héo và còn dư từ 25% thời gian',
+  seed: 1108,
+  signature: 'G01_SIG_08_6P_2CROPS_EVAP21_RAIN2',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['greens', 'carrot'],
+   initialPlots: [
+    { crop: 'greens', stage: 2, t: 0.8, moisture: 65 },
+    { crop: 'greens', stage: 1, t: 0, moisture: 18 },
+    { crop: 'greens', stage: 0, t: 0, moisture: 25 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 18 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 25 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 25 },
+   ],
+   timeLimit: 88,
+   waterStart: 4,
+   waterCap: 6,
+   tankStart: 8,
+   tankCap: 12,
+   waterPower: 65,
+   evapRate: 2.1,
+   drinkScale: 1.0,
+   wellRecharge: 0.14,
+   rainEvents: [
+    { start: 9, duration: 5, tankGain: 1.0, plotGain: 13 },
+    { start: 26, duration: 5, tankGain: 1.0, plotGain: 13 },
+   ],
+   orders: [
+    { title: 'Tiệm Rau', req: { greens: 5, carrot: 3 } },
+    { title: 'Bếp Ăn', req: { greens: 4, carrot: 5 } },
+   ],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 122, y: 124, afterMs: 50 },
+    { type: 'click', x: 438, y: 272, afterMs: 50 },
+    { type: 'click', x: 720, y: 272, afterMs: 50 },
+    { type: 'click', x: 326, y: 124, afterMs: 50 },
+    { type: 'click', x: 156, y: 494, afterMs: 50 },
+    { type: 'click', x: 438, y: 494, afterMs: 50 },
+    { type: 'click', x: 720, y: 494, afterMs: 50 },
+    { type: 'click', x: 1075, y: 496, afterMs: 50 },
+    { type: 'wait', ms: 2400 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 68000,
+     actions: [
+      { type: 'click', x: 122, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 272, afterMs: 40 },
+      { type: 'click', x: 438, y: 272, afterMs: 40 },
+      { type: 'click', x: 720, y: 272, afterMs: 40 },
+      { type: 'click', x: 326, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 494, afterMs: 40 },
+      { type: 'click', x: 438, y: 494, afterMs: 40 },
+      { type: 'click', x: 720, y: 494, afterMs: 40 },
+      { type: 'click', x: 1075, y: 496, afterMs: 40 },
       { type: 'wait', ms: 400 },
      ],
     },
@@ -1381,6 +1724,157 @@ window.LEVELS_01 = [
       { type: 'click', x: 720, y: 494, afterMs: 40 },
       { type: 'click', x: 1075, y: 496, afterMs: 40 },
       { type: 'wait', ms: 420 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L11',
+  num: 11,
+  stage: 3,
+  isSafeIntro: true,
+  origin: 'new',
+  title: 'Mùa bí đầu tiên',
+  goal: 'Mở khóa Bí đỏ 7 giây uống nước nhiều, phối hợp Cà rốt thu đủ 10 nông sản',
+  hint: 'Bí đỏ lớn 7s và uống nhiều nước • Tưới thêm khi thanh ẩm xuống thấp',
+  skillTag: 'G01_SKILL_UNLOCK_PUMPKIN',
+  skillLabel: 'Làm quen chu kỳ Bí đỏ dài 7 giây và bổ sung độ ẩm giữa kỳ',
+  novelty: 'Màn mở đầu Chặng 3 (isSafeIntro), mở khóa cây Bí đỏ 7s khát nước trên 6 luống',
+  winRule: 'Thu hoạch đủ 6 Cà rốt và 4 Bí đỏ trong 92 giây',
+  bonusRule: 'Đạt 3 sao khi không để cây héo và còn dư từ 25% thời gian',
+  seed: 1111,
+  signature: 'G01_SIG_11_6P_CARROT6_PUMPKIN4_SAFEINTRO',
+  config: {
+   legacyMode: false,
+   plots: 6,
+   crops: ['carrot', 'pumpkin'],
+   initialPlots: [
+    { crop: 'carrot', stage: 2, t: 1.5, moisture: 80 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 25 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 35 },
+    { crop: 'pumpkin', stage: 2, t: 2.5, moisture: 85 },
+    { crop: 'pumpkin', stage: 1, t: 0, moisture: 25 },
+    { crop: 'pumpkin', stage: 0, t: 0, moisture: 35 },
+   ],
+   timeLimit: 92,
+   waterStart: 5,
+   waterCap: 6,
+   tankStart: 13,
+   tankCap: 16,
+   waterPower: 65,
+   evapRate: 1.4,
+   drinkScale: 0.9,
+   wellRecharge: 0.22,
+   rainEvents: [{ start: 10, duration: 7, tankGain: 0.85, plotGain: 12 }],
+   orders: [{ title: 'Vụ Bí Đầu', req: { carrot: 6, pumpkin: 4 } }],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 122, y: 124, afterMs: 55 },
+    { type: 'click', x: 438, y: 272, afterMs: 55 },
+    { type: 'click', x: 720, y: 272, afterMs: 55 },
+    { type: 'click', x: 326, y: 124, afterMs: 55 },
+    { type: 'click', x: 438, y: 494, afterMs: 55 },
+    { type: 'click', x: 720, y: 494, afterMs: 55 },
+    { type: 'click', x: 1075, y: 496, afterMs: 55 },
+    { type: 'wait', ms: 2600 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 70000,
+     actions: [
+      { type: 'click', x: 122, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 272, afterMs: 40 },
+      { type: 'click', x: 438, y: 272, afterMs: 40 },
+      { type: 'click', x: 720, y: 272, afterMs: 40 },
+      { type: 'click', x: 326, y: 124, afterMs: 40 },
+      { type: 'click', x: 156, y: 494, afterMs: 40 },
+      { type: 'click', x: 438, y: 494, afterMs: 40 },
+      { type: 'click', x: 720, y: 494, afterMs: 40 },
+      { type: 'click', x: 1075, y: 496, afterMs: 40 },
+      { type: 'wait', ms: 420 },
+     ],
+    },
+   ],
+  },
+ },
+ {
+  code: 'G01_L15',
+  num: 15,
+  stage: 3,
+  isSafeIntro: false,
+  origin: 'new',
+  title: 'Vườn rộng tám ô',
+  goal: 'Mở rộng lên 8 luống, trồng đủ 3 loại cây qua 2 đơn hàng lớn',
+  hint: 'Chia 8 luống hợp lý cho Cải (3s), Cà rốt (4s) và Bí đỏ (7s)',
+  skillTag: 'G01_SKILL_8PLOTS_3CROPS_2ORDERS',
+  skillLabel: 'Phân bổ 8 luống cho 3 loại cây đồng thời qua 2 đơn hàng đa dạng',
+  novelty: 'Mở rộng lần đầu lên 8 luống đất, đủ 3 loại cây & 2 đơn hàng chốt Chặng 3',
+  winRule: 'Hoàn thành cả 2 đơn (8 Cải xanh, 8 Cà rốt, 5 Bí đỏ) trong 108 giây',
+  bonusRule: 'Đạt 3 sao khi không để cây héo và còn dư từ 25% thời gian',
+  seed: 1115,
+  signature: 'G01_SIG_15_8P_3CROPS_TANK15_2ORDERS',
+  config: {
+   legacyMode: false,
+   plots: 8,
+   crops: ['greens', 'carrot', 'pumpkin'],
+   initialPlots: [
+    { crop: 'greens', stage: 2, t: 1.0, moisture: 75 },
+    { crop: 'greens', stage: 1, t: 0, moisture: 20 },
+    { crop: 'carrot', stage: 2, t: 1.0, moisture: 75 },
+    { crop: 'carrot', stage: 1, t: 0, moisture: 20 },
+    { crop: 'greens', stage: 0, t: 0, moisture: 35 },
+    { crop: 'carrot', stage: 0, t: 0, moisture: 30 },
+    { crop: 'pumpkin', stage: 2, t: 2.0, moisture: 82 },
+    { crop: 'pumpkin', stage: 0, t: 0, moisture: 35 },
+   ],
+   timeLimit: 108,
+   waterStart: 4,
+   waterCap: 6,
+   tankStart: 9,
+   tankCap: 15,
+   waterPower: 65,
+   evapRate: 1.9,
+   drinkScale: 1.0,
+   wellRecharge: 0.16,
+   rainEvents: [
+    { start: 9, duration: 6, tankGain: 0.95, plotGain: 12 },
+    { start: 27, duration: 6, tankGain: 0.95, plotGain: 12 },
+   ],
+   orders: [
+    { title: 'Chợ Sáng', req: { greens: 5, carrot: 4, pumpkin: 2 } },
+    { title: 'Chợ Chiều', req: { greens: 3, carrot: 4, pumpkin: 3 } },
+   ],
+  },
+  testScript: {
+   actions: [
+    { type: 'click', x: 122, y: 124, afterMs: 45 },
+    { type: 'click', x: 340, y: 272, afterMs: 45 },
+    { type: 'click', x: 128, y: 494, afterMs: 45 },
+    { type: 'click', x: 326, y: 124, afterMs: 45 },
+    { type: 'click', x: 764, y: 272, afterMs: 45 },
+    { type: 'click', x: 340, y: 494, afterMs: 45 },
+    { type: 'click', x: 530, y: 124, afterMs: 45 },
+    { type: 'click', x: 764, y: 494, afterMs: 45 },
+    { type: 'click', x: 1075, y: 496, afterMs: 45 },
+    { type: 'wait', ms: 2600 },
+    {
+     type: 'whileNotFinished',
+     timeoutMs: 80000,
+     actions: [
+      { type: 'click', x: 122, y: 124, afterMs: 35 },
+      { type: 'click', x: 128, y: 272, afterMs: 35 },
+      { type: 'click', x: 340, y: 272, afterMs: 35 },
+      { type: 'click', x: 128, y: 494, afterMs: 35 },
+      { type: 'click', x: 326, y: 124, afterMs: 35 },
+      { type: 'click', x: 552, y: 272, afterMs: 35 },
+      { type: 'click', x: 764, y: 272, afterMs: 35 },
+      { type: 'click', x: 340, y: 494, afterMs: 35 },
+      { type: 'click', x: 530, y: 124, afterMs: 35 },
+      { type: 'click', x: 552, y: 494, afterMs: 35 },
+      { type: 'click', x: 764, y: 494, afterMs: 35 },
+      { type: 'click', x: 1075, y: 496, afterMs: 35 },
+      { type: 'wait', ms: 400 },
      ],
     },
    ],
@@ -1637,6 +2131,10 @@ window.LEVELS_01 = [
    let rainTimerFx = 0;
    let rainCollected = 0;
    let actionsCount = 0;
+   let combo = 0;
+   let sinceHarvest = 99;
+   let comboRain = 0;
+   const fly = [];
 
    // Con trỏ điều hướng thống nhất cho Chuột / Cảm ứng / Bàn phím / TV Remote
    let focusArea = 'plot'; // 'seed' | 'plot' | 'well'
@@ -1702,7 +2200,9 @@ window.LEVELS_01 = [
      }
      orderIdx++;
      if (orderIdx < orders.length) {
-      msg = 'Xong đơn! Sang đơn ' + (orderIdx + 1);
+      msg = comboRain > 0 && combo % 3 === 0
+       ? 'Xong đơn! Mưa miễn phí!'
+       : 'Xong đơn! Sang đơn ' + (orderIdx + 1);
       sound(880, 0.22);
      }
     }
@@ -1788,12 +2288,12 @@ window.LEVELS_01 = [
       sound(400);
      }
     } else if (p.stage === 1) {
-     if (water >= 1) {
-      water -= 1;
+     if (water >= 1 || comboRain > 0) {
+      if (comboRain <= 0) water -= 1;
       p.moisture = legacyMode ? 85 : min(100, p.moisture + waterPower);
       p.stage = 2;
       p.t = 0;
-      msg = 'Đang lớn!';
+      msg = comboRain > 0 ? 'Mưa tưới miễn phí!' : 'Đang lớn!';
       sound(590);
      } else {
       msg = Number.isFinite(tankCap) ? 'Ra bể lấy nước!' : 'Ra giếng lấy nước';
@@ -1801,10 +2301,10 @@ window.LEVELS_01 = [
      }
     } else if (p.stage === 2) {
      if (!legacyMode && p.moisture < 70) {
-      if (water >= 1) {
-       water -= 1;
+      if (water >= 1 || comboRain > 0) {
+       if (comboRain <= 0) water -= 1;
        p.moisture = min(100, p.moisture + waterPower);
-       msg = 'Tưới thêm cho ' + def.short;
+       msg = comboRain > 0 ? 'Mưa tưới miễn phí!' : 'Tưới thêm cho ' + def.short;
        sound(620);
       } else {
        msg = 'Hết nước bình!';
@@ -1816,14 +2316,24 @@ window.LEVELS_01 = [
      }
     } else if (p.stage === 3) {
      const cId = p.crop;
+     const b = plotCenter(i);
      harvested[cId] = (harvested[cId] || 0) + 1;
      pantry[cId] = (pantry[cId] || 0) + 1;
      p.stage = 0;
      p.t = 0;
      p.moisture = legacyMode ? 30 : max(0, p.moisture - 10);
+     const comboWindow = ctx.assist ? 3.2 : 2.5;
+     combo = sinceHarvest < comboWindow ? combo + 1 : 1;
+     sinceHarvest = 0;
      banner = 0.8;
-     msg = '+1 ' + CROP_DEFS[cId].name;
-     sound(810);
+     if (combo % 3 === 0) {
+      comboRain = 5.0;
+      msg = 'Mưa tưới miễn phí!';
+     } else {
+      msg = 'Hái liên tiếp ×' + combo;
+     }
+     fly.push({ crop: cId, x: b.x, y: b.y, k: 0 });
+     sound(660 + min(combo, 9) * 43);
      advanceOrders();
     }
    }
@@ -1837,7 +2347,9 @@ window.LEVELS_01 = [
      (p) => p.stage === 1 || (p.stage === 2 && !legacyMode && p.moisture < 20)
     );
     if (thirstyIdx >= 0) {
-     if (water >= 1) return { area: 'plot', idx: thirstyIdx, hint: 'Tưới nước!' };
+     if (water >= 1 || comboRain > 0) {
+      return { area: 'plot', idx: thirstyIdx, hint: comboRain > 0 ? 'Tưới miễn phí!' : 'Tưới nước!' };
+     }
      if (!Number.isFinite(tankCap) || floor(tank) >= 1) return { area: 'well', idx: 0, hint: 'Lấy nước!' };
     }
     const curOrd = orders[orderIdx];
@@ -1864,7 +2376,7 @@ window.LEVELS_01 = [
      ? 'Bình ' + water + '/' + waterCap + ' • Bể ' + floor(tank) + '/' + tankCap
      : 'Bình ' + water + '/' + waterCap;
     const ordTxt = orders.length > 1 && curOrd ? 'Đơn ' + (orderIdx + 1) + '/' + orders.length + ' • ' : '';
-    const rainTxt = rain ? ' • Mưa!' : '';
+    const rainTxt = rain ? ' • Mưa rào!' : comboRain > 0 ? ' • Mưa ×3 (' + ceil(comboRain) + 's)' : '';
     ctx.setLabel(ordTxt + done + '/' + totalTarget + ' • ' + waterTxt + ' • ' + ceil(max(0, time)) + 's' + rainTxt);
    }
 
@@ -1977,10 +2489,13 @@ window.LEVELS_01 = [
     draw(dt) {
      if (finished) return;
      const rainNow = activeRainAt(elapsed);
+     const isRaining = !!rainNow || comboRain > 0;
+     sinceHarvest += dt;
      if (started) {
       time -= dt;
       elapsed += dt;
       rainTimerFx += dt;
+      comboRain = max(0, comboRain - dt);
       if (time <= 0) {
        finished = true;
        ctx.finish(false, {
@@ -1989,11 +2504,13 @@ window.LEVELS_01 = [
        });
        return;
       }
+      const effTankGain = (rainNow ? rainNow.tankGain : 0) + (comboRain > 0 ? 0.35 : 0);
+      const effPlotGain = (rainNow ? rainNow.plotGain : 0) + (comboRain > 0 ? 7.5 : 0);
       if (!legacyMode) {
-       if (rainNow) {
+       if (effTankGain > 0) {
         const tankBefore = tank;
         if (Number.isFinite(tankCap)) {
-         tank = min(tankCap, tank + rainNow.tankGain * dt);
+         tank = min(tankCap, tank + effTankGain * dt);
          rainCollected += max(0, tank - tankBefore);
         }
        } else if (wellRecharge > 0 && Number.isFinite(tankCap)) {
@@ -2003,8 +2520,8 @@ window.LEVELS_01 = [
       for (const p of plots) {
        const def = CROP_DEFS[p.crop] || CROP_DEFS.carrot;
        if (!legacyMode) {
-        if (rainNow) {
-         p.moisture = min(100, p.moisture + rainNow.plotGain * dt);
+        if (effPlotGain > 0) {
+         p.moisture = min(100, p.moisture + effPlotGain * dt);
          if (p.stage === 1 && p.moisture >= 35) {
           p.stage = 2;
           p.t = 0;
@@ -2042,7 +2559,7 @@ window.LEVELS_01 = [
      updateStatusLabel();
 
      // 1. Nền vườn cỏ
-     box(0, 90, 1280, 545, 0, rainNow ? '#7ec452' : '#93d759');
+     box(0, 90, 1280, 545, 0, isRaining ? '#7ec452' : '#93d759');
      for (let i = 0; i < 160; i++) {
       oval((i * 149) % 1280, 98 + ((i * 79) % 532), 9, 4, i % 2 ? '#73bf4c' : '#ace26a');
      }
@@ -2085,17 +2602,19 @@ window.LEVELS_01 = [
       }
 
       // Thanh thời tiết & dự báo mưa
-      box(656, 100, 598, 48, 16, rainNow ? '#136ea3' : '#264d6e', rainNow ? '#8cf0ff' : '#8dd6ff', 3);
+      box(656, 100, 598, 48, 16, isRaining ? '#136ea3' : '#264d6e', isRaining ? '#8cf0ff' : '#8dd6ff', 3);
       if (rainNow) {
        const rem = max(0, rainNow.start + rainNow.duration - elapsed);
        txt('Mưa tự nhiên! +Ẩm đất & +Nước bể (' + ceil(rem) + 's)', 955, 124, 19, '#e7fcff');
+      } else if (comboRain > 0) {
+       txt('Mưa tưới miễn phí! (Combo ×3 • ' + ceil(comboRain) + 's)', 955, 124, 19, '#a5f9ff');
       } else {
        const nxt = nextRainAfter(elapsed);
        if (nxt) {
         const waitS = max(0, nxt.start - elapsed);
-        txt('Nắng • Mưa rào sau ' + ceil(waitS) + 's (Bay hơi ' + evapRate.toFixed(1) + '/s)', 955, 124, 18, '#ffea85');
+        txt('Nắng • Mưa rào sau ' + ceil(waitS) + 's • Hái ×3 gọi mưa', 955, 124, 18, '#ffea85');
        } else {
-        txt('Nắng nhẹ • Quản lý bình & bể nước (Bay hơi ' + evapRate.toFixed(1) + '/s)', 955, 124, 18, '#fff4c2');
+        txt('Nắng nhẹ • Hái liên tiếp ×3 gọi mưa miễn phí!', 955, 124, 18, '#fff4c2');
        }
       }
      }
@@ -2213,7 +2732,7 @@ window.LEVELS_01 = [
       const done = totalDelivered();
       drawCropIcon('carrot', 964, 236, 1.05 + banner * 0.22);
       txt(done + ' / ' + totalTarget, 1118, 224, 38, INK);
-      txt(msg, 1075, 308, 22, LEAF);
+      txt(comboRain > 0 ? 'Mưa tưới cây • ' + ceil(comboRain) + 's' : msg, 1075, 308, 22, comboRain > 0 ? '#0d6e9e' : LEAF);
      } else if (curOrd) {
       const ordHead = orders.length > 1
        ? curOrd.title + ' (' + (orderIdx + 1) + '/' + orders.length + ')'
@@ -2227,7 +2746,7 @@ window.LEVELS_01 = [
        drawCropIcon(cId, ix, 244, 0.62);
        txt(have + '/' + need, ix, 290, 21, have >= need ? '#1f8a3c' : INK);
       });
-      txt(msg, 1075, 330, 19, LEAF);
+      txt(comboRain > 0 ? 'Mưa tưới miễn phí • ' + ceil(comboRain) + 's' : msg, 1075, 330, 19, comboRain > 0 ? '#0d6e9e' : LEAF);
      }
 
      // 5. Bảng Giếng & Bể dự trữ nước (góc phải dưới)
@@ -2282,10 +2801,10 @@ window.LEVELS_01 = [
       txt(assistHint.hint, 1075, 377, 14, INK);
      }
 
-     // 6. Hiệu ứng hạt mưa rơi (nếu đang mưa)
-     if (rainNow) {
+     // 6. Hiệu ứng hạt mưa rơi & nông sản bay vào giỏ
+     if (isRaining) {
       c.save();
-      c.strokeStyle = '#ccf7ff99';
+      c.strokeStyle = comboRain > 0 && !rainNow ? '#73f0ffcc' : '#ccf7ff99';
       c.lineWidth = 2.5;
       for (let i = 0; i < 42; i++) {
        const rx = ((i * 197 + rainTimerFx * 180) % 1320) - 20;
@@ -2296,6 +2815,17 @@ window.LEVELS_01 = [
        c.stroke();
       }
       c.restore();
+     }
+     for (let i = fly.length - 1; i >= 0; i--) {
+      const f = fly[i];
+      f.k += dt * 2.2;
+      if (f.k >= 1) {
+       fly.splice(i, 1);
+      } else {
+       const fx = f.x + (974 - f.x) * f.k;
+       const fy = f.y + (244 - f.y) * f.k - 95 * sin(f.k * PI);
+       drawCropIcon(f.crop, fx, fy, 0.68, f.k * 6);
+      }
      }
     },
     debugState() {
@@ -2317,6 +2847,8 @@ window.LEVELS_01 = [
       totalTarget,
       witheredCount,
       rainCollected: +rainCollected.toFixed(2),
+      combo,
+      comboRain: +comboRain.toFixed(2),
       focusArea,
       plotPos,
       plots: plots.map((p) => ({
@@ -2335,7 +2867,7 @@ window.LEVELS_01 = [
 
 /* === g02_xuong_bong_bay : levels.js === */
 
-// g02_xuong_bong_bay - Dữ liệu màn chơi (Đợt 1: Màn 1, 10, 20)
+// g02_xuong_bong_bay - Dữ liệu màn chơi (Đợt 2: 10 màn 1, 2, 3, 5, 6, 8, 10, 11, 15, 20)
 window.LEVELS_02 = (() => {
  const BTN = [
   { x: 164, y: 556 },  // 0: Đỏ
@@ -2383,22 +2915,209 @@ window.LEVELS_02 = (() => {
    },
    testScript: {
     actions: [
-     // 1: Cam (Đỏ + Vàng)
      clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 120),
-     // 2: Tím (Đỏ + Lam)
      clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 120),
-     // 3: Lục (Vàng + Lam)
      clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 120),
-     // 4: Nâu (Đỏ + Vàng + Lam)
      clk(BTN[0]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 120),
-     // 5: Lục
      clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 120),
-     // 6: Cam
      clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 120),
-     // 7: Nâu
      clk(BTN[0]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 120),
-     // 8: Tím
      clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 150)
+    ]
+   }
+  },
+  {
+   code: 'G02_L02',
+   num: 2,
+   stage: 1,
+   isSafeIntro: false,
+   origin: 'new',
+   title: 'Nhịp pha màu gốc',
+   goal: 'Giao xen kẽ bóng màu gốc và màu pha trong 55 giây',
+   hint: 'Nhận biết nhanh màu đơn 1 giọt và màu pha 2 giọt để giữ chuỗi +4 giây',
+   skillTag: 'G02_SKILL_PRIMARY_SECONDARY_SWITCH',
+   skillLabel: 'Phân biệt màu đơn 1 giọt với màu pha 2 giọt ở tốc độ cao',
+   novelty: 'Xen kẽ màu gốc và màu nhị cấp giúp luyện phản xạ dừng đúng giọt',
+   winRule: 'Giao đủ 8 bóng đúng màu trước khi hết 55 giây',
+   bonusRule: 'Đạt 3 sao khi giao chuẩn 13 giọt và không thả nhầm',
+   seed: 1202,
+   signature: 'G02_SIG_02_1TRAY_FASTMIX_13264536',
+   config: {
+    timeLimit: 55,
+    trayCount: 1,
+    batchSize: 1,
+    windowSize: 1,
+    wrongPenalty: 2,
+    ink: null,
+    parInk: 13,
+    orders: [1, 3, 2, 6, 4, 5, 3, 6]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[0]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 140)
+    ]
+   }
+  },
+  {
+   code: 'G02_L03',
+   num: 3,
+   stage: 1,
+   isSafeIntro: false,
+   origin: 'new',
+   title: 'Kho mực tiết kiệm',
+   goal: 'Pha 8 bóng đúng màu với kho mực giới hạn 6 giọt mỗi màu',
+   hint: 'Mỗi màu gốc chỉ có 6 giọt • Tránh pha thừa phải xả bỏ',
+   skillTag: 'G02_SKILL_INK_BUDGET_INTRO',
+   skillLabel: 'Kiểm soát giọt mực đầu vào khi có giới hạn kho màu gốc',
+   novelty: 'Lần đầu mở kho mực giới hạn 6 giọt/màu buộc pha đúng ngay từ đầu',
+   winRule: 'Giao đủ 8 bóng trong 70 giây trước khi cạn mực',
+   bonusRule: 'Đạt 3 sao khi hoàn thành bằng đúng 15 giọt mực',
+   seed: 1203,
+   signature: 'G02_SIG_03_1TRAY_INK6_32546717',
+   config: {
+    timeLimit: 70,
+    trayCount: 1,
+    batchSize: 1,
+    windowSize: 1,
+    wrongPenalty: 2,
+    ink: { r: 6, y: 6, b: 6 },
+    parInk: 15,
+    orders: [3, 2, 5, 4, 6, 7, 1, 7]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 140)
+    ]
+   }
+  },
+  {
+   code: 'G02_L05',
+   num: 5,
+   stage: 1,
+   isSafeIntro: false,
+   origin: 'new',
+   title: 'Mẻ đôi nâng màu',
+   goal: 'Tận dụng mẻ pha 2 bóng và nâng cấp phần dư thành màu mới',
+   hint: 'Mỗi mẻ làm 2 bóng • Thêm màu gốc vào phần dư để lên màu kế tiếp',
+   skillTag: 'G02_SKILL_BATCH_UPGRADE',
+   skillLabel: 'Nâng cấp phần màu dư trên 1 khay mẻ đôi để tiết kiệm mực',
+   novelty: 'Mở khóa mẻ đôi 2 bóng trên 1 khay, nâng cấp phần dư thay vì xả bỏ',
+   winRule: 'Giao đủ 8 bóng trong 75 giây với lượng mực giới hạn',
+   bonusRule: 'Đạt 3 sao khi chỉ dùng 9 giọt mực qua chuỗi nâng cấp liên hoàn',
+   seed: 1205,
+   signature: 'G02_SIG_05_1TRAY_B2_UPG_33265746',
+   config: {
+    timeLimit: 75,
+    trayCount: 1,
+    batchSize: 2,
+    windowSize: 1,
+    wrongPenalty: 2,
+    ink: { r: 3, y: 5, b: 4 },
+    parInk: 9,
+    orders: [3, 3, 2, 6, 5, 7, 4, 6]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[4], 110),
+     clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[4], 140)
+    ]
+   }
+  },
+  {
+   code: 'G02_L06',
+   num: 6,
+   stage: 2,
+   isSafeIntro: true,
+   origin: 'new',
+   title: 'Làm quen 2 khay',
+   goal: 'Giữ hai màu song song trên 2 khay để giao đơn xen kẽ',
+   hint: 'Chạm Khay 1 hoặc Khay 2 (hoặc phím 1, 2) để cất màu cho đơn sau',
+   skillTag: 'G02_SKILL_2TRAY_INTRO',
+   skillLabel: 'Chuyển đổi giữa 2 khay giữ màu song song theo cặp xen kẽ',
+   novelty: 'Màn mở chặng 2 giới thiệu 2 khay mẻ đôi không giới hạn mực',
+   winRule: 'Giao đủ 8 bóng trong 85 giây',
+   bonusRule: 'Đạt 3 sao khi không xả thừa và giữ nhịp chuỗi thưởng giờ',
+   seed: 1206,
+   signature: 'G02_SIG_06_INTRO2TRAY_36365157',
+   config: {
+    timeLimit: 85,
+    trayCount: 2,
+    batchSize: 2,
+    windowSize: 1,
+    wrongPenalty: 2,
+    ink: null,
+    parInk: 9,
+    orders: [3, 6, 3, 6, 5, 1, 5, 7]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(TRAY2[0]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[4], 110),
+     clk(TRAY2[0]), clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[0]), clk(BTN[4], 110),
+     clk(TRAY2[0]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 140)
+    ]
+   }
+  },
+  {
+   code: 'G02_L08',
+   num: 8,
+   stage: 2,
+   isSafeIntro: false,
+   origin: 'new',
+   title: 'Giữ khay nối màu',
+   goal: 'Giữ màu ở 1 khay trong khi nâng cấp nhiều lần ở khay còn lại',
+   hint: 'Giữ Tím ở Khay 2 chờ đơn sau, dùng Khay 1 nâng Vàng→Cam và Lục→Nâu',
+   skillTag: 'G02_SKILL_HOLD_AND_CHAIN_UPGRADE',
+   skillLabel: 'Kết hợp giữ màu chờ trên 1 khay và nâng cấp chuỗi trên khay kia',
+   novelty: 'Một khay khóa màu chờ dài hạn, khay kia liên tục pha và nâng cấp',
+   winRule: 'Giao đủ 8 bóng trong 90 giây không hết mực',
+   bonusRule: 'Đạt 3 sao khi tối ưu chỉ dùng 10 giọt mực',
+   seed: 1208,
+   signature: 'G02_SIG_08_2TRAY_HOLD_UPG_25367567',
+   config: {
+    timeLimit: 90,
+    trayCount: 2,
+    batchSize: 2,
+    windowSize: 1,
+    wrongPenalty: 2,
+    ink: { r: 5, y: 4, b: 4 },
+    parInk: 10,
+    orders: [2, 5, 3, 6, 7, 5, 6, 7]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[1]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(TRAY2[0]), clk(BTN[0]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[4], 110),
+     clk(TRAY2[1]), clk(BTN[4], 110),
+     clk(TRAY2[0]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[4], 140)
     ]
    }
   },
@@ -2430,22 +3149,100 @@ window.LEVELS_02 = (() => {
    },
    testScript: {
     actions: [
-     // Khay 1 pha Cam (x2) -> giao #1 (Cam)
      clk(BTN[0]), clk(BTN[1]), clk(BTN[4], 120),
-     // Sang Khay 2 pha Lục (x2) -> giao #2 (Lục)
      clk(TRAY2[1]), clk(BTN[1]), clk(BTN[2]), clk(BTN[4], 120),
-     // Quay lại Khay 1 dùng Cam dư -> giao #3 (Cam)
      clk(TRAY2[0]), clk(BTN[4], 120),
-     // Khay 1 pha Tím (x2) -> giao #4 (Tím)
      clk(BTN[0]), clk(BTN[2]), clk(BTN[4], 120),
-     // Sang Khay 2 nâng cấp Lục dư + Đỏ -> Nâu -> giao #5 (Nâu)
      clk(TRAY2[1]), clk(BTN[0]), clk(BTN[4], 120),
-     // Quay lại Khay 1 dùng Tím dư -> giao #6 (Tím)
      clk(TRAY2[0]), clk(BTN[4], 120),
-     // Khay 1 pha Vàng (x2) -> giao #7 (Vàng)
      clk(BTN[1]), clk(BTN[4], 120),
-     // Khay 1 nâng cấp Vàng dư + Đỏ -> Cam -> giao #8 (Cam)
      clk(BTN[0]), clk(BTN[4], 150)
+    ]
+   }
+  },
+  {
+   code: 'G02_L11',
+   num: 11,
+   stage: 3,
+   isSafeIntro: true,
+   origin: 'new',
+   title: 'Chọn thứ tự đơn',
+   goal: 'Quan sát 3 đơn cùng lúc và gom giao các đơn giống màu',
+   hint: 'Chạm vào thẻ đơn cùng màu để giao trọn 1 mẻ mà không phải pha lại',
+   skillTag: 'G02_SKILL_ORDER_WINDOW_INTRO',
+   skillLabel: 'Sắp xếp thứ tự giao trong cửa sổ 3 đơn để gom màu cùng mẻ',
+   novelty: 'Màn mở chặng 3 giới thiệu cửa sổ chọn 3 đơn tự do (không khóa mực)',
+   winRule: 'Giao đủ 8 bóng trong 95 giây',
+   bonusRule: 'Đạt 3 sao khi gom cặp hoàn hảo chỉ với 7 giọt mực',
+   seed: 1211,
+   signature: 'G02_SIG_11_INTRO_WIN3_36356511',
+   config: {
+    timeLimit: 95,
+    trayCount: 2,
+    batchSize: 2,
+    windowSize: 3,
+    wrongPenalty: 2,
+    ink: null,
+    parInk: 7,
+    orders: [3, 6, 3, 5, 6, 5, 1, 1]
+   },
+   testScript: {
+    actions: [
+     clk(BTN[0]), clk(BTN[1]), clk(CARD[0]), clk(BTN[4], 110),
+     clk(CARD[1]), clk(BTN[4], 110),
+     clk(BTN[1]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 110),
+     clk(CARD[1]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 110),
+     clk(CARD[0]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(CARD[0]), clk(BTN[4], 110),
+     clk(CARD[0]), clk(BTN[4], 140)
+    ]
+   }
+  },
+  {
+   code: 'G02_L15',
+   num: 15,
+   stage: 3,
+   isSafeIntro: false,
+   origin: 'new',
+   title: 'Mẻ ba và cửa sổ 3',
+   goal: 'Tận dụng mẻ 3 bóng kết hợp chọn 3 đơn mở để giao trọn 9 bóng',
+   hint: 'Mẻ pha ra 3 bóng • Giữ 1 bóng Tím đến cuối, nâng Lục dư thành Nâu cho 2 đơn',
+   skillTag: 'G02_SKILL_BATCH3_WIN3_OPT',
+   skillLabel: 'Tối ưu mẻ 3 bóng với cửa sổ 3 đơn và giữ mẻ dài hạn',
+   novelty: 'Mở khóa mẻ 3 bóng kết hợp cửa sổ 3 đơn trong kho mực chặt',
+   winRule: 'Giao đủ 9 bóng trong 110 giây không cạn mực',
+   bonusRule: 'Đạt 3 sao khi giữ Tím đến cuối và chỉ dùng 7 giọt mực',
+   seed: 1215,
+   signature: 'G02_SIG_15_2TRAY_B3_W3_353756375',
+   config: {
+    timeLimit: 110,
+    trayCount: 2,
+    batchSize: 3,
+    windowSize: 3,
+    wrongPenalty: 2,
+    ink: { r: 4, y: 3, b: 3 },
+    parInk: 7,
+    orders: [3, 5, 3, 7, 5, 6, 3, 7, 5]
+   },
+   testScript: {
+    actions: [
+     // Khay 1 pha Cam (x3) -> giao #1 (Cam)
+     clk(BTN[0]), clk(BTN[1]), clk(CARD[0]), clk(BTN[4], 110),
+     // Khay 2 pha Tím (x3) -> giao #2 (Tím)
+     clk(TRAY2[1]), clk(BTN[0]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 110),
+     // Khay 1 giao #3 (Cam) -> cửa sổ còn #4(7), #5(5), #6(6)
+     clk(TRAY2[0]), clk(CARD[0]), clk(BTN[4], 110),
+     // Khay 2 giao #5 (Tím) -> cửa sổ còn #4(7), #6(6), #7(3), giữ Tím x1 cho #9
+     clk(TRAY2[1]), clk(CARD[1]), clk(BTN[4], 110),
+     // Khay 1 giao #7 (Cam) -> Khay 1 trống, cửa sổ còn #4(7), #6(6), #8(7)
+     clk(TRAY2[0]), clk(CARD[2]), clk(BTN[4], 110),
+     // Khay 1 pha Lục (x3) -> giao #6 (Lục), nâng Lục x2 + Đỏ -> Nâu x2 -> giao #4 (Nâu) và #8 (Nâu)
+     clk(BTN[1]), clk(BTN[2]), clk(CARD[1]), clk(BTN[4], 110),
+     clk(BTN[0]), clk(CARD[0]), clk(BTN[4], 110),
+     clk(CARD[0]), clk(BTN[4], 110),
+     // Khay 2 giao nốt Tím x1 -> #9 (Tím)
+     clk(TRAY2[1]), clk(CARD[0]), clk(BTN[4], 140)
     ]
    }
   },
@@ -2477,20 +3274,14 @@ window.LEVELS_02 = (() => {
    },
    testScript: {
     actions: [
-     // Khay 1 pha Cam (x2) -> giao đơn #1 (Cam) và #4 (Cam)
      clk(BTN[0]), clk(BTN[1]), clk(CARD[0]), clk(BTN[4], 110),
      clk(CARD[2]), clk(BTN[4], 110),
-     // Khay 1 pha Vàng (x2) -> giao đơn #5 (Vàng), giữ lại Vàng x1
      clk(BTN[1]), clk(CARD[2]), clk(BTN[4], 110),
-     // Sang Khay 2 pha Lục (x2) -> giao đơn #3 (Lục) và #7 (Lục)
      clk(TRAY3[1]), clk(BTN[1]), clk(BTN[2]), clk(CARD[1]), clk(BTN[4], 110),
      clk(CARD[2]), clk(BTN[4], 110),
-     // Khay 2 pha Tím (x2) -> giao đơn #2 (Tím) và #8 (Tím)
      clk(BTN[0]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 110),
      clk(CARD[1]), clk(BTN[4], 110),
-     // Quay lại Khay 1 nâng Vàng x1 + Đỏ + Lam -> Nâu -> giao đơn #6 (Nâu)
      clk(TRAY3[0]), clk(BTN[0]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 110),
-     // Sang Khay 3 pha Đỏ (x2) -> giao đơn #9 (Đỏ), nâng Đỏ x1 + Vàng + Lam -> giao đơn #10 (Nâu)
      clk(TRAY3[2]), clk(BTN[0]), clk(CARD[0]), clk(BTN[4], 110),
      clk(BTN[1]), clk(BTN[2]), clk(CARD[0]), clk(BTN[4], 150)
     ]
@@ -2577,14 +3368,40 @@ window.LEVELS_02 = (() => {
   c.restore();
  }
 
+ function drawPanda(x, y, s = 1, time = 0) {
+  c.save();
+  c.translate(x, y);
+  c.scale(s, s);
+  c.rotate(0.05 * sin(time * 2));
+  for (const d of [-1, 1]) oval(d * 34, -26, 15, 15, INK);
+  oval(0, 0, 48, 39, '#fff9eb', INK, 3);
+  for (const d of [-1, 1]) {
+   c.save();
+   c.translate(d * 19, -3);
+   c.rotate(d * 0.42);
+   oval(0, 0, 11, 14, INK);
+   oval(0, -4, 4, 4, '#fff');
+   c.restore();
+   oval(d * 29, 10, 7, 4, '#ff9e96');
+  }
+  oval(0, 4, 6, 4, INK);
+  path('M-7 11 Q0 19 7 11', null, INK, 2.5);
+  for (const d of [-1, 1]) oval(d * 30, 31, 11, 13, INK);
+  c.restore();
+ }
+
  function drawBalloon(x, y, s, id, showSymbol = true) {
   c.save();
   c.translate(x, y);
   c.scale(s, s);
-  box(-2, 62, 4, 48, 2, INK);
+  path('M0 60 Q-8 78 0 104', null, INK, 3);
   box(-9, 60, 18, 13, 6, COLORS[id], INK, 3);
-  oval(0, 0, 56, 64, COLORS[id], INK, 4);
-  oval(-22, -28, 11, 18, '#ffffff88');
+  const g = c.createRadialGradient(-18, -22, 4, 0, 0, 68);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.28, COLORS[id]);
+  g.addColorStop(1, COLORS[id]);
+  oval(0, 0, 56, 64, g, INK, 4);
+  oval(-22, -28, 10, 17, '#ffffff88');
   oval(-5, -42, 5, 5, '#ffffff99');
   if (showSymbol) {
    drawSymbol(0, 2, 22, id, id === 2 ? '#fffef0' : '#ffffffea', INK);
@@ -2648,6 +3465,8 @@ window.LEVELS_02 = (() => {
    let mistakes = 0;
    let wasteCount = 0;
    let reusedCount = 0;
+   let streak = 0;
+   let streakBonusFlash = 0;
    let finished = false;
    let deadlockTimer = 0;
 
@@ -2872,12 +3691,22 @@ window.LEVELS_02 = (() => {
       tr.charges = 0;
      }
      ensureSelectedOrderValid();
-     sound(830);
+     streak += 1;
+     if (streak % 3 === 0 && doneCount < orders.length) {
+      timeLeft += 4;
+      streakBonusFlash = 1.8;
+      setBanner('Chuỗi 3 bóng liên tiếp • Thưởng +4 giây!', 1.8);
+      sound(960);
+     } else {
+      sound(830);
+     }
      if (doneCount >= orders.length) {
       completeGame(true, `Hoàn thành ${doneCount}/${orders.length} bóng với ${inkUsed} giọt mực!`);
      }
     } else {
      mistakes += 1;
+     streak = 0;
+     streakBonusFlash = 0;
      if (wrongPenalty > 0) timeLeft = max(0, timeLeft - wrongPenalty);
      shake = 0.55;
      shakeTray = activeTray;
@@ -2924,12 +3753,13 @@ window.LEVELS_02 = (() => {
     const targetColor = orders[curOrderIdx] ?? 0;
     const tr = trays[0];
 
-    // Khung Bóng cần giao bên trái
+    // Khung Bóng cần giao bên trái (kèm gấu trúc đồng bộ garden2.js)
     box(48, 126, 408, 308, 32, '#fff9e5', INK, 5);
-    txt('Bóng cần giao', 252, 160, 26, INK);
-    drawBalloon(251, 262 + 5 * sin(t * 3), 0.96, targetColor);
-    if (ctx.assist) recipeChips(252, 362, targetColor, 11);
-    txt(NAMES[targetColor], 252, 403, 24, INK);
+    txt('Đơn của Gấu', 252, 158, 25, INK);
+    drawPanda(134, 286 + 3 * sin(t * 2), 0.92, t);
+    drawBalloon(308, 260 + 5 * sin(t * 3), 0.94, targetColor);
+    if (ctx.assist) recipeChips(308, 358, targetColor, 10);
+    txt(NAMES[targetColor], 308, 401, 24, INK);
 
     // Khung Tiếp theo bên phải
     box(880, 126, 355, 238, 28, '#fff9e5cc', INK, 4);
@@ -2948,8 +3778,10 @@ window.LEVELS_02 = (() => {
     trayHitBoxes = [{ cx: 684, cy: 245, x: 560, y: 120, w: 250, h: 240 }];
     drawBalloon(684 + sx, 242 + 5 * sin(t * 2), 1.42, tr.mask);
     if (ctx.assist && tr.mask) recipeChips(684, 344, tr.mask, 9);
-    box(555, 369, 258, 65, 17, INK);
-    txt(shake > 0 && bannerT > 0 ? bannerMsg : NAMES[tr.mask], 684, 401, 23, '#fff');
+    box(555, 369, 258, 56, 17, INK);
+    txt(shake > 0 && bannerT > 0 ? bannerMsg : NAMES[tr.mask], 684, 397, 23, '#fff');
+    const streakLabel = streakBonusFlash > 0 ? 'Thưởng +4 giây!' : `Giao liền ${streak % 3}/3 • +4 giây`;
+    txt(streakLabel, 684, 444, 17, streakBonusFlash > 0 ? '#116944' : INK);
 
     if (assistHint) {
      txt('Gợi ý: ' + assistHint.reason, 1058, 396, 17, '#125a3d');
@@ -3024,9 +3856,10 @@ window.LEVELS_02 = (() => {
       c.restore();
      });
     } else {
-     txt('Tiến độ xưởng', 1125, 126, 20, INK);
-     txt(doneCount + ' / ' + orders.length + ' bóng', 1125, 174, 28, '#2b6cb0');
-     txt('Mẻ màu: ' + batchSize + ' bóng', 1125, 218, 17, INK);
+     txt('Tiến độ xưởng', 1125, 120, 19, INK);
+     txt(doneCount + ' / ' + orders.length + ' bóng', 1125, 162, 27, '#2b6cb0');
+     txt('Mẻ màu: ' + batchSize + ' bóng', 1125, 198, 16, INK);
+     txt(streakBonusFlash > 0 ? 'Thưởng +4 giây!' : `Chuỗi ${streak % 3}/3 (+4s)`, 1125, 228, 16, streakBonusFlash > 0 ? '#157f4b' : '#6c4ca6');
     }
 
     // 2. Vùng Khay pha màu ở giữa (y: 264..456)
@@ -3151,6 +3984,7 @@ window.LEVELS_02 = (() => {
      fly = max(0, fly - dt);
      shake = max(0, shake - dt);
      bannerT = max(0, bannerT - dt);
+     streakBonusFlash = max(0, streakBonusFlash - dt);
      if (started) {
       timeLeft -= dt;
       if (isDeadlocked()) {
@@ -3247,6 +4081,7 @@ window.LEVELS_02 = (() => {
       mistakes,
       wasteCount,
       reusedCount,
+      streak,
       timeLeft: +timeLeft.toFixed(2),
       finished
      };
@@ -4465,7 +5300,7 @@ window.LEVELS_03 = [
 
 /* === g04_suoi_ve_vuon : levels.js === */
 
-// g04_suoi_ve_vuon - Dữ liệu màn chơi (Đợt 1: Màn 1, 10, 20)
+// g04_suoi_ve_vuon - Dữ liệu màn chơi (Đợt 2: Màn 1, 2, 3, 5, 6, 8, 10, 11, 15, 20)
 (()=>{
  const D=[-7,1,7,-1];
  const rot=(m,n)=>((m<<n)|(m>>(4-n)))&15;
@@ -4475,6 +5310,43 @@ window.LEVELS_03 = [
    if(rot(fromMask,k)===toMask)return k;
   }
   return 0;
+ }
+
+ function buildCellsFromSpec(spec){
+  return spec.map(o=>({
+   mask:o.k==='rock'?0:rot(o.m,o.r||0),
+   kind:o.k,
+   open:o.open!==undefined?o.open:true,
+   repaired:o.rep!==undefined?o.rep:true,
+   fixed:!!o.fixed||o.k==='fixed'||o.k==='valve',
+   solMask:o.s!=null?o.s:o.m,
+   solOpen:o.solOpen!==undefined?o.solOpen:true,
+   solRepaired:true
+  }));
+ }
+
+ function buildSolveActions(cells,orderList){
+  const actions=[];
+  const indices=orderList||cells.map((_,idx)=>idx);
+  indices.forEach(j=>{
+   const c0=cells[j];
+   if(!c0)return;
+   const x=340+100*(j%7),y=162+100*Math.floor(j/7);
+   if(c0.kind==='valve'&&c0.open!==c0.solOpen){
+    actions.push({type:'click',x,y,afterMs:55});
+   }else if(c0.kind==='leak'){
+    if(!c0.repaired)actions.push({type:'click',x,y,afterMs:55});
+    if(!c0.fixed){
+     const turns=minTurnsTo(c0.mask,c0.solMask);
+     for(let k=0;k<turns;k++)actions.push({type:'click',x,y,afterMs:55});
+    }
+   }else if(c0.kind==='pipe'&&!c0.fixed){
+    const turns=minTurnsTo(c0.mask,c0.solMask);
+    for(let k=0;k<turns;k++)actions.push({type:'click',x,y,afterMs:55});
+   }
+  });
+  actions.push({type:'waitUntilWin',timeoutMs:15000});
+  return actions;
  }
 
  // Màn 1 (Chặng 1, origin: 'legacy'): Giữ nguyên 100% từ games[4] bản gốc
@@ -4488,86 +5360,144 @@ window.LEVELS_03 = [
   kind:'pipe',
   solMask:m
  }));
- const L01_ACTIONS=[];
- L01_CELLS.forEach((c0,j)=>{
-  const turns=minTurnsTo(c0.mask,c0.solMask);
-  for(let k=0;k<turns;k++){
-   L01_ACTIONS.push({type:'click',x:340+100*(j%7),y:162+100*Math.floor(j/7),afterMs:50});
-  }
- });
- L01_ACTIONS.push({type:'waitUntilWin',timeoutMs:15000});
+ const L01_ACTIONS=buildSolveActions(L01_CELLS);
 
- // Màn 10 (Chặng 2): Chia nhánh ống T & ngã tư, tưới đồng thời 2 vườn hoa
- // Nguồn: 14 (r=2,c=0, dir=3). Vườn 1: 13 (r=1,c=6, dir=1). Vườn 2: 27 (r=3,c=6, dir=1).
- // (r: số lần xoay CW từ đáp án để tạo trạng thái ban đầu; r=3 chỉ cần 1 lần xoay CW để về đúng)
- const L10_SPEC=[
+ // Màn 2 (Chặng 1): Khúc quanh qua đá — 1 nguồn (7) -> 1 vườn (27)
+ const L02_SPEC=[
   // r=0: 0..6
-  {m:0,k:'rock'},{m:6,k:'pipe'},{m:10,k:'pipe'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'pipe',s:10,r:1},{m:12,k:'pipe',s:12,r:2},{m:0,k:'rock'},
+  {m:0,k:'rock'},{m:6,k:'pipe',r:3},{m:10,k:'pipe',r:1},{m:12,k:'pipe',r:2},{m:9,k:'pipe'},{m:6,k:'pipe'},{m:0,k:'rock'},
   // r=1: 7..13
-  {m:5,k:'pipe'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'pipe',s:10,r:1},{m:15,k:'fixed',s:15},{m:12,k:'pipe',s:12,r:3},{m:3,k:'pipe',s:3,r:2},{m:10,k:'pipe',s:10,r:1},
+  {m:10,k:'pipe',r:1},{m:9,k:'pipe',r:3},{m:0,k:'rock'},{m:5,k:'pipe',r:1},{m:0,k:'rock'},{m:5,k:'pipe'},{m:12,k:'pipe'},
   // r=2: 14..20
-  {m:10,k:'pipe',s:10,r:1},{m:13,k:'pipe',s:13,r:3},{m:0,k:'rock'},{m:5,k:'pipe',s:5},{m:3,k:'pipe',s:3,r:3},{m:12,k:'pipe',s:12,r:3},{m:0,k:'rock'},
+  {m:6,k:'pipe'},{m:0,k:'rock'},{m:0,k:'rock'},{m:5,k:'pipe',r:1},{m:6,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},
   // r=3: 21..27
-  {m:5,k:'pipe'},{m:3,k:'pipe',s:3},{m:10,k:'pipe',s:10},{m:9,k:'pipe',s:9},{m:0,k:'rock'},{m:3,k:'pipe',s:3,r:3},{m:10,k:'pipe',s:10,r:1},
+  {m:5,k:'pipe'},{m:10,k:'pipe'},{m:0,k:'rock'},{m:3,k:'pipe',r:3},{m:9,k:'pipe',r:2},{m:3,k:'pipe',r:3},{m:10,k:'pipe',r:1},
   // r=4: 28..34
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:10,k:'pipe'},{m:0,k:'rock'},{m:3,k:'pipe'},{m:9,k:'pipe'},{m:0,k:'rock'}
+ ];
+ const L02_CELLS=buildCellsFromSpec(L02_SPEC);
+ const L02_ACTIONS=buildSolveActions(L02_CELLS,[7,8,1,2,3,10,17,24,25,18,19,26,27]);
+
+ // Màn 3 (Chặng 1): Nhịp ống cố định — kết nối qua 3 đoạn ống cố định (15, 17, 19)
+ // Nguồn: 21 (dir=3), Đích: 13 (dir=1)
+ const L03_SPEC=[
+  // r=0: 0..6
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:12,k:'pipe'},{m:10,k:'pipe'},{m:6,k:'pipe'},{m:0,k:'rock'},{m:0,k:'rock'},
+  // r=1: 7..13
+  {m:6,k:'pipe'},{m:6,k:'pipe',r:2},{m:12,k:'pipe',r:3},{m:0,k:'rock'},{m:10,k:'pipe'},{m:6,k:'pipe',r:2},{m:10,k:'pipe',r:1},
+  // r=2: 14..20
+  {m:0,k:'rock'},{m:5,k:'fixed'},{m:3,k:'pipe',r:3},{m:10,k:'fixed'},{m:12,k:'pipe',r:2},{m:5,k:'fixed'},{m:0,k:'rock'},
+  // r=3: 21..27
+  {m:10,k:'pipe',r:1},{m:9,k:'pipe',r:3},{m:0,k:'rock'},{m:0,k:'rock'},{m:3,k:'pipe',r:2},{m:9,k:'pipe',r:3},{m:0,k:'rock'},
+  // r=4: 28..34
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:10,k:'pipe'},{m:9,k:'pipe'},{m:3,k:'pipe'},{m:9,k:'pipe'},{m:0,k:'rock'}
+ ];
+ const L03_CELLS=buildCellsFromSpec(L03_SPEC);
+ const L03_ACTIONS=buildSolveActions(L03_CELLS,[21,22,8,9,16,18,25,26,12,13]);
+
+ // Màn 5 (Chặng 1): Tổng kết Chặng 1 — Suối vòng qua đồi (nguồn 0 -> đích 6, dải đá chắn hàng trên)
+ const L05_SPEC=[
+  // r=0: 0..6
+  {m:12,k:'pipe',r:3},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:6,k:'pipe',r:2},
+  // r=1: 7..13
+  {m:5,k:'pipe',r:1},{m:0,k:'rock'},{m:6,k:'pipe'},{m:6,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},{m:5,k:'pipe',r:1},
+  // r=2: 14..20
+  {m:3,k:'pipe',r:2},{m:12,k:'pipe',r:3},{m:0,k:'rock'},{m:5,k:'fixed'},{m:5,k:'pipe',r:1},{m:0,k:'rock'},{m:5,k:'pipe',r:1},
+  // r=3: 21..27
+  {m:5,k:'pipe'},{m:5,k:'pipe',r:1},{m:0,k:'rock'},{m:5,k:'pipe',r:1},{m:5,k:'pipe',r:1},{m:6,k:'pipe',r:2},{m:9,k:'fixed'},
+  // r=4: 28..34
+  {m:3,k:'pipe'},{m:3,k:'fixed'},{m:10,k:'pipe',r:1},{m:9,k:'pipe',r:3},{m:3,k:'pipe',r:2},{m:9,k:'pipe',r:3},{m:0,k:'rock'}
+ ];
+ const L05_CELLS=buildCellsFromSpec(L05_SPEC);
+ const L05_ACTIONS=buildSolveActions(L05_CELLS,[0,7,14,15,22,30,31,24,10,11,18,25,32,33,26,20,13,6]);
+
+ // Màn 6 (Chặng 2, isSafeIntro: true): Ngã ba đầu tiên — chia 1 ống T tới 2 vườn (13 & 27)
+ const L06_SPEC=[
+  // r=0: 0..6
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:10,k:'pipe'},{m:10,k:'pipe'},{m:12,k:'pipe'},{m:6,k:'pipe'},{m:0,k:'rock'},
+  // r=1: 7..13
+  {m:5,k:'pipe'},{m:6,k:'pipe'},{m:6,k:'pipe',r:3},{m:10,k:'pipe',r:1},{m:10,k:'pipe'},{m:10,k:'pipe',r:1},{m:10,k:'pipe',r:1},
+  // r=2: 14..20
+  {m:10,k:'pipe',r:1},{m:10,k:'pipe'},{m:13,k:'pipe',r:3},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},
+  // r=3: 21..27
+  {m:5,k:'pipe'},{m:3,k:'pipe'},{m:3,k:'pipe',r:2},{m:10,k:'pipe',r:1},{m:10,k:'pipe'},{m:10,k:'pipe',r:1},{m:10,k:'pipe',r:1},
+  // r=4: 28..34
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:10,k:'pipe'},{m:10,k:'pipe'},{m:9,k:'pipe'},{m:3,k:'pipe'},{m:0,k:'rock'}
+ ];
+ const L06_CELLS=buildCellsFromSpec(L06_SPEC);
+ const L06_ACTIONS=buildSolveActions(L06_CELLS,[14,16,9,10,12,13,23,24,26,27]);
+
+ // Màn 8 (Chặng 2): Hai nhánh xuyên đá — chia đôi qua 2 vườn góc trên & dưới (6 & 34)
+ const L08_SPEC=[
+  // r=0: 0..6
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:6,k:'pipe',r:3},{m:10,k:'fixed'},{m:12,k:'pipe',r:2},{m:6,k:'pipe',r:3},{m:10,k:'pipe',r:1},
+  // r=1: 7..13
+  {m:5,k:'pipe'},{m:6,k:'pipe',r:2},{m:9,k:'pipe',r:3},{m:0,k:'rock'},{m:3,k:'pipe',r:2},{m:9,k:'pipe',r:3},{m:0,k:'rock'},
+  // r=2: 14..20
+  {m:10,k:'pipe',r:1},{m:13,k:'pipe',r:3},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},
+  // r=3: 21..27
+  {m:5,k:'pipe'},{m:3,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},{m:6,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},
+  // r=4: 28..34
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:3,k:'pipe',r:2},{m:10,k:'fixed'},{m:9,k:'pipe',r:3},{m:3,k:'pipe',r:2},{m:10,k:'pipe',r:1}
+ ];
+ const L08_CELLS=buildCellsFromSpec(L08_SPEC);
+ const L08_ACTIONS=buildSolveActions(L08_CELLS,[14,15,8,9,2,4,11,12,5,6,22,23,30,32,25,26,33,34]);
+
+ // Màn 10 (Chặng 2): Chia nhánh ống T & ngã tư, tưới đồng thời 2 vườn hoa (Đợt 1 giữ nguyên)
+ const L10_SPEC=[
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:10,k:'pipe'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'pipe',s:10,r:1},{m:12,k:'pipe',s:12,r:2},{m:0,k:'rock'},
+  {m:5,k:'pipe'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'pipe',s:10,r:1},{m:15,k:'fixed',s:15},{m:12,k:'pipe',s:12,r:3},{m:3,k:'pipe',s:3,r:2},{m:10,k:'pipe',s:10,r:1},
+  {m:10,k:'pipe',s:10,r:1},{m:13,k:'pipe',s:13,r:3},{m:0,k:'rock'},{m:5,k:'pipe',s:5},{m:3,k:'pipe',s:3,r:3},{m:12,k:'pipe',s:12,r:3},{m:0,k:'rock'},
+  {m:5,k:'pipe'},{m:3,k:'pipe',s:3},{m:10,k:'pipe',s:10},{m:9,k:'pipe',s:9},{m:0,k:'rock'},{m:3,k:'pipe',s:3,r:3},{m:10,k:'pipe',s:10,r:1},
   {m:0,k:'rock'},{m:3,k:'pipe'},{m:10,k:'pipe'},{m:9,k:'pipe'},{m:10,k:'pipe'},{m:9,k:'pipe'},{m:0,k:'rock'}
  ];
- const L10_CELLS=L10_SPEC.map(o=>({
-  mask:o.k==='rock'?0:rot(o.m,o.r||0),
-  kind:o.k,
-  fixed:o.k==='fixed',
-  solMask:o.s!=null?o.s:o.m
- }));
- const L10_NEED=[14,15,8,9,3,4,5,12,13,11,18,19,26,27];
- const L10_ACTIONS=[];
- L10_NEED.forEach(j=>{
-  const c0=L10_CELLS[j];
-  const turns=minTurnsTo(c0.mask,c0.solMask);
-  for(let k=0;k<turns;k++){
-   L10_ACTIONS.push({type:'click',x:340+100*(j%7),y:162+100*Math.floor(j/7),afterMs:60});
-  }
- });
- L10_ACTIONS.push({type:'waitUntilWin',timeoutMs:15000});
+ const L10_CELLS=buildCellsFromSpec(L10_SPEC);
+ const L10_ACTIONS=buildSolveActions(L10_CELLS,[14,15,8,9,3,4,5,12,13,11,18,19,26,27]);
 
- // Màn 20 (Chặng 4): Tổng hợp 3 vườn hoa + Ngã tư + Ống T + Van Đóng/Mở + Vá rò nước + Hố xả tụt áp
- // Nguồn: 14 (r=2,c=0, dir=3). Vườn: 6 (r=0,c=6), 20 (r=2,c=6), 34 (r=4,c=6).
- const L20_SPEC=[
+ // Màn 11 (Chặng 3, isSafeIntro: true): Khóa van giữ áp — mở van chính (17), đóng van nhánh xả (23)
+ // Nguồn: 14 (dir=3), Đích: 20 (dir=1)
+ const L11_SPEC=[
   // r=0: 0..6
-  {m:0,k:'rock'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'leak',s:10,rep:false,fixed:true},{m:14,k:'fixed',s:14},{m:10,k:'pipe',s:10,r:1},{m:10,k:'pipe',s:10},{m:10,k:'pipe',s:10,r:1},
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:10,k:'pipe'},{m:12,k:'pipe'},{m:6,k:'pipe'},{m:12,k:'pipe'},{m:0,k:'rock'},
   // r=1: 7..13
-  {m:0,k:'rock'},{m:5,k:'pipe',s:5,r:1},{m:0,k:'rock'},{m:3,k:'fixed',s:3},{m:10,k:'valve',s:10,open:true,solOpen:false},{m:8,k:'drain'},{m:0,k:'rock'},
+  {m:0,k:'rock'},{m:5,k:'pipe'},{m:0,k:'rock'},{m:3,k:'pipe'},{m:6,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},
   // r=2: 14..20
-  {m:10,k:'pipe',s:10,r:1},{m:15,k:'fixed',s:15},{m:10,k:'pipe',s:10,r:1},{m:10,k:'valve',s:10,open:false,solOpen:true},{m:10,k:'pipe',s:10,r:1},{m:10,k:'pipe',s:10},{m:10,k:'pipe',s:10,r:1},
+  {m:10,k:'pipe',r:1},{m:10,k:'pipe',r:1},{m:14,k:'fixed'},{m:10,k:'valve',open:false,solOpen:true},{m:9,k:'pipe',r:3},{m:3,k:'pipe',r:2},{m:10,k:'pipe',r:1},
   // r=3: 21..27
-  {m:0,k:'rock'},{m:5,k:'pipe',s:5,r:1},{m:0,k:'rock'},{m:6,k:'valve',s:6,open:true,solOpen:false},{m:8,k:'drain'},{m:10,k:'pipe'},{m:0,k:'rock'},
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:5,k:'valve',open:true,solOpen:false},{m:0,k:'rock'},{m:0,k:'rock'},{m:3,k:'pipe'},{m:0,k:'rock'},
   // r=4: 28..34
+  {m:0,k:'rock'},{m:0,k:'rock'},{m:1,k:'drain'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'}
+ ];
+ const L11_CELLS=buildCellsFromSpec(L11_SPEC);
+ const L11_ACTIONS=buildSolveActions(L11_CELLS,[23,17,14,15,18,11,12,19,20]);
+
+ // Màn 15 (Chặng 3): Tổng kết Chặng 3 — Vá rò nối nhánh (2 vườn 6 & 34 + 2 điểm rò + 1 van nhánh xả)
+ // Nguồn: 14 (dir=3), Đích: 6 (dir=1) & 34 (dir=1)
+ const L15_SPEC=[
+  // r=0: 0..6
+  {m:0,k:'rock'},{m:0,k:'rock'},{m:2,k:'drain'},{m:12,k:'valve',open:true,solOpen:false},{m:0,k:'rock'},{m:6,k:'pipe',r:3},{m:10,k:'pipe',r:1},
+  // r=1: 7..13
+  {m:0,k:'rock'},{m:6,k:'pipe'},{m:6,k:'pipe',r:2},{m:11,k:'pipe',r:3},{m:10,k:'pipe',r:1},{m:9,k:'pipe',r:3},{m:0,k:'rock'},
+  // r=2: 14..20
+  {m:10,k:'pipe',r:1},{m:10,k:'leak',rep:false,fixed:true},{m:13,k:'fixed'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},{m:0,k:'rock'},
+  // r=3: 21..27
+  {m:0,k:'rock'},{m:5,k:'pipe'},{m:5,k:'pipe',r:1},{m:0,k:'rock'},{m:6,k:'pipe',r:3},{m:12,k:'pipe',r:2},{m:0,k:'rock'},
+  // r=4: 28..34
+  {m:0,k:'rock'},{m:3,k:'pipe'},{m:3,k:'pipe',r:2},{m:10,k:'leak',r:1,rep:false,fixed:false},{m:9,k:'pipe',r:3},{m:3,k:'pipe',r:2},{m:10,k:'pipe',r:1}
+ ];
+ const L15_CELLS=buildCellsFromSpec(L15_SPEC);
+ const L15_ACTIONS=buildSolveActions(L15_CELLS,[3,15,14,9,10,11,12,5,6,23,30,31,32,25,26,33,34]);
+
+ // Màn 20 (Chặng 4): Tổng hợp 3 vườn hoa + Ngã tư + Ống T + Van Đóng/Mở + Vá rò nước + Hố xả tụt áp (Đợt 1 giữ nguyên)
+ const L20_SPEC=[
+  {m:0,k:'rock'},{m:6,k:'pipe',s:6,r:3},{m:10,k:'leak',s:10,rep:false,fixed:true},{m:14,k:'fixed',s:14},{m:10,k:'pipe',s:10,r:1},{m:10,k:'pipe',s:10},{m:10,k:'pipe',s:10,r:1},
+  {m:0,k:'rock'},{m:5,k:'pipe',s:5,r:1},{m:0,k:'rock'},{m:3,k:'fixed',s:3},{m:10,k:'valve',s:10,open:true,solOpen:false},{m:8,k:'drain'},{m:0,k:'rock'},
+  {m:10,k:'pipe',s:10,r:1},{m:15,k:'fixed',s:15},{m:10,k:'pipe',s:10,r:1},{m:10,k:'valve',s:10,open:false,solOpen:true},{m:10,k:'pipe',s:10,r:1},{m:10,k:'pipe',s:10},{m:10,k:'pipe',s:10,r:1},
+  {m:0,k:'rock'},{m:5,k:'pipe',s:5,r:1},{m:0,k:'rock'},{m:6,k:'valve',s:6,open:true,solOpen:false},{m:8,k:'drain'},{m:10,k:'pipe'},{m:0,k:'rock'},
   {m:0,k:'rock'},{m:3,k:'pipe',s:3,r:3},{m:10,k:'leak',s:10,r:1,rep:false,fixed:false},{m:11,k:'fixed',s:11},{m:10,k:'pipe',s:10,r:1},{m:10,k:'valve',s:10,open:false,solOpen:true},{m:10,k:'pipe',s:10,r:1}
  ];
- const L20_CELLS=L20_SPEC.map(o=>({
-  mask:o.k==='rock'?0:rot(o.m,o.r||0),
-  kind:o.k,
-  open:o.open!==undefined?o.open:true,
-  repaired:o.rep!==undefined?o.rep:true,
-  fixed:!!o.fixed||o.k==='fixed'||o.k==='valve',
-  solMask:o.s!=null?o.s:o.m,
-  solOpen:o.solOpen!==undefined?o.solOpen:true,
-  solRepaired:true
- }));
- const L20_ACTIONS=[];
- L20_CELLS.forEach((c0,j)=>{
-  const x=340+100*(j%7),y=162+100*Math.floor(j/7);
-  if(c0.kind==='valve'&&c0.open!==c0.solOpen){
-   L20_ACTIONS.push({type:'click',x,y,afterMs:65});
-  }else if(c0.kind==='leak'){
-   L20_ACTIONS.push({type:'click',x,y,afterMs:65}); // Vá
-   const turns=minTurnsTo(c0.mask,c0.solMask);
-   for(let k=0;k<turns;k++)L20_ACTIONS.push({type:'click',x,y,afterMs:65});
-  }else if(c0.kind==='pipe'&&!c0.fixed){
-   const turns=minTurnsTo(c0.mask,c0.solMask);
-   for(let k=0;k<turns;k++)L20_ACTIONS.push({type:'click',x,y,afterMs:65});
-  }
- });
- L20_ACTIONS.push({type:'waitUntilWin',timeoutMs:15000});
+ const L20_CELLS=buildCellsFromSpec(L20_SPEC);
+ const L20_ACTIONS=buildSolveActions(L20_CELLS);
 
  window.LEVELS_04=[
   {
@@ -4596,6 +5526,137 @@ window.LEVELS_03 = [
    testScript:{actions:L01_ACTIONS}
   },
   {
+   code:'G04_L02',
+   num:2,
+   stage:1,
+   isSafeIntro:false,
+   origin:'new',
+   title:'Khúc quanh qua đá',
+   goal:'Xoay ống đi vòng qua các tảng đá để dẫn nước tới vườn hoa',
+   hint:'Nối vòng lên trên rồi lượn xuống tránh các tảng đá chắn giữa đường',
+   skillTag:'G04_S1_OBSTACLE_DETOUR',
+   skillLabel:'Đọc đường vòng quanh vật cản đá trên lưới 7x5',
+   novelty:'Xuất hiện các tảng đá chắn cố định buộc chọn đường vòng duy nhất',
+   winRule:'Dẫn nước từ Suối hàng 2 tới Vườn hoa hàng 4',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 15 lượt xoay',
+   seed:1402,
+   signature:'G04_SIG_02_ROCK_DETOUR',
+   config:{
+    sources:[{cell:7,dir:3}],
+    gardens:[{cell:27,dir:1,name:'Vườn hoa',color:'#ff8ecd'}],
+    movesLimit:26,
+    parMoves:15,
+    cells:L02_CELLS
+   },
+   testScript:{actions:L02_ACTIONS}
+  },
+  {
+   code:'G04_L03',
+   num:3,
+   stage:1,
+   isSafeIntro:false,
+   origin:'new',
+   title:'Nhịp ống cố định',
+   goal:'Xoay các đoạn ống quanh 3 đoạn ống cố định có đinh tán',
+   hint:'Ống có đinh tán không xoay được — hãy nối các ống xung quanh vào đúng đầu của chúng',
+   skillTag:'G04_S1_FIXED_ANCHOR',
+   skillLabel:'Xác định trục tuyến qua các đoạn ống cố định làm điểm tựa',
+   novelty:'Làm quen ống cố định không thể xoay để suy luận hướng đi',
+   winRule:'Dẫn nước qua đủ các cầu ống cố định tới Vườn hoa bên phải',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 16 lượt xoay',
+   seed:1403,
+   signature:'G04_SIG_03_FIXED_PIPES',
+   config:{
+    sources:[{cell:21,dir:3}],
+    gardens:[{cell:13,dir:1,name:'Vườn hoa',color:'#ffbf6d'}],
+    movesLimit:28,
+    parMoves:16,
+    cells:L03_CELLS
+   },
+   testScript:{actions:L03_ACTIONS}
+  },
+  {
+   code:'G04_L05',
+   num:5,
+   stage:1,
+   isSafeIntro:false,
+   origin:'new',
+   title:'Suối vòng qua đồi',
+   goal:'Dẫn nước vòng xuống thung lũng rồi ngược lên vườn hoa bên phải',
+   hint:'Dải đá chắn ngay hàng trên, hãy dẫn suối vòng xuống đáy lưới rồi quay lên',
+   skillTag:'G04_S1_STAGE_FINALE',
+   skillLabel:'Hoạch định tuyến đường dài vượt cụm đá và ống cố định',
+   novelty:'Tổng kết Chặng 1 với hành trình hình chữ U ngược lớn qua 3 cầu cố định',
+   winRule:'Thông dòng từ góc trái trên sang góc phải trên',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 22 lượt xoay',
+   seed:1405,
+   signature:'G04_SIG_05_VALLEY_LOOP',
+   config:{
+    sources:[{cell:0,dir:3}],
+    gardens:[{cell:6,dir:1,name:'Vườn hoa',color:'#d0a4ff'}],
+    movesLimit:34,
+    parMoves:22,
+    cells:L05_CELLS
+   },
+   testScript:{actions:L05_ACTIONS}
+  },
+  {
+   code:'G04_L06',
+   num:6,
+   stage:2,
+   isSafeIntro:true,
+   origin:'new',
+   title:'Ngã ba đầu tiên',
+   goal:'Xoay ống chia nhánh chữ T để tưới đồng thời 2 vườn hoa',
+   hint:'Xoay ống ngã ba cột 3 hướng lên và xuống để chia nước về cả 2 vườn',
+   skillTag:'G04_S2_FIRST_TEE',
+   skillLabel:'Làm quen chia nhánh chữ T dẫn nước tới 2 đích song song',
+   novelty:'Mở đầu Chặng 2 an toàn với 1 ngã ba chia đôi dòng chảy',
+   winRule:'Cả 2 vườn hoa bên phải đều nở rộ',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 12 lượt xoay',
+   seed:1406,
+   signature:'G04_SIG_06_SAFE_TEE_INTRO',
+   config:{
+    sources:[{cell:14,dir:3}],
+    gardens:[
+     {cell:13,dir:1,name:'Vườn Hồng',color:'#ff8ecd'},
+     {cell:27,dir:1,name:'Vườn Cúc',color:'#ffd952'}
+    ],
+    movesLimit:22,
+    parMoves:12,
+    cells:L06_CELLS
+   },
+   testScript:{actions:L06_ACTIONS}
+  },
+  {
+   code:'G04_L08',
+   num:8,
+   stage:2,
+   isSafeIntro:false,
+   origin:'new',
+   title:'Hai nhánh xuyên đá',
+   goal:'Chia dòng từ sớm và uốn 2 nhánh qua hành lang đá tới 2 góc vườn',
+   hint:'Nhánh trên và nhánh dưới tách nhau hoàn toàn qua bức tường đá ở giữa',
+   skillTag:'G04_S2_SPLIT_CORRIDORS',
+   skillLabel:'Điều phối hai tuyến ống song song dài tới hai góc đích đối diện',
+   novelty:'Tách đôi hoàn toàn thành hai nhánh uốn lượn đối xứng qua tường đá',
+   winRule:'Cả Vườn Hồng (góc trên) và Vườn Sen (góc dưới) cùng có nước',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 22 lượt xoay',
+   seed:1408,
+   signature:'G04_SIG_08_DUAL_CORRIDORS',
+   config:{
+    sources:[{cell:14,dir:3}],
+    gardens:[
+     {cell:6,dir:1,name:'Vườn Hồng',color:'#ff8ecd'},
+     {cell:34,dir:1,name:'Vườn Sen',color:'#8bf0ff'}
+    ],
+    movesLimit:34,
+    parMoves:22,
+    cells:L08_CELLS
+   },
+   testScript:{actions:L08_ACTIONS}
+  },
+  {
    code:'G04_L10',
    num:10,
    stage:2,
@@ -4622,6 +5683,59 @@ window.LEVELS_03 = [
     cells:L10_CELLS
    },
    testScript:{actions:L10_ACTIONS}
+  },
+  {
+   code:'G04_L11',
+   num:11,
+   stage:3,
+   isSafeIntro:true,
+   origin:'new',
+   title:'Khóa van giữ áp',
+   goal:'Đóng van nối hố xả, mở van chính và nối ống tới vườn hoa',
+   hint:'Chạm van đỏ để MỞ đường chính, chạm van xanh nối hố Xả để ĐÓNG lại giữ áp lực',
+   skillTag:'G04_S3_VALVE_INTRO',
+   skillLabel:'Nhận biết van đóng/mở và khóa nhánh xả tràn để giữ áp suất',
+   novelty:'Mở đầu Chặng 3 giới thiệu Van điều tiết và Hố xả tụt áp',
+   winRule:'Nước về tới vườn hoa với áp lực đủ 100%',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 13 lượt thao tác',
+   seed:1411,
+   signature:'G04_SIG_11_SAFE_VALVE_DRAIN',
+   config:{
+    sources:[{cell:14,dir:3}],
+    gardens:[{cell:20,dir:1,name:'Vườn hoa',color:'#ff8ecd'}],
+    movesLimit:24,
+    parMoves:13,
+    cells:L11_CELLS
+   },
+   testScript:{actions:L11_ACTIONS}
+  },
+  {
+   code:'G04_L15',
+   num:15,
+   stage:3,
+   isSafeIntro:false,
+   origin:'new',
+   title:'Vá rò nối nhánh',
+   goal:'Vá kín 2 đoạn ống rò, đóng van nhánh xả và dẫn nước tới 2 vườn',
+   hint:'Chạm vào vết nứt RÒ để vá kín (ống rò nhánh dưới sau khi vá vẫn có thể xoay hướng)',
+   skillTag:'G04_S3_LEAK_AND_VALVE',
+   skillLabel:'Kết hợp xử lý rò nước, khóa van nhánh xả và dẫn nước 2 nhánh',
+   novelty:'Tổng kết Chặng 3 với cả van xả và 2 loại ống rò (cố định & xoay được)',
+   winRule:'Không còn rò nước, không tụt áp qua hố xả và cả 2 vườn nở hoa',
+   bonusRule:'Đạt 3 sao khi hoàn thành trong tối đa 22 lượt thao tác',
+   seed:1415,
+   signature:'G04_SIG_15_LEAKS_VALVE_DUAL',
+   config:{
+    sources:[{cell:14,dir:3}],
+    gardens:[
+     {cell:6,dir:1,name:'Vườn Hồng',color:'#ff8ecd'},
+     {cell:34,dir:1,name:'Vườn Cúc',color:'#ffd952'}
+    ],
+    movesLimit:34,
+    parMoves:22,
+    cells:L15_CELLS
+   },
+   testScript:{actions:L15_ACTIONS}
   },
   {
    code:'G04_L20',
@@ -4692,7 +5806,6 @@ window.LEVELS_03 = [
     solRepaired:cell.solRepaired!==undefined?!!cell.solRepaired:null
    }));
   }
-  // Dự phòng cho màn 1 legacy nếu dùng route
   const route=cfg.route||[0,1,8,7,14,15,22,21,28,29,30,23,16,9,2,3,4,11,10,17,24,31,32,25,18,19,12,5,6,13,20,27,26,33,34];
   const base=Array(N).fill(0);
   route.forEach((p,i)=>{
@@ -4732,6 +5845,7 @@ window.LEVELS_03 = [
    let sel=sources[0].cell||0;
    let t=0;
    let anim=0;
+   let grow=0;
    let maxWetDist=0;
    let wetDist=Array(N).fill(-1);
    let wetFrom=Array(N).fill(-1);
@@ -4745,6 +5859,10 @@ window.LEVELS_03 = [
    let notes=[];
    let valvesToggled=0;
    let leaksRepaired=0;
+   let history=[];
+   let hint=false;
+   let undoUsed=0;
+   let hintUsed=0;
 
    function addNote(msg,x,y,col='#ffe660'){
     notes.push({msg,x:max(180,min(1100,x)),y:max(115,min(600,y)),col,life:1.35});
@@ -4829,7 +5947,6 @@ window.LEVELS_03 = [
     if(resetAnimFrom!==null){
      anim=min(anim,resetAnimFrom);
     }else{
-     // Nếu có ô mới được cấp nước ở độ sâu nhỏ hơn anim hiện tại, kéo anim về trước bước đó để nước chảy nối tiếp mượt mà
      let minNew=Infinity;
      for(let i=0;i<N;i++){
       if(wetDist[i]>=0&&prevWet[i]<0&&wetDist[i]<minNew)minNew=wetDist[i];
@@ -4860,6 +5977,65 @@ window.LEVELS_03 = [
     return [GX+STEP*(idx%COLS),GY+STEP*floor(idx/COLS)];
    }
 
+   function needsAssistAction(idx){
+    const cell=cells[idx];
+    if(!cell)return null;
+    if(cell.kind==='leak'&&!cell.repaired)return 'Vá';
+    if(cell.kind==='valve'&&cell.solOpen!==null&&cell.open!==cell.solOpen)return cell.solOpen?'Mở':'Đóng';
+    if((cell.kind==='pipe'||(cell.kind==='leak'&&cell.repaired&&!cell.fixed))&&!cell.fixed&&cell.solMask!==null&&cell.mask!==cell.solMask){
+     // Ống thẳng đối xứng 2 chiều (5: dọc, 10: ngang) không cần xoay tiếp nếu đã khớp trục
+     if(cell.mask===rotMask(cell.solMask,2)&&(cell.solMask===5||cell.solMask===10))return null;
+     return 'Xoay';
+    }
+    return null;
+   }
+
+   function findNextHintCell(){
+    // 1. Ưu tiên xử lý điểm rò đang phun nước
+    for(const u of activeLeaks){
+     if(needsAssistAction(u))return u;
+    }
+    // 2. Ưu tiên đóng van nhánh đang xả tụt áp
+    if(activeDrains.length>0){
+     for(let i=0;i<N;i++){
+      if(cells[i].kind==='valve'&&needsAssistAction(i)==='Đóng')return i;
+     }
+    }
+    // 3. Ô nguồn chưa khớp hướng hoặc đóng van
+    for(const s of sources){
+     if(needsAssistAction(s.cell))return s.cell;
+    }
+    // 4. Ô đang có nước chảy tới nhưng hướng ra chưa khớp lời giải (nối tiếp dòng chảy hiện tại)
+    for(let i=0;i<N;i++){
+     if(wetDist[i]>=0&&needsAssistAction(i))return i;
+    }
+    // 5. Ô hàng xóm sát vùng nước đang chảy
+    for(let i=0;i<N;i++){
+     if(wetDist[i]<0)continue;
+     for(let d=0;d<4;d++){
+      if(!(cells[i].mask&(1<<d)))continue;
+      const nb=canStep(i,d);
+      if(nb>=0&&needsAssistAction(nb))return nb;
+     }
+    }
+    // 6. Quét toàn lưới lấy ô đầu tiên còn sai
+    for(let i=0;i<N;i++){
+     if(needsAssistAction(i))return i;
+    }
+    return -1;
+   }
+
+   function pushHistory(idx,cell){
+    history.push({
+     idx,
+     mask:cell.mask,
+     open:cell.open,
+     repaired:cell.repaired,
+     valvesToggled,
+     leaksRepaired
+    });
+   }
+
    function actOnCell(idx){
     if(finished||isWonNow||movesLeft<=0)return;
     sel=idx;
@@ -4874,8 +6050,10 @@ window.LEVELS_03 = [
     }
 
     if(cell.kind==='valve'){
+     pushHistory(idx,cell);
      cell.open=!cell.open;
      movesLeft--;usedMoves++;valvesToggled++;
+     hint=false;
      const prevCount=wetDist.filter(d=>d>=0).length;
      recomputeFlow();
      const nowCount=wetDist.filter(d=>d>=0).length;
@@ -4887,8 +6065,10 @@ window.LEVELS_03 = [
     }
 
     if(cell.kind==='leak'&&!cell.repaired){
+     pushHistory(idx,cell);
      cell.repaired=true;
      movesLeft--;usedMoves++;leaksRepaired++;
+     hint=false;
      const prevCount=wetDist.filter(d=>d>=0).length;
      recomputeFlow();
      const nowCount=wetDist.filter(d=>d>=0).length;
@@ -4910,10 +6090,12 @@ window.LEVELS_03 = [
      return;
     }
 
+    pushHistory(idx,cell);
     const prevCount=wetDist.filter(d=>d>=0).length;
     const prevGardens=gardensWet.filter(Boolean).length;
     cell.mask=rotMask(cell.mask,1);
     movesLeft--;usedMoves++;
+    hint=false;
     recomputeFlow();
     const nowCount=wetDist.filter(d=>d>=0).length;
     const nowGardens=gardensWet.filter(Boolean).length;
@@ -4921,27 +6103,87 @@ window.LEVELS_03 = [
     updateHudLabel();
    }
 
-   function needsAssistAction(idx){
-    const cell=cells[idx];
-    if(!cell)return null;
-    if(cell.kind==='leak'&&!cell.repaired)return 'Vá';
-    if(cell.kind==='valve'&&cell.solOpen!==null&&cell.open!==cell.solOpen)return cell.solOpen?'Mở':'Đóng';
-    if(cell.kind==='pipe'&&!cell.fixed&&cell.solMask!==null&&cell.mask!==cell.solMask){
-     // Chú ý ống thẳng có đối xứng 2 hướng
-     if(cell.mask===rotMask(cell.solMask,2)&&(cell.solMask===5||cell.solMask===10))return null;
-     return 'Xoay';
+   function undo(){
+    if(!history.length||finished||isWonNow)return false;
+    const item=history.pop();
+    const cell=cells[item.idx];
+    if(!cell)return false;
+    cell.mask=item.mask;
+    cell.open=item.open;
+    cell.repaired=item.repaired;
+    valvesToggled=item.valvesToggled;
+    leaksRepaired=item.leaksRepaired;
+    movesLeft++;
+    usedMoves=max(0,usedMoves-1);
+    loseTimer=0;
+    sel=item.idx;
+    hint=false;
+    undoUsed++;
+    recomputeFlow();
+    const [cx,cy]=cellCenter(item.idx);
+    sound(330,0.12);
+    addNote('Hoàn tác!',cx,cy-42,'#b5f4cf');
+    updateHudLabel();
+    return true;
+   }
+
+   function help(){
+    if(finished||isWonNow)return false;
+    hint=!hint;
+    hintUsed++;
+    sound(520,0.14);
+    if(hint){
+     const target=findNextHintCell();
+     if(target>=0)sel=target;
+     else hint=false;
     }
-    return null;
+    return true;
+   }
+
+   function strokeCopperPipe(x,y,mask,wet,pressureLoss,fixed){
+    const wCol=wet?(pressureLoss?'#1aa5d9':'#058bee'):'#224365';
+    const mCol=wet?(pressureLoss?'#6be0ff':'#25d5ff'):'#315370';
+    const cCol=wet?(pressureLoss?'#b7f5ff':'#9efcff'):'#426480';
+    const outerCol=fixed?'#8ba6b0':'#aa5a2c';
+    const rimCol=fixed?'#cae2ea':'#ffcf78';
+    const innerCol=fixed?'#4e656f':'#674636';
+    for(const [w,col] of [[56,'#102e44'],[50,outerCol],[45,rimCol],[36,innerCol],[31,wCol],[21,mCol],[8,cCol]]){
+     c.beginPath();
+     for(let d=0;d<4;d++){
+      if(mask&(1<<d)){
+       const a=d*PI/2;
+       c.moveTo(x,y);
+       c.lineTo(x+sin(a)*50,y-cos(a)*50);
+      }
+     }
+     c.strokeStyle=col;
+     c.lineCap='butt';
+     c.lineJoin='round';
+     c.lineWidth=w;
+     c.stroke();
+     oval(x,y,w/2,w/2,col);
+    }
+    // Vòng đệm đồng ở các đầu ống nối
+    for(let d=0;d<4;d++){
+     if(!(mask&(1<<d)))continue;
+     const dx=d===1?39:d===3?-39:0;
+     const dy=d===2?39:d===0?-39:0;
+     at(x+dx,y+dy,1,dx?PI/2:0);
+     box(-27,-5,54,10,3,fixed?'#b8d3dc':'#ffd68a',fixed?'#4a626d':'#703918',1.8);
+     box(-16,-6,32,12,2,wet?'#5aedff':'#305371');
+     if(wet)oval(0,(t*32)%12-6,3.5,2.5,'#ffffffcf');
+     end();
+    }
    }
 
    function drawWaterPipeCell(idx,cell,wet){
     const [x,y]=cellCenter(idx);
     const isSel=sel===idx;
     const baseBg=cell.kind==='rock'?'#22464b':cell.kind==='drain'?'#3b2a37':'#305c61';
-    box(x-48,y-48,96,96,12,baseBg);
+    box(x-48,y-48,96,96,12,grad(y-48,96,cell.kind==='drain'?'#4e3343':'#467c7a',baseBg),'#172f43',2);
+    for(const rx of [-39,39])for(const ry of [-39,39])oval(x+rx,y+ry,2.5,2.5,'#9ec3ac');
 
     if(cell.kind==='rock'){
-     // Đá chắn
      box(x-38,y-34,76,68,18,'#425b63','#7a9ca6',2.5);
      oval(x-10,y-6,22,16,'#5c7b84');
      oval(x+14,y+8,16,12,'#344b52');
@@ -4951,11 +6193,9 @@ window.LEVELS_03 = [
     }
 
     if(cell.kind==='drain'){
-     // Hố xả tràn / đoạn ống vỡ tụt áp
      const active=activeDrains.includes(idx)&&wetDist[idx]<=anim;
      oval(x,y,34,34,'#18111b',active?'#ff6161':'#7e5365',3);
      oval(x,y,21,21,active?'#ff4455':'#2d1b28');
-     // Đầu ống hở hướng vào
      for(let [w,col] of [[44,'#0d2839'],[38,'#9ba8b0'],[26,active?'#ff5f6d':'#2a1f2d']]){
       c.beginPath();
       for(let d=0;d<4;d++)if(cell.mask&(1<<d)){const a=d*PI/2;c.moveTo(x,y);c.lineTo(x+sin(a)*50,y-cos(a)*50)}
@@ -4975,27 +6215,16 @@ window.LEVELS_03 = [
     }
 
     const pressureLoss=activeLeaks.length>0||activeDrains.length>0;
-    const waterCol=wet?(pressureLoss?'#1aa5d9':'#00bcf9'):'#18364b';
-    const coreCol=wet?(pressureLoss?'#75deff':'#64faff'):'#1c4058';
+    strokeCopperPipe(x,y,cell.mask,wet,pressureLoss,cell.fixed);
 
-    for(let [w,col] of [[54,'#0d2839'],[48,cell.fixed?'#8fb4bd':'#b4dadc'],[36,waterCol],[17,coreCol]]){
-     c.beginPath();
-     for(let d=0;d<4;d++)if(cell.mask&(1<<d)){const a=d*PI/2;c.moveTo(x,y);c.lineTo(x+sin(a)*50,y-cos(a)*50)}
-     c.strokeStyle=col;c.lineCap='butt';c.lineWidth=w;c.stroke();
-     oval(x,y,w/2,w/2,col);
-    }
-
-    // Dòng chảy trắng di chuyển trên ống ướt
     if(wet){
-     oval(x+8*sin(t*5+idx),y+7*cos(t*4+idx),4,4,white);
+     oval(x+6*sin(t*5+idx),y+6*cos(t*4+idx),4.5,4.5,white);
     }
 
-    // Đinh tán nếu là ống cố định
     if(cell.fixed){
-     for(const dx of [-36,36])for(const dy of [-36,36])oval(x+dx,y+dy,4.5,4.5,'#4d6c75','#dceef2',1.5);
+     for(const dx of [-36,36])for(const dy of [-36,36])oval(x+dx,y+dy,4.2,4.2,'#4d6c75','#dceef2',1.5);
     }
 
-    // Chi tiết Van điều tiết
     if(cell.kind==='valve'){
      const isOpen=cell.open;
      oval(x,y,24,24,'#0d2839',isOpen?'#5effb7':'#ff6b6b',3.5);
@@ -5009,7 +6238,6 @@ window.LEVELS_03 = [
      txt(isOpen?'MỞ':'ĐÓNG',x,y+35,12,isOpen?'#9dffcf':'#ffb3b3','#08222d');
     }
 
-    // Chi tiết Rò nước / Đã vá
     if(cell.kind==='leak'){
      if(!cell.repaired){
       const spurting=activeLeaks.includes(idx)&&wetDist[idx]<=anim;
@@ -5025,51 +6253,85 @@ window.LEVELS_03 = [
       }
       txt('RÒ',x,y+34,12,'#ffd18c','#4a120a');
      }else{
-      // Đai vá đồng/vàng bọc kín vết nứt
       box(x-20,y-20,40,40,10,'#f7b733','#68380b',2.5);
       box(x-12,y-12,24,24,6,'#ffe17d');
       txt('VÁ',x,y,13,'#68380b');
      }
     }
 
-    // Gợi ý trực quan khi bật Trợ giúp (ctx.assist)
-    if(ctx.assist){
-     const need=needsAssistAction(idx);
-     if(need){
-      const pulse=0.55+0.45*sin(t*6);
-      box(x-44,y-44,88,88,12,null,`rgba(94,242,179,${pulse})`,4);
-      box(x-24,y-46,48,18,9,'#4ef2b0','#082e39',1.5);
-      txt(need,x,y-37,12,'#082e39');
-     }
+    const need=needsAssistAction(idx);
+    if(ctx.assist&&need){
+     const pulse=0.55+0.45*sin(t*6);
+     box(x-44,y-44,88,88,12,null,`rgba(94,242,179,${pulse})`,4);
+     box(x-24,y-46,48,18,9,'#4ef2b0','#082e39',1.5);
+     txt(need,x,y-37,12,'#082e39');
+    }else if(hint&&isSel&&need){
+     const pulse=0.65+0.35*sin(t*7);
+     box(x-44,y-44,88,88,12,null,`rgba(255,255,255,${pulse})`,4);
+     box(x-25,y-46,50,18,9,'#fff0b4','#134644',1.5);
+     txt(need,x,y-37,12,'#134644');
     }
 
-    if(isSel)box(x-47,y-47,94,94,14,null,'#ffe660',5);
+    if(isSel)box(x-47,y-47,94,94,14,null,hint?'#ffffff':'#ffe660',hint?7:5);
+   }
+
+   function drawFrogHelper(cx,cy){
+    const dark='#134644';
+    at(cx,cy+3*sin(t*3));
+    oval(0,18,74,18,'#228953',dark,2);
+    oval(0,-12,56,42,grad(-52,76,'#c2f851','#35b268'),dark,3.5);
+    for(const s of [-1,1]){
+     oval(29*s,-44,21,21,'#9aee56',dark,2.5);
+     oval(29*s,-44,16,15,'white');
+     oval(27*s,-44,8.5,sin(t*3)>0.98?2:12,dark);
+     oval(27*s-2.5,-48,3,3,'white');
+     oval(34*s,-13,9.5,5.5,'#ffb398');
+     oval(33*s,19,15,8.5,'#a6ec64',dark,2);
+    }
+    path('M-19 -9 Q0 -3 19 -9 Q0 21 -19 -9','#cd4960',dark,2);
+    end();
    }
 
    function drawSourcesAndGardens(allWetVisible){
-    // Vẽ hộp Suối bên trái + các nhánh nối vào cổng nguồn
+    const dark='#134644',cream='#ffebbd';
+    // Ống dẫn từ Suối vào các ô nguồn bên trái
     for(const s of sources){
      const row=floor(s.cell/COLS);
      const cy=GY+STEP*row;
-     box(210,cy-21,80,42,8,'#0be9ff','#254055');
+     for(const [w,col] of [[54,'#102e44'],[48,'#aa5a2c'],[43,'#ffcf78'],[31,'#058bee'],[20,'#25d5ff'],[8,'#9efcff']]){
+      c.beginPath();c.moveTo(206,cy);c.lineTo(290,cy);
+      c.strokeStyle=col;c.lineCap='butt';c.lineWidth=w;c.stroke();
+     }
     }
-    box(53,120,164,205,38,'#092e46','#b9edf5',5);
-    box(64,143,142,169,29,'#029fe7');
-    for(let i=0;i<21;i++)oval(84+i*67%103,292-(t*52+i*24)%130,5,5,'#7fefff');
-    txt('Suối',134,207,28,white,'#096198');
 
-    // Chỉ báo áp lực nước cho các màn có van hoặc rò nước
+    // Hộp Suối
+    box(39,112,191,150,34,dark,cream,4.5);
+    box(47,121,175,132,27,grad(121,132,'#89f9ff','#008dec'));
+    for(let i=0;i<19;i++)oval(67+i*67%131,242-(t*52+i*24)%108,5.5,5.5,'#ffffff82');
+    txt('Suối',135,180,28,'white','#096198');
+
+    // Khung giữa cột trái: Áp lực nước (nếu có van/rò) hoặc Chú ếch gợi ý
     const hasPressureFeature=cells.some(c0=>c0.kind==='valve'||c0.kind==='leak'||c0.kind==='drain');
     if(hasPressureFeature){
      const leakCount=activeLeaks.length;
      const drainCount=activeDrains.length;
      const ok=leakCount===0&&drainCount===0;
-     box(53,355,164,116,24,'#07293c',ok?'#66f7c2':'#ff7676',3);
-     txt('Áp lực nước',135,384,16,'#d8f7ff');
-     box(75,404,120,20,10,'#133a4f');
-     box(77,406,ok?116:48,16,8,ok?'#49f5b7':'#ff6464');
-     txt(leakCount?'Đang rò nước!':drainCount?'Mất áp nhánh xả!':'Đủ áp 100%',135,445,15,ok?'#7dffbe':'#ff9d9d');
+     box(39,276,191,110,22,'#07293c',ok?'#66f7c2':'#ff7676',3);
+     txt('Áp lực nước',135,304,16,'#d8f7ff');
+     box(64,323,142,20,10,'#133a4f');
+     box(66,325,ok?138:56,16,8,ok?'#49f5b7':'#ff6464');
+     txt(leakCount?'Đang rò nước!':drainCount?'Mất áp nhánh xả!':'Đủ áp 100%',135,364,15,ok?'#7dffbe':'#ff9d9d');
+    }else{
+     drawFrogHelper(135,342);
     }
+
+    // Nút Gợi ý • H và Hoàn tác • Z bên dưới cột trái
+    box(37,404,198,66,24,hint?'#ffe788':'#fff0b4',dark,4);
+    txt(hint?'Bấm ô sáng!':'Gợi ý • H',136,437,20,dark);
+
+    const canUndo=history.length>0&&!finished&&!isWonNow;
+    box(37,492,198,70,26,canUndo?grad(492,70,'#ffffff','#b5f4cf'):'#9cc7b4',dark,4);
+    txt('Hoàn tác • Z',136,527,20,canUndo?dark:'#355c55');
 
     const pressureOk=activeLeaks.length===0&&activeDrains.length===0;
 
@@ -5077,26 +6339,36 @@ window.LEVELS_03 = [
      const g=gardens[0];
      const cy=GY+STEP*floor(g.cell/COLS);
      const bloom=allWetVisible&&isWonNow;
-     box(990,cy-21,106,42,8,bloom?'#0be9ff':'#172944','#254055');
-     txt('Vườn hoa',1136,175,28,'#fff297');
-     for(let i=0;i<3;i++){
-      const fx0=1064+i*68,fy0=417-(i%2)*67;
-      box(fx0-5,fy0,10,100,5,'#79dc63');
-      oval(fx0+14,fy0+63,21,9,'#83f459');
-      for(let k=0;k<6;k++){const a=k*PI/3;oval(fx0+20*sin(a),fy0+20*cos(a),15,15,bloom?'#ff8ecd':'#cf9b6a')}
-      oval(fx0,fy0,16,16,'#ffe666');
+     for(const [w,col] of [[54,'#102e44'],[48,'#aa5a2c'],[43,'#ffcf78'],[31,bloom?'#058bee':'#224365'],[20,bloom?'#25d5ff':'#315370'],[8,bloom?'#9efcff':'#426480']]){
+      c.beginPath();c.moveTo(990,cy);c.lineTo(1080,cy);
+      c.strokeStyle=col;c.lineCap='butt';c.lineWidth=w;c.stroke();
      }
-     box(1029,503,212,91,29,'#cc6749','#ffbb73',5);
-     txt(bloom?'Nở rồi!':'Đợi nước',1135,550,25);
+     txt('Vườn hoa',1136,151,29,'#fff',dark);
+     const s=grow>0?1:min(1,max(0,(anim-maxWetDist*0.5)/10));
+     for(let i=0;i<3;i++){
+      const fx0=1062+i*73,fy0=446-(i%2)*90-(bloom?58:s*28);
+      box(fx0-6,fy0,12,535-fy0,6,'#6ad862',dark,2);
+      for(const a of [-1,1]){at(fx0+14*a,fy0+57,0.94,0.45*-a);oval(0,0,20,9,'#7adc48',dark,2);end()}
+      at(fx0,fy0,bloom?1:0.75+0.2*s,0.08*sin(t*2+i));
+      for(let k=0;k<8;k++){const a=k*PI/4;oval(27*sin(a),27*cos(a),16,16,bloom?['#ff94c4','#ffbf6d','#d0a4ff'][i]:'#fff5d0','#bc6e45',2)}
+      oval(0,0,24,24,'#ffdd5d','#99512a',2);
+      for(const z of [-1,1])oval(z*9,-4,3,5,dark);
+      path(bloom?'M-7 6Q0 16 7 6':'M-6 10Q0 4 6 10',null,dark,3);
+      end();
+     }
+     box(1029,507,212,87,25,grad(507,87,'#ffb270','#c15c40'),'#894127',4);
+     txt(bloom?'Nở rồi!':'Đợi nước',1135,551,25,'#fff','#963e29');
     }else{
-     // Vẽ từng Vườn hoa ứng với cổng ra cạnh phải
      const slotCount=gardens.length;
      gardens.forEach((g,gi)=>{
       const row=floor(g.cell/COLS);
       const cy=GY+STEP*row;
       const gWet=gardensWet[gi]&&wetDist[g.cell]>=0&&wetDist[g.cell]<=anim;
       const gBloom=gWet&&pressureOk;
-      box(990,cy-21,46,42,8,gWet?(pressureOk?'#0be9ff':'#1aa5d9'):'#172944','#254055');
+      for(const [w,col] of [[50,'#102e44'],[44,'#aa5a2c'],[39,'#ffcf78'],[28,gWet?(pressureOk?'#058bee':'#1aa5d9'):'#224365'],[16,gWet?'#25d5ff':'#315370']]){
+       c.beginPath();c.moveTo(990,cy);c.lineTo(1036,cy);
+       c.strokeStyle=col;c.lineCap='butt';c.lineWidth=w;c.stroke();
+      }
 
       const boxH=slotCount>=3?112:150;
       const boxY=max(108,min(618-boxH,cy-boxH/2));
@@ -5124,6 +6396,12 @@ window.LEVELS_03 = [
 
    return {
     tap(x,y){
+     if(x>=25&&x<274){
+      if(y>=486&&y<=580){undo();return}
+      if(y>=396&&y<486){help();return}
+      const hasPressureFeature=cells.some(c0=>c0.kind==='valve'||c0.kind==='leak'||c0.kind==='drain');
+      if(!hasPressureFeature&&y>=278&&y<396){help();return}
+     }
      const u=floor((x-290)/STEP),v=floor((y-112)/STEP);
      if(u>=0&&v>=0&&u<COLS&&v<ROWS)actOnCell(u+v*COLS);
     },
@@ -5132,6 +6410,8 @@ window.LEVELS_03 = [
      if(u>=0&&v>=0&&u<COLS&&v<ROWS)sel=u+v*COLS;
     },
     key(k){
+     if(k==='z'){undo();return}
+     if(k==='h'){help();return}
      let j=['arrowup','arrowright','arrowdown','arrowleft'].indexOf(k);
      if(j<0)j=['w','d','s','a'].indexOf(k);
      if(j>=0){
@@ -5145,16 +6425,18 @@ window.LEVELS_03 = [
     draw(dt){
      t+=dt;
      anim=min(maxWetDist+1,anim+dt*22);
+     if(isWonNow&&anim>=maxWetDist+0.25)grow+=dt;
      updateHudLabel();
 
-     // Nền & trang trí cỏ bản gốc
-     box(0,90,1280,545,0,'#146257');
-     for(let j=0;j<85;j++){
-      const bx=(j*231)%1280,by=113+(j*83)%493;
-      oval(bx,by,22,12,'#197766');
-      oval(bx+21,by+9,14,10,'#25816a');
+     // Nền suối vườn xanh tươi theo bản gốc & Bản 2
+     box(0,90,1280,545,0,grad(90,545,'#72decb','#9be69b','#49b07c','#1e8860'));
+     for(let j=0;j<16;j++){const u=(j*161+t*10)%1500-100;oval(u,135+j*33%132,72,24,'#ffffff38')}
+     for(let j=0;j<70;j++){
+      const bx=(j*231)%1280,by=358+(j*85)%271;
+      oval(bx,by,20,10,'#16795955');
+      oval(bx+18,by+8,12,9,'#d3ff8066');
      }
-     box(276,100,728,524,29,'#082e39','#83cfaf',4);
+     box(276,100,728,524,29,'#133c4e','#ffebbd',4.5);
 
      for(let j=0;j<N;j++){
       const wet=wetDist[j]>=0&&wetDist[j]<=anim;
@@ -5178,7 +6460,7 @@ window.LEVELS_03 = [
      }
 
      if(!finished){
-      if(allWetVisible){
+      if(allWetVisible&&grow>=0.2){
        finished=true;
        const stars=usedMoves<=parMoves?3:(usedMoves<=parMoves+5?2:1);
        ctx.finish(true,{
@@ -5209,13 +6491,18 @@ window.LEVELS_03 = [
       sel,
       movesLeft,
       usedMoves,
+      historyLen:history.length,
+      hint,
+      undoUsed,
+      hintUsed,
       wetCount:wetDist.filter(d=>d>=0).length,
       gardensWet:gardensWet.slice(),
       activeLeaks:activeLeaks.slice(),
       activeDrains:activeDrains.slice(),
       isWonNow,
       anim:+anim.toFixed(2),
-      maxWetDist
+      maxWetDist,
+      cellsState:cells.map(c0=>({m:c0.mask,o:c0.open,r:c0.repaired}))
      };
     }
    };

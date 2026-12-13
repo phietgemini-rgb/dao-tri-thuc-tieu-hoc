@@ -60,7 +60,7 @@ function loadBoat(){return rafts.reduce((a,b)=>a+(b.state===1?b.n:0),0)}
 function boost(){if(cool<=0&&mode==='play'){dash=.68;cool=3.4;sound(830);splash(boat.x,boat.y,22,white)}}
 function pause(){if(mode==='play'){mode='pause';keys={};drag=false}else if(mode==='pause')mode='play'}
 function proceed(){if(mode==='pause')pause();else if(mode==='won'||mode==='lost')reset(mode==='lost'?level:(level+1)%maps.length);else{mode='play';boost()}}
-const panel=document.querySelector('#list'),titles=["Vịnh Yên Bình", "Luồng Nước Đôi", "Đại Vịnh Thủy Triều", "Vườn khởi đầu", "Hai mùa rau củ", "Đại mùa lễ hội", "Pha ba màu gốc", "Hai khay giữ màu", "Tổng chỉ huy xưởng", "Khởi hành săn sao", "Hai cổng ánh sáng", "Mê cung bậc thầy", "Dòng suối đầu tiên", "Chia đôi dòng suối", "Tổng công trình suối", "Vườn nắng đầu tiên", "Gió đổi chiều", "Vườn mây lướt gió", "Nhảy mây đón chữ", "Nhánh mây hai tầng", "Đỉnh mây cầu vồng", "Phách đều mở màn", "Ngân vang năm nốt", "Gala Gấu Hồng", "Sàn gỗ 6×4", "Hành lang 5×4", "Hai góc khuyết", "Hai cột hành lang", "Làm quen xoay 90°", "Sân khuyết bốn góc", "Quanh hai cột đá", "Cổng vòm đối xứng", "Sân chéo bốn hướng", "Đại sảnh 3 cột đá", "Vườn sao phân số", "Ghép mảnh vượt tường", "Đại ngân hà hợp nhất"]
+const panel=document.querySelector('#list'),titles=["Vịnh Yên Bình", "Luồng Nước Đôi", "Đại Vịnh Thủy Triều", "Vườn khởi đầu", "Nhịp hái gọi mưa", "Đất khô đón rào", "Chốt đơn hai nhịp", "Vườn cải xanh mát", "Nắng gắt giữa trưa", "Hai mùa rau củ", "Mùa bí đầu tiên", "Vườn rộng tám ô", "Đại mùa lễ hội", "Pha ba màu gốc", "Nhịp pha màu gốc", "Kho mực tiết kiệm", "Mẻ đôi nâng màu", "Làm quen 2 khay", "Giữ khay nối màu", "Hai khay giữ màu", "Chọn thứ tự đơn", "Mẻ ba và cửa sổ 3", "Tổng chỉ huy xưởng", "Khởi hành săn sao", "Hai cổng ánh sáng", "Mê cung bậc thầy", "Dòng suối đầu tiên", "Khúc quanh qua đá", "Nhịp ống cố định", "Suối vòng qua đồi", "Ngã ba đầu tiên", "Hai nhánh xuyên đá", "Chia đôi dòng suối", "Khóa van giữ áp", "Vá rò nối nhánh", "Tổng công trình suối", "Vườn nắng đầu tiên", "Gió đổi chiều", "Vườn mây lướt gió", "Nhảy mây đón chữ", "Nhánh mây hai tầng", "Đỉnh mây cầu vồng", "Phách đều mở màn", "Ngân vang năm nốt", "Gala Gấu Hồng", "Sàn gỗ 6×4", "Hành lang 5×4", "Hai góc khuyết", "Hai cột hành lang", "Làm quen xoay 90°", "Sân khuyết bốn góc", "Quanh hai cột đá", "Cổng vòm đối xứng", "Sân chéo bốn hướng", "Đại sảnh 3 cột đá", "Vườn sao phân số", "Ghép mảnh vượt tường", "Đại ngân hà hợp nhất"]
 function choose(i){
  sel=i
  if(i===6||i===7){openGame(i);return}
@@ -72,10 +72,10 @@ function choose(i){
  function add(parent,title,click){
   let b=document.createElement('button');b.textContent=title;b.onclick=()=>{panel.close();click()};parent.append(b)
  }
- const nums=i===8?[1,2,3,5,6,8,10,11,15,20]:[1,10,20]
+ const nums=[1,2,4,8].includes(i)?[1,2,3,5,6,8,10,11,15,20]:[1,10,20]
  nums.forEach((n,j)=>{
   const m=marks['G0'+i+'_L'+String(n).padStart(2,'0')]
-  add(main,(m?.cleared?'★ ':'')+n+' · '+titles[(i===9?34:i*3)+j],()=>location.assign('man.html#g='+i+'&l='+(j+1)))
+  add(main,(m?.cleared?'★ ':'')+n+' · '+titles[[0,3,13,23,26,36,39,42,45,55][i]+j],()=>location.assign('man.html?v=58#g='+i+'&l='+(j+1)))
  })
  add(foot,'‹ Các đảo',()=>{})
  add(foot,i===0?'Chơi 9 chuyến cứu hộ':'Chơi bản đầu',()=>openGame(i))
@@ -2358,7 +2358,7 @@ game.overlay=true}
 }}
 requestAnimationFrame(render)}
 function resume(){if(paused){paused=false;game.overlay=false}else if(index===6&&result===true)game.next();else if(index===7&&result===true){result=null;game.overlay=false;game.nextSong()}else openGame(index)}
-const panel=document.querySelector('#list'),titles=["Vịnh Yên Bình", "Luồng Nước Đôi", "Đại Vịnh Thủy Triều", "Vườn khởi đầu", "Hai mùa rau củ", "Đại mùa lễ hội", "Pha ba màu gốc", "Hai khay giữ màu", "Tổng chỉ huy xưởng", "Khởi hành săn sao", "Hai cổng ánh sáng", "Mê cung bậc thầy", "Dòng suối đầu tiên", "Chia đôi dòng suối", "Tổng công trình suối", "Vườn nắng đầu tiên", "Gió đổi chiều", "Vườn mây lướt gió", "Nhảy mây đón chữ", "Nhánh mây hai tầng", "Đỉnh mây cầu vồng", "Phách đều mở màn", "Ngân vang năm nốt", "Gala Gấu Hồng", "Sàn gỗ 6×4", "Hành lang 5×4", "Hai góc khuyết", "Hai cột hành lang", "Làm quen xoay 90°", "Sân khuyết bốn góc", "Quanh hai cột đá", "Cổng vòm đối xứng", "Sân chéo bốn hướng", "Đại sảnh 3 cột đá", "Vườn sao phân số", "Ghép mảnh vượt tường", "Đại ngân hà hợp nhất"]
+const panel=document.querySelector('#list'),titles=["Vịnh Yên Bình", "Luồng Nước Đôi", "Đại Vịnh Thủy Triều", "Vườn khởi đầu", "Nhịp hái gọi mưa", "Đất khô đón rào", "Chốt đơn hai nhịp", "Vườn cải xanh mát", "Nắng gắt giữa trưa", "Hai mùa rau củ", "Mùa bí đầu tiên", "Vườn rộng tám ô", "Đại mùa lễ hội", "Pha ba màu gốc", "Nhịp pha màu gốc", "Kho mực tiết kiệm", "Mẻ đôi nâng màu", "Làm quen 2 khay", "Giữ khay nối màu", "Hai khay giữ màu", "Chọn thứ tự đơn", "Mẻ ba và cửa sổ 3", "Tổng chỉ huy xưởng", "Khởi hành săn sao", "Hai cổng ánh sáng", "Mê cung bậc thầy", "Dòng suối đầu tiên", "Khúc quanh qua đá", "Nhịp ống cố định", "Suối vòng qua đồi", "Ngã ba đầu tiên", "Hai nhánh xuyên đá", "Chia đôi dòng suối", "Khóa van giữ áp", "Vá rò nối nhánh", "Tổng công trình suối", "Vườn nắng đầu tiên", "Gió đổi chiều", "Vườn mây lướt gió", "Nhảy mây đón chữ", "Nhánh mây hai tầng", "Đỉnh mây cầu vồng", "Phách đều mở màn", "Ngân vang năm nốt", "Gala Gấu Hồng", "Sàn gỗ 6×4", "Hành lang 5×4", "Hai góc khuyết", "Hai cột hành lang", "Làm quen xoay 90°", "Sân khuyết bốn góc", "Quanh hai cột đá", "Cổng vòm đối xứng", "Sân chéo bốn hướng", "Đại sảnh 3 cột đá", "Vườn sao phân số", "Ghép mảnh vượt tường", "Đại ngân hà hợp nhất"]
 function choose(i){
  sel=i
  if(i===6||i===7){openGame(i);return}
@@ -2370,10 +2370,10 @@ function choose(i){
  function add(parent,title,click){
   let b=document.createElement('button');b.textContent=title;b.onclick=()=>{panel.close();click()};parent.append(b)
  }
- const nums=i===8?[1,2,3,5,6,8,10,11,15,20]:[1,10,20]
+ const nums=[1,2,4,8].includes(i)?[1,2,3,5,6,8,10,11,15,20]:[1,10,20]
  nums.forEach((n,j)=>{
   const m=marks['G0'+i+'_L'+String(n).padStart(2,'0')]
-  add(main,(m?.cleared?'★ ':'')+n+' · '+titles[(i===9?34:i*3)+j],()=>location.assign('man.html#g='+i+'&l='+(j+1)))
+  add(main,(m?.cleared?'★ ':'')+n+' · '+titles[[0,3,13,23,26,36,39,42,45,55][i]+j],()=>location.assign('man.html?v=58#g='+i+'&l='+(j+1)))
  })
  add(foot,'‹ Các đảo',()=>{})
  add(foot,i===0?'Chơi 9 chuyến cứu hộ':'Chơi bản đầu',()=>openGame(i))
