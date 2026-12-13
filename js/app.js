@@ -370,16 +370,48 @@
     var chosen = ui.placement.chosenIdx;
     var answered = chosen !== null;
     var letters = ["A", "B", "C", "D"];
+    var pGrade = q.gradeLevel || (ui.placement.idx + 1);
+    var pArt = window.DaoOptionArt;
+    var pHeroHtml = (pArt && typeof pArt.renderQuestionHeroBanner === "function")
+      ? '<div class="vis-card vis-hero-banner-card">' + pArt.renderQuestionHeroBanner(q, { subjectId: "toan", gradeId: pGrade }) + "</div>"
+      : "";
+    var hasLongPlacementOpt = (q.options || []).some(function (opt) { return String(opt || "").trim().length > 22; });
 
     var optsHtml = (q.options || []).map(function (opt, i) {
-      var cls = "option-btn";
+      var cls = "option-btn option-visual-card";
+      var optStr = String(opt == null ? "" : opt).trim();
+      var isShort = optStr.length > 0 && optStr.length <= 16 && optStr.split(/\s+/).filter(Boolean).length <= 4;
+      if (!isShort) cls += " is-long-opt";
       if (answered) {
         if (i === q.answer) cls += " is-right";
         else if (i === chosen) cls += " is-wrong";
       }
+      var letter = letters[i] || String(i + 1);
+      var badgeHtml = (pArt && typeof pArt.getLetterBadgeImg === "function")
+        ? pArt.getLetterBadgeImg(letter, 42)
+        : '<span class="option-badge">' + letter + "</span>";
+      var artHtml = (pArt && typeof pArt.renderOptionArt === "function")
+        ? pArt.renderOptionArt(optStr, {
+          subjectId: "toan",
+          gradeId: pGrade,
+          questionType: "quiz_visual",
+          prompt: q.prompt,
+          optionIdx: i
+        })
+        : "";
+      var labelHtml = (isShort && pArt && typeof pArt.renderGraphicWordImg === "function")
+        ? ('<div class="option-graphic-label">' +
+            pArt.renderGraphicWordImg(optStr, { maxChars: 16 }) +
+            '<span class="option-sub-text">' + esc(optStr) + "</span>" +
+          "</div>")
+        : '<span class="option-text">' + esc(optStr) + "</span>";
+
       return '<button type="button" class="' + cls + '" data-pq-opt="' + i + '"' + (answered ? " disabled" : "") + ">" +
-        '<span class="option-badge">' + (letters[i] || (i + 1)) + "</span>" +
-        '<span class="option-text">' + esc(opt) + "</span>" +
+        '<div class="option-card-top">' +
+        '<span class="option-letter-slot">' + badgeHtml + "</span>" +
+        (artHtml ? '<div class="option-art-frame">' + artHtml + "</div>" : "") +
+        "</div>" +
+        '<div class="option-card-bottom">' + labelHtml + "</div>" +
         "</button>";
     }).join("");
 
@@ -400,10 +432,11 @@
       '<div class="play-topbar">' +
       '<button type="button" class="btn btn-soft" id="btn-pq-exit">← Quay lại</button>' +
       '<div class="play-progress-text">Bài kiểm tra xếp lớp • Câu ' + (ui.placement.idx + 1) + "/" + quiz.length + "</div>" +
-      '<span class="grade-chip">Thử sức Lớp ' + (q.gradeLevel || (ui.placement.idx + 1)) + "</span>" +
+      '<span class="grade-chip">Thử sức Lớp ' + pGrade + "</span>" +
       "</div>" +
+      pHeroHtml +
       '<h2 class="question-prompt">' + esc(q.prompt) + "</h2>" +
-      '<div class="options-grid">' + optsHtml + "</div>" +
+      '<div class="options-grid' + (hasLongPlacementOpt ? " is-long-grid" : "") + '">' + optsHtml + "</div>" +
       feedbackHtml +
       "</div>" +
       "</section>";
@@ -737,6 +770,11 @@
       window.DaoGameEngine.startStage({
         container: main,
         title: sub.name + " — " + sg.title,
+        subjectId: sub.id,
+        subjectName: sub.name,
+        gradeId: ui.browseGrade,
+        mascot: (g && g.mascot) || "",
+        mascotName: (g && g.mascotName) || "",
         rewardStars: sg.rewardStars || 30,
         questions: sg.questions || [],
         themeColor: sub.color || "#0EA5E9",
@@ -834,6 +872,11 @@
         window.DaoGameEngine.startStage({
           container: main,
           title: topic.name + " (Lớp " + lv.grade + ")",
+          subjectId: "lifeskills",
+          subjectName: topic.name,
+          gradeId: lv.grade,
+          mascot: "./assets/mascots/mascot_robot_kns.jpg",
+          mascotName: "Robot An Toàn",
           rewardStars: lv.rewardStars || 40,
           questions: lv.questions || [],
           themeColor: topic.color || "#10B981",

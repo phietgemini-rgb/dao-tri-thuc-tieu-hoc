@@ -7,6 +7,52 @@
     return window.DaoVisuals ? window.DaoVisuals.escHtml(str) : String(str == null ? "" : str);
   }
 
+  function hasOptionArt() {
+    return Boolean(window.DaoOptionArt);
+  }
+
+  function getLetterBadgeHtml(ch, size, fallbackCls) {
+    if (hasOptionArt() && typeof window.DaoOptionArt.getLetterBadgeImg === "function") {
+      return window.DaoOptionArt.getLetterBadgeImg(ch, size || 42);
+    }
+    return '<span class="' + (fallbackCls || "option-badge") + '">' + esc(ch) + "</span>";
+  }
+
+  function getOptionArtHtml(text, ctx) {
+    if (hasOptionArt() && typeof window.DaoOptionArt.renderOptionArt === "function") {
+      return window.DaoOptionArt.renderOptionArt(text, ctx || {});
+    }
+    return "";
+  }
+
+  function getGraphicWordHtml(text, opts) {
+    if (hasOptionArt() && typeof window.DaoOptionArt.renderGraphicWordImg === "function") {
+      return window.DaoOptionArt.renderGraphicWordImg(text, opts || {});
+    }
+    return '<span class="wb-fallback-text">' + esc(text) + "</span>";
+  }
+
+  function getHeroBannerHtml(q, ctx) {
+    if (hasOptionArt() && typeof window.DaoOptionArt.renderQuestionHeroBanner === "function") {
+      return window.DaoOptionArt.renderQuestionHeroBanner(q, ctx || {});
+    }
+    return "";
+  }
+
+  function getSceneImgPath(subjectId) {
+    if (hasOptionArt() && typeof window.DaoOptionArt.getSubjectSceneImage === "function") {
+      return window.DaoOptionArt.getSubjectSceneImage(subjectId);
+    }
+    return "./assets/mascots/island_world_bg.jpg";
+  }
+
+  function isShortGraphicOption(opt) {
+    var s = String(opt == null ? "" : opt).trim();
+    if (!s || s.length > 16) return false;
+    var words = s.split(/\s+/).filter(Boolean);
+    return words.length <= 4;
+  }
+
   function shuffleArray(arr) {
     var copy = (arr || []).slice();
     for (var i = copy.length - 1; i > 0; i--) {
@@ -116,6 +162,8 @@
     var session = {
       idx: 0,
       correctCount: 0,
+      streakCombo: 0,
+      results: [],
       answered: false,
       lastCorrect: false,
       owlText: pickCheer(OWL_CHEERS_START),
@@ -197,17 +245,74 @@
       if (session.answered) return;
       session.answered = true;
       session.lastCorrect = Boolean(isCorrect);
+      session.results[session.idx] = Boolean(isCorrect);
       if (isCorrect) {
         session.correctCount += 1;
-        session.owlText = pickCheer(OWL_CHEERS_GOOD);
+        session.streakCombo += 1;
+        session.owlText = session.streakCombo >= 2
+          ? ("Tuyệt vời! Bé đang giữ chuỗi Combo x" + session.streakCombo + " siêu đỉnh!")
+          : pickCheer(OWL_CHEERS_GOOD);
         window.DaoAudio.playCorrect();
       } else {
+        session.streakCombo = 0;
         session.owlText = pickCheer(OWL_CHEERS_TRY);
         window.DaoAudio.playWrong();
       }
       session.qState.feedbackTitle = customFeedback || (isCorrect ? "Chính xác! 🎉" : "Chưa chính xác mất rồi 💡");
       session.qState.explainHtml = explainHtml || "";
       render();
+    }
+
+    function renderLessonHeroStage(q, pct) {
+      var sceneSrc = getSceneImgPath(config.subjectId);
+      var mascotSrc = config.mascot || "./assets/mascots/mascot_cu_meo.jpg";
+      var subjectLabel = config.subjectName || config.title || "Thử thách tri thức";
+      var gradeTag = config.gradeId ? ("Lớp " + config.gradeId) : "";
+      var starsRow = questions.map(function (_item, idx) {
+        var cls = "hero-star-dot";
+        if (idx < session.results.length && session.results[idx] !== undefined) {
+          cls += session.results[idx] ? " is-hit" : " is-miss";
+        } else if (idx === session.idx) {
+          cls += " is-current";
+        }
+        return '<span class="' + cls + '" title="Câu ' + (idx + 1) + '">★</span>';
+      }).join("");
+
+      var comboBadge = session.streakCombo >= 2
+        ? '<div class="stage-combo-badge is-hot">🔥 Combo x' + session.streakCombo + "</div>"
+        : session.streakCombo === 1
+          ? '<div class="stage-combo-badge is-warm">✨ Chuỗi x1</div>'
+          : '<div class="stage-combo-badge">🌟 Sẵn sàng!</div>';
+
+      return '<div class="lesson-hero-stage">' +
+        '<img src="' + esc(sceneSrc) + '" alt="Sân khấu bài học 2.5D" class="lesson-hero-bg" onerror="this.style.display=\'none\';" />' +
+        '<div class="lesson-hero-overlay">' +
+        '<div class="lesson-hero-mascot">' +
+        '<img src="' + esc(mascotSrc) + '" alt="' + esc(config.mascotName || "Linh vật đồng hành") + '" class="lesson-hero-mascot-img" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+        '<div class="lesson-hero-mascot-fallback" style="display:none;">' + window.DaoVisuals.renderOwlHelperAvatar() + "</div>" +
+        "</div>" +
+        '<div class="lesson-hero-info">' +
+        '<div class="lesson-hero-tags">' +
+        '<span class="lesson-subject-tag">' + esc(subjectLabel) + "</span>" +
+        (gradeTag ? '<span class="lesson-grade-tag">' + esc(gradeTag) + "</span>" : "") +
+        "</div>" +
+        '<div class="lesson-star-track" aria-label="Tiến độ sao câu hỏi">' + starsRow + "</div>" +
+        '<div class="lesson-hero-progress-mini">Tiến độ: <b>' + pct + "%</b></div>" +
+        "</div>" +
+        '<div class="lesson-hero-right">' +
+        comboBadge +
+        "</div>" +
+        "</div>" +
+        "</div>";
+    }
+
+    function renderCentralVisual(q) {
+      if (q.visual) {
+        return window.DaoVisuals.renderQuestionVisual(q.visual);
+      }
+      var heroImg = getHeroBannerHtml(q, { subjectId: config.subjectId, gradeId: config.gradeId });
+      if (!heroImg) return "";
+      return '<div class="vis-card vis-hero-banner-card">' + heroImg + "</div>";
     }
 
     function renderOwlBar(q) {
@@ -242,30 +347,62 @@
     function renderQuizVisual(q) {
       var opts = Array.isArray(q.options) ? q.options : [];
       var letters = ["A", "B", "C", "D"];
-      var visHtml = q.visual ? window.DaoVisuals.renderQuestionVisual(q.visual) : "";
+      var visHtml = renderCentralVisual(q);
+      var hasLongOption = opts.some(function (opt) { return String(opt == null ? "" : opt).trim().length > 22; });
       var optsHtml = opts.map(function (opt, i) {
-        var cls = "option-btn";
+        var cls = "option-btn option-visual-card";
+        var isShort = isShortGraphicOption(opt);
+        if (!isShort) cls += " is-long-opt";
         if (session.answered) {
           if (i === q.answer) cls += " is-right";
           else if (i === session.qState.chosenIdx) cls += " is-wrong";
         }
+        var letter = letters[i] || String(i + 1);
+        var badgeHtml = getLetterBadgeHtml(letter, 42, "option-badge");
+        var artHtml = getOptionArtHtml(opt, {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          questionType: q.type,
+          prompt: q.prompt,
+          optionIdx: i
+        });
+        var labelHtml = isShort
+          ? ('<div class="option-graphic-label">' +
+              getGraphicWordHtml(opt, { maxChars: 16 }) +
+              '<span class="option-sub-text">' + esc(opt) + "</span>" +
+            "</div>")
+          : '<span class="option-text">' + esc(opt) + "</span>";
+
         return '<button type="button" class="' + cls + '" data-opt-idx="' + i + '"' + (session.answered ? " disabled" : "") + ">" +
-          '<span class="option-badge">' + (letters[i] || (i + 1)) + "</span>" +
-          '<span class="option-text">' + esc(opt) + "</span>" +
+          '<div class="option-card-top">' +
+          '<span class="option-letter-slot">' + badgeHtml + "</span>" +
+          (artHtml ? '<div class="option-art-frame">' + artHtml + "</div>" : "") +
+          "</div>" +
+          '<div class="option-card-bottom">' + labelHtml + "</div>" +
           "</button>";
       }).join("");
 
-      return visHtml + '<div class="options-grid">' + optsHtml + "</div>";
+      return visHtml + '<div class="options-grid' + (hasLongOption ? " is-long-grid" : "") + '">' + optsHtml + "</div>";
     }
 
     function renderDragMatch(q) {
       var qs = session.qState;
       var pairColors = ["#0EA5E9", "#10B981", "#F59E0B", "#8B5CF6", "#EC4899"];
+      var visHtml = renderCentralVisual(q);
+
       var leftHtml = qs.pairs.map(function (p, i) {
         var isMatched = Boolean(qs.matchedLeft[i]);
         var isSelected = qs.selected && qs.selected.side === "left" && qs.selected.idx === i;
         var style = isMatched ? ' style="border-color:' + pairColors[i % pairColors.length] + ';background:' + pairColors[i % pairColors.length] + '18"' : "";
-        return '<button type="button" class="match-card' + (isMatched ? " is-matched" : "") + (isSelected ? " is-selected" : "") + '" data-match-side="left" data-match-idx="' + i + '"' + (isMatched ? " disabled" : "") + style + ">" +
+        var thumbHtml = getOptionArtHtml(p.left, {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          questionType: "drag_match",
+          prompt: q.prompt,
+          optionIdx: i
+        });
+        return '<button type="button" class="match-card match-card-25d' + (isMatched ? " is-matched" : "") + (isSelected ? " is-selected" : "") + '" data-match-side="left" data-match-idx="' + i + '"' + (isMatched ? " disabled" : "") + style + ">" +
+          (thumbHtml ? '<span class="match-thumb">' + thumbHtml + "</span>" : "") +
           '<span class="match-text">' + esc(p.left) + "</span>" +
           (isMatched ? '<span class="match-check">✓</span>' : "") +
           "</button>";
@@ -276,21 +413,49 @@
         var isSelected = qs.selected && qs.selected.side === "right" && qs.selected.idx === rIdx;
         var matchedColorIdx = qs.pairColorMap[rIdx];
         var style = isMatched ? ' style="border-color:' + pairColors[matchedColorIdx % pairColors.length] + ';background:' + pairColors[matchedColorIdx % pairColors.length] + '18"' : "";
-        return '<button type="button" class="match-card' + (isMatched ? " is-matched" : "") + (isSelected ? " is-selected" : "") + '" data-match-side="right" data-match-idx="' + rIdx + '"' + (isMatched ? " disabled" : "") + style + ">" +
+        var thumbHtml = getOptionArtHtml(r.text, {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          questionType: "drag_match",
+          prompt: q.prompt,
+          optionIdx: rIdx
+        });
+        return '<button type="button" class="match-card match-card-25d' + (isMatched ? " is-matched" : "") + (isSelected ? " is-selected" : "") + '" data-match-side="right" data-match-idx="' + rIdx + '"' + (isMatched ? " disabled" : "") + style + ">" +
+          (thumbHtml ? '<span class="match-thumb">' + thumbHtml + "</span>" : "") +
           '<span class="match-text">' + esc(r.text) + "</span>" +
           (isMatched ? '<span class="match-check">✓</span>' : "") +
           "</button>";
       }).join("");
 
-      return '<div class="match-instruction">Chạm chọn 1 thẻ bên trái rồi chạm thẻ tương ứng bên phải để ghép đôi:</div>' +
+      return visHtml +
+        '<div class="match-instruction">Chạm chọn 1 thẻ bên trái rồi chạm thẻ tương ứng bên phải để ghép đôi:</div>' +
         '<div class="match-columns">' +
         '<div class="match-col">' + leftHtml + "</div>" +
         '<div class="match-col">' + rightHtml + "</div>" +
         "</div>";
     }
 
+    function renderWordBuilderChipContent(text, badgeLabel) {
+      var s = String(text == null ? "" : text).trim();
+      if (s.length <= 16) {
+        return '<span class="wb-chip-img-wrap">' + getGraphicWordHtml(s) + "</span>" +
+          '<span class="wb-chip-sub">' + esc(s) + "</span>";
+      }
+      var miniArt = getOptionArtHtml(s, {
+        subjectId: config.subjectId,
+        gradeId: config.gradeId,
+        questionType: "word_builder"
+      });
+      return '<span class="wb-chip-long-row">' +
+        (badgeLabel ? '<span class="wb-chip-mini-badge">' + getLetterBadgeHtml(badgeLabel, 28, "wb-mini-num") + "</span>" : "") +
+        (miniArt ? '<span class="wb-chip-mini-art">' + miniArt + "</span>" : "") +
+        '<span class="wb-chip-long-text">' + esc(s) + "</span>" +
+        "</span>";
+    }
+
     function renderWordBuilder(q) {
       var qs = session.qState;
+      var visHtml = renderCentralVisual(q);
       var selectedSet = {};
       qs.selectedIndices.forEach(function (idx) { selectedSet[idx] = true; });
 
@@ -298,15 +463,16 @@
         ? '<span class="wb-placeholder">Chạm vào các thẻ bên dưới để ghép theo đúng thứ tự...</span>'
         : qs.selectedIndices.map(function (tokIdx, pos) {
           var tok = qs.shuffledTokens[tokIdx];
-          return '<button type="button" class="wb-chip is-placed" data-wb-remove-pos="' + pos + '"' + (session.answered ? " disabled" : "") + ">" +
-            esc(tok ? tok.text : "") +
+          var txt = tok ? tok.text : "";
+          return '<button type="button" class="wb-chip wb-chip-graphic is-placed" data-wb-remove-pos="' + pos + '"' + (session.answered ? " disabled" : "") + ' aria-label="' + esc(txt) + '">' +
+            renderWordBuilderChipContent(txt, String(pos + 1)) +
             "</button>";
         }).join("");
 
       var poolHtml = qs.shuffledTokens.map(function (tok, idx) {
         var used = Boolean(selectedSet[idx]);
-        return '<button type="button" class="wb-chip' + (used ? " is-used" : "") + '" data-wb-pick-idx="' + idx + '"' + (used || session.answered ? " disabled" : "") + ">" +
-          esc(tok.text) +
+        return '<button type="button" class="wb-chip wb-chip-graphic' + (used ? " is-used" : "") + '" data-wb-pick-idx="' + idx + '"' + (used || session.answered ? " disabled" : "") + ' aria-label="' + esc(tok.text) + '">' +
+          renderWordBuilderChipContent(tok.text, String(idx + 1)) +
           "</button>";
       }).join("");
 
@@ -318,7 +484,8 @@
         "</div>"
       );
 
-      return hintHtml +
+      return visHtml +
+        hintHtml +
         '<div class="wb-tray" aria-label="Khay đáp án">' + slotHtml + "</div>" +
         '<div class="wb-pool" aria-label="Các mảnh từ">' + poolHtml + "</div>" +
         actionsHtml;
@@ -326,6 +493,7 @@
 
     function renderSortBaskets(q) {
       var qs = session.qState;
+      var visHtml = renderCentralVisual(q);
       var baskets = Array.isArray(q.baskets) ? q.baskets : [
         { id: "a", label: "Nhóm 1", color: "#0EA5E9", emoji: "🧺" },
         { id: "b", label: "Nhóm 2", color: "#10B981", emoji: "🧺" }
@@ -334,8 +502,16 @@
       var unplacedHtml = qs.shuffledItems.map(function (item, idx) {
         if (qs.placements[idx]) return "";
         var isSel = qs.selectedItemIdx === idx;
-        return '<button type="button" class="sort-item-chip' + (isSel ? " is-selected" : "") + '" draggable="true" data-sort-item="' + idx + '"' + (session.answered ? " disabled" : "") + ">" +
-          esc(item.text) +
+        var thumb = getOptionArtHtml(item.text, {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          questionType: "sort_baskets",
+          prompt: q.prompt,
+          optionIdx: idx
+        });
+        return '<button type="button" class="sort-item-chip sort-chip-25d' + (isSel ? " is-selected" : "") + '" draggable="true" data-sort-item="' + idx + '"' + (session.answered ? " disabled" : "") + ">" +
+          (thumb ? '<span class="sort-chip-thumb">' + thumb + "</span>" : "") +
+          '<span class="sort-chip-label">' + esc(item.text) + "</span>" +
           "</button>";
       }).join("");
 
@@ -350,15 +526,23 @@
             if (session.answered) {
               markCls = item.bucket === b.id ? " is-right" : " is-wrong";
             }
+            var thumb = getOptionArtHtml(item.text, {
+              subjectId: config.subjectId,
+              gradeId: config.gradeId,
+              questionType: "sort_baskets",
+              prompt: q.prompt,
+              optionIdx: idx
+            });
             itemsInBasket.push(
-              '<button type="button" class="sort-item-chip in-basket' + markCls + '" data-sort-unplace="' + idx + '"' + (session.answered ? " disabled" : "") + ">" +
-              esc(item.text) +
-              (session.answered ? (item.bucket === b.id ? " ✓" : " ✕") : " ×") +
+              '<button type="button" class="sort-item-chip sort-chip-25d in-basket' + markCls + '" data-sort-unplace="' + idx + '"' + (session.answered ? " disabled" : "") + ">" +
+              (thumb ? '<span class="sort-chip-thumb">' + thumb + "</span>" : "") +
+              '<span class="sort-chip-label">' + esc(item.text) + "</span>" +
+              '<span class="sort-chip-mark">' + (session.answered ? (item.bucket === b.id ? "✓" : "✕") : "×") + "</span>" +
               "</button>"
             );
           }
         });
-        return '<div class="sort-basket' + (qs.selectedItemIdx !== null ? " is-target-ready" : "") + '" data-basket-id="' + esc(b.id) + '" style="--basket-color:' + esc(b.color || "#0EA5E9") + '">' +
+        return '<div class="sort-basket sort-basket-25d' + (qs.selectedItemIdx !== null ? " is-target-ready" : "") + '" data-basket-id="' + esc(b.id) + '" style="--basket-color:' + esc(b.color || "#0EA5E9") + '">' +
           '<div class="basket-header">' +
           '<span class="basket-emoji">' + esc(b.emoji || "🧺") + "</span>" +
           '<span class="basket-label">' + esc(b.label) + "</span>" +
@@ -375,7 +559,8 @@
         "</div>"
       ) : "";
 
-      return '<div class="match-instruction">Chạm chọn 1 thẻ rồi chạm vào giỏ (hoặc kéo thẻ vào giỏ). Bấm thẻ trong giỏ để lấy ra:</div>' +
+      return visHtml +
+        '<div class="match-instruction">Chạm chọn 1 thẻ rồi chạm vào giỏ (hoặc kéo thẻ vào giỏ). Bấm thẻ trong giỏ để lấy ra:</div>' +
         '<div class="sort-pool">' + (unplacedHtml || '<span class="wb-placeholder">Tất cả thẻ đã vào giỏ! Hãy bấm kiểm tra bên dưới.</span>') + "</div>" +
         '<div class="sort-baskets-grid">' + basketsHtml + "</div>" +
         checkBtn;
@@ -384,38 +569,63 @@
     function renderStoryChoice(q) {
       var choices = Array.isArray(q.choices) ? q.choices : [];
       var chosen = session.qState.chosenIdx;
+      var bannerHtml = getHeroBannerHtml(q, {
+        subjectId: config.subjectId,
+        gradeId: config.gradeId
+      });
+
       var choicesHtml = choices.map(function (c, i) {
-        var cls = "story-choice-btn";
+        var cls = "story-choice-btn story-choice-visual-card";
         if (session.answered) {
           if (c.correct) cls += " is-right";
           else if (i === chosen) cls += " is-wrong";
         }
+        var numBadge = getLetterBadgeHtml(String(i + 1), 38, "story-choice-num");
+        var actionArt = getOptionArtHtml(c.text, {
+          subjectId: config.subjectId,
+          gradeId: config.gradeId,
+          questionType: q.type,
+          prompt: q.prompt,
+          optionIdx: i,
+          isStoryChoice: true,
+          sceneEmoji: q.sceneEmoji
+        });
         return '<button type="button" class="' + cls + '" data-story-idx="' + i + '"' + (session.answered ? " disabled" : "") + ">" +
-          '<span class="story-choice-num">' + (i + 1) + "</span>" +
+          '<span class="story-choice-num-slot">' + numBadge + "</span>" +
+          (actionArt ? '<div class="story-choice-art">' + actionArt + "</div>" : "") +
           '<span class="story-choice-text">' + esc(c.text) + "</span>" +
           "</button>";
       }).join("");
 
-      return '<div class="story-box">' +
+      return '<div class="story-comic-stage">' +
+        (bannerHtml ? '<div class="story-hero-art">' + bannerHtml + "</div>" : "") +
+        '<div class="story-box">' +
         '<div class="story-scene-badge">' + esc(q.sceneEmoji || "📖") + "</div>" +
         '<div class="story-body">' +
         '<div class="story-character">' + esc(q.character || "Tình huống") + "</div>" +
         '<p class="story-text">' + esc(q.story || "") + "</p>" +
         "</div>" +
         "</div>" +
+        "</div>" +
         '<div class="story-choices">' + choicesHtml + "</div>";
     }
 
     function renderQuickMathPlay(q) {
-      var visHtml = q.visual ? window.DaoVisuals.renderQuestionVisual(q.visual) : "";
+      var visHtml = renderCentralVisual(q);
       var val = session.qState.inputVal || "";
       var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "⌫"];
       var padHtml = keys.map(function (k) {
-        return '<button type="button" class="qm-key" data-qm-key="' + esc(k) + '"' + (session.answered ? " disabled" : "") + ">" + esc(k) + "</button>";
+        var keyArt = getLetterBadgeHtml(k, 40, "qm-key-fallback");
+        return '<button type="button" class="qm-key qm-key-graphic" data-qm-key="' + esc(k) + '" aria-label="' + esc(k === "⌫" ? "Xóa một ký tự" : k) + '"' + (session.answered ? " disabled" : "") + ">" +
+          keyArt +
+          "</button>";
       }).join("");
 
       return visHtml +
+        '<div class="qm-board-card">' +
+        '<div class="qm-board-header"><span>🧮 Bảng Phấn Tính Nhanh</span></div>' +
         '<div class="qm-expression-box">' + esc(q.expression || "") + "</div>" +
+        "</div>" +
         '<div class="qm-input-row">' +
         '<input type="text" inputmode="decimal" class="qm-input" id="qm-input" value="' + esc(val) + '" placeholder="Nhập đáp án..."' + (session.answered ? " readonly" : "") + " />" +
         (q.unit ? '<span class="qm-unit">' + esc(q.unit) + "</span>" : "") +
@@ -458,6 +668,7 @@
         "</div>" +
         '<div class="play-reward-pill">⭐ +' + (config.rewardStars || 30) + "</div>" +
         "</div>" +
+        renderLessonHeroStage(q, pct) +
         renderOwlBar(q) +
         '<div class="question-card">' +
         '<h2 class="question-prompt">' + esc(q.prompt || "") + "</h2>" +
@@ -798,6 +1009,16 @@
       }
 
       container.innerHTML = '<div class="stage-summary-card">' +
+        '<div class="victory-hero-banner">' +
+        '<img src="./assets/scenes/scene_victory.jpg" alt="Chiến thắng chặng học" class="victory-banner-img" onerror="this.style.display=\'none\';" />' +
+        '<div class="victory-hero-overlay">' +
+        '<div class="victory-owl-badge">' +
+        '<img src="./assets/mascots/mascot_cu_meo.jpg" alt="Bác Cú chúc mừng" class="victory-owl-img" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+        '<div class="victory-owl-fallback" style="display:none;">' + window.DaoVisuals.renderOwlHelperAvatar() + "</div>" +
+        "</div>" +
+        '<div class="victory-banner-pill">🏆 HOÀN THÀNH CHẶNG HỌC</div>' +
+        "</div>" +
+        "</div>" +
         '<div class="summary-stars">' + starIcons + "</div>" +
         '<h2 class="summary-title">' + (starsCount === 3 ? "Xuất sắc tuyệt đối! 🎉" : "Hoàn thành chặng học! 🌟") + "</h2>" +
         '<p class="summary-subtitle">' + esc(config.title || "") + "</p>" +
