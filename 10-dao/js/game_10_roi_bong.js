@@ -1,6 +1,6 @@
 /* ============================================================================
  * ĐẢO 11 (GAME 10) — SÂN KHẤU RỐI BÓNG
- * Biến đổi vật lý thế giới qua nghĩa từ và chính tả Tiếng Việt (15 màn)
+ * Biến đổi vật lý thế giới qua nghĩa từ và chính tả Tiếng Việt (50 màn)
  * Tương thích hoàn toàn với 10-dao/man.html (Canvas 1280x720, clip y: 90..635)
  * ============================================================================ */
 (() => {
@@ -57,7 +57,36 @@
     'máy':    { kind: 'heavy',  sub: 'Hộp máy rơi nặng',    color: '#64748b', accent: '#cbd5e1', lightRadius: 0 },
     'cánh':   { kind: 'glide',  sub: 'Đôi cánh lướt gió',   color: '#38bdf8', accent: '#e0f2fe', lightRadius: 0 },
     'cành':   { kind: 'inert',  sub: 'Cành khô, không bay', color: '#854d0e', accent: '#fde047', lightRadius: 0 },
-    'bánh':   { kind: 'inert',  sub: 'Bánh xe, chìm nước',  color: '#92400e', accent: '#fed7aa', lightRadius: 0 }
+    'bánh':   { kind: 'inert',  sub: 'Bánh xe, chìm nước',  color: '#92400e', accent: '#fed7aa', lightRadius: 0 },
+    // Mở rộng từ vựng & chính tả tiểu học cho 50 màn
+    'be':     { kind: 'inert',  sub: 'Thanh be nhỏ, chìm nước', color: '#84cc16', accent: '#d9f99d', lightRadius: 0 },
+    'da':     { kind: 'inert',  sub: 'Tấm da nhẹ, không lấp hố', color: '#d97706', accent: '#fde68a', lightRadius: 0 },
+    'du':     { kind: 'inert',  sub: 'Xích đu đứng yên một chỗ', color: '#f472b6', accent: '#fbcfe8', lightRadius: 0 },
+    'ván':    { kind: 'bridge', sub: 'Tấm ván cứng bắc cầu',     color: '#b45309', accent: '#fde68a', lightRadius: 0 },
+    'van':    { kind: 'inert',  sub: 'Khóa van nước, không bắc cầu', color: '#ef4444', accent: '#fecaca', lightRadius: 0 },
+    'nấm':    { kind: 'bounce', sub: 'Nấm đàn hồi bật qua tường', color: '#f43f5e', accent: '#fecdd3', lightRadius: 0, bounceVy: BOUNCE_HIGH_VY },
+    'năm':    { kind: 'inert',  sub: 'Thẻ số năm nằm im dưới đất', color: '#64748b', accent: '#cbd5e1', lightRadius: 0 },
+    'lửa':    { kind: 'light',  sub: 'Ngọn lửa rực sáng xua dơi', color: '#fb923c', accent: '#fed7aa', lightRadius: 270 },
+    'lừa':    { kind: 'inert',  sub: 'Chú lừa đứng nghỉ không sáng', color: '#94a3b8', accent: '#e2e8f0', lightRadius: 0 },
+    'may':    { kind: 'inert',  sub: 'Cuộn chỉ may, không bay lên', color: '#ec4899', accent: '#fbcfe8', lightRadius: 0 },
+    'đệm':    { kind: 'bounce', sub: 'Đệm lò xo bật nhảy cao',   color: '#8b5cf6', accent: '#ddd6fe', lightRadius: 0, bounceVy: BOUNCE_HIGH_VY },
+    'đêm':    { kind: 'inert',  sub: 'Mảnh trăng đêm không nảy', color: '#334155', accent: '#94a3b8', lightRadius: 0 },
+    'cọc':    { kind: 'heavy',  sub: 'Cọc gỗ xếp đầy lấp hố',   color: '#92400e', accent: '#fde68a', lightRadius: 0 },
+    'cóc':    { kind: 'inert',  sub: 'Chú cóc ngồi im trên bờ',  color: '#22c55e', accent: '#bbf7d0', lightRadius: 0 },
+    'diều':   { kind: 'glide',  sub: 'Cánh diều đón gió bay xa', color: '#06b6d4', accent: '#cffafe', lightRadius: 0 },
+    'điều':   { kind: 'inert',  sub: 'Hạt điều nhỏ, không bay',  color: '#a16207', accent: '#fef08a', lightRadius: 0 },
+    'tre':    { kind: 'bridge', sub: 'Cầu tre chắc chắn qua khe', color: '#65a30d', accent: '#ecfccb', lightRadius: 0 },
+    'trẻ':    { kind: 'inert',  sub: 'Mầm non nhỏ không bắc cầu', color: '#4ade80', accent: '#dcfce7', lightRadius: 0 },
+    'gạch':   { kind: 'heavy',  sub: 'Khối gạch xếp phẳng hố cạn', color: '#dc2626', accent: '#fecaca', lightRadius: 0 },
+    'gánh':   { kind: 'inert',  sub: 'Đòn gánh tre không lấp hố', color: '#ca8a04', accent: '#fef08a', lightRadius: 0 },
+    'phao':   { kind: 'float',  sub: 'Phao nổi bắc nhịp mặt suối', color: '#f97316', accent: '#ffedd5', lightRadius: 0 },
+    'pháo':   { kind: 'inert',  sub: 'Cuộn pháo giấy không nổi', color: '#ef4444', accent: '#fecaca', lightRadius: 0 },
+    'xuồng':  { kind: 'float',  sub: 'Chiếc xuồng lướt qua sông', color: '#0284c7', accent: '#bae6fd', lightRadius: 0 },
+    'xuống':  { kind: 'inert',  sub: 'Mũi tên đi xuống không nổi', color: '#64748b', accent: '#cbd5e1', lightRadius: 0 },
+    'bậc':    { kind: 'ladder', sub: 'Bậc thang đá leo vách cao', color: '#94a3b8', accent: '#f1f5f9', lightRadius: 0 },
+    'bấc':    { kind: 'inert',  sub: 'Sợi bấc nhẹ không leo được', color: '#cbd5e1', accent: '#ffffff', lightRadius: 0 },
+    'đuốc':   { kind: 'light',  sub: 'Ngọn đuốc soi sáng hang sâu', color: '#f59e0b', accent: '#fef3c7', lightRadius: 270 },
+    'được':   { kind: 'inert',  sub: 'Thẻ chữ gỗ không phát sáng', color: '#64748b', accent: '#e2e8f0', lightRadius: 0 }
   };
 
   function playTone(freq, dur = 0.14, type = 'sine', vol = 0.11) {
@@ -439,6 +468,821 @@
         ],
         solveIndices: [2, 2, 2, 2]
       }
+    }),
+
+    // ================= CHẶNG 2 MỞ RỘNG (Màn 16–20) =================
+    buildLevel({
+      code: 'G10_L16', num: 16, stage: 2,
+      title: 'Bè Nổi Bên Bờ Be',
+      goal: 'Phân biệt bè/be qua suối và đá/da lấp hố cạn',
+      hint: 'Suối chọn bè (khác be!) • Hố cạn chọn đá (khác da!)',
+      skillTag: 'G10_S2_BE_DA',
+      skillLabel: 'Phân biệt thanh huyền/ngang (bè ↔ be) và đ/d (đá ↔ da)',
+      config: {
+        startX: 90, goalX: 1155,
+        hazards: [
+          { type: 'water', x: 280, w: 190 },
+          { type: 'pit', x: 685, w: 160 }
+        ],
+        spots: [
+          { id: 1, x: 375, cardX: 375, cardY: 200, forms: ['be', 'bè'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 765, cardX: 765, cardY: 200, forms: ['da', 'đá'], init: 0, hazardIdx: 1 }
+        ],
+        solveIndices: [1, 1]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L17', num: 17, stage: 2,
+      title: 'Tấm Ván Và Ngọn Lửa',
+      goal: 'Bắc tấm ván qua bụi gai rồi thắp lửa soi sáng hang dơi',
+      hint: 'Bụi gai chọn ván (khác van) • Hang tối chọn lửa (khác lừa)',
+      skillTag: 'G10_S2_VAN_LUA',
+      skillLabel: 'Phân biệt thanh sắc/ngang (ván ↔ van) và hỏi/huyền (lửa ↔ lừa)',
+      config: {
+        startX: 90, goalX: 1155,
+        hazards: [
+          { type: 'thorn', x: 295, w: 165 },
+          { type: 'dark', x: 705, w: 225 }
+        ],
+        spots: [
+          { id: 1, x: 378, cardX: 378, cardY: 200, forms: ['van', 'ván'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 655, cardX: 715, cardY: 200, forms: ['lừa', 'lửa'], init: 0, hazardIdx: 1 }
+        ],
+        solveIndices: [1, 1]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L18', num: 18, stage: 2,
+      title: 'Cây Nấm Bật Vượt Tường',
+      goal: 'Dùng cây nấm bật qua tường cao rồi mở dù lướt khe gió',
+      hint: 'Nấm bật cao (khác số năm) • Dù lướt gió (khác xích đu du)',
+      skillTag: 'G10_S2_NAM_DU',
+      skillLabel: 'Phân biệt âm ấ/ă (nấm ↔ năm) và thanh huyền/ngang (dù ↔ du)',
+      config: {
+        startX: 90, goalX: 1155,
+        hazards: [
+          { type: 'wall', x: 430, w: 54, h: 166 },
+          { type: 'wind', x: 690, w: 255 }
+        ],
+        spots: [
+          { id: 1, x: 350, cardX: 350, cardY: 200, forms: ['năm', 'nấm'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 655, cardX: 720, cardY: 200, forms: ['du', 'dù'], init: 0, hazardIdx: 1 }
+        ],
+        solveIndices: [1, 1]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L19', num: 19, stage: 2,
+      title: 'Hàng Cọc Ngăn Hố Sâu',
+      goal: 'Xếp cọc lấp hố, bắc cầu tre qua suối và tạo bệ mây vượt tường',
+      hint: 'Hố chọn cọc (khác cóc) • Suối chọn tre (khác trẻ) • Tường chọn mây (khác may)',
+      skillTag: 'G10_S2_COC_TRE_MAY',
+      skillLabel: 'Phân biệt thanh nặng/sắc (cọc ↔ cóc), ngang/hỏi (tre ↔ trẻ), vần ây/ay (mây ↔ may)',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'pit', x: 220, w: 145 },
+          { type: 'water', x: 495, w: 185 },
+          { type: 'wall', x: 920, w: 54, h: 162 }
+        ],
+        spots: [
+          { id: 1, x: 292, cardX: 292, cardY: 192, forms: ['cóc', 'cọc'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 588, cardX: 588, cardY: 266, forms: ['trẻ', 'tre'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 835, cardX: 865, cardY: 192, forms: ['may', 'mây'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [1, 1, 1]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L20', num: 20, stage: 2,
+      title: 'Cánh Diều Đêm Sao',
+      goal: 'Bật đệm qua tường, thắp đuốc soi hang và thả diều bay qua khe gió',
+      hint: 'Tường chọn đệm (khác đêm) • Hang chọn đuốc (khác được) • Gió chọn diều (khác điều)',
+      skillTag: 'G10_S2_DEM_DUOC_DIEU',
+      skillLabel: 'Phân biệt đệm/đêm, đuốc/được và d/đ (diều ↔ điều)',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'wall', x: 315, w: 52, h: 164 },
+          { type: 'dark', x: 505, w: 195 },
+          { type: 'wind', x: 810, w: 245 }
+        ],
+        spots: [
+          { id: 1, x: 240, cardX: 255, cardY: 192, forms: ['đêm', 'đệm'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 470, cardX: 545, cardY: 266, forms: ['được', 'đuốc'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 785, cardX: 870, cardY: 192, forms: ['điều', 'diều'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [1, 1, 1]
+      }
+    }),
+
+    // ================= CHẶNG 3: PHỐI HỢP 3 CHƯỚNG NGẠI & TỪ GẦN ÂM (Màn 21–30) =================
+    buildLevel({
+      code: 'G10_L21', num: 21, stage: 3,
+      title: 'Phao Nổi Bến Sông',
+      goal: 'Thả phao qua suối, lấp hố bằng gạch và leo bậc thang qua vách đá',
+      hint: 'Suối chọn phao (khác pháo) • Hố chọn gạch (khác gánh) • Tường chọn bậc (khác bấc)',
+      skillTag: 'G10_S3_PHAO_GACH_BAC',
+      skillLabel: 'Phân biệt thanh điệu phao/pháo, vần ach/anh và bậc/bấc',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'water', x: 215, w: 175 },
+          { type: 'pit', x: 510, w: 145 },
+          { type: 'wall', x: 865, w: 56, h: 165 }
+        ],
+        spots: [
+          { id: 1, x: 302, cardX: 295, cardY: 192, forms: ['pháo', 'be', 'phao'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 582, cardX: 582, cardY: 266, forms: ['gánh', 'da', 'gạch'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 828, cardX: 845, cardY: 192, forms: ['bấc', 'than', 'bậc'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L22', num: 22, stage: 3,
+      title: 'Chiếc Xuồng Về Bến',
+      goal: 'Chèo xuồng qua sông, bắc cầu ván qua gai và bật nấm qua tường',
+      hint: 'Sông chọn xuồng (khác xuống) • Bụi gai chọn ván • Tường cao chọn nấm',
+      skillTag: 'G10_S3_XUONG_VAN_NAM',
+      skillLabel: 'Phân biệt thanh huyền/nặng (xuồng ↔ xuống) kết hợp ván và nấm',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'water', x: 205, w: 175 },
+          { type: 'thorn', x: 500, w: 160 },
+          { type: 'wall', x: 915, w: 54, h: 168 }
+        ],
+        spots: [
+          { id: 1, x: 292, cardX: 285, cardY: 192, forms: ['xuống', 'câu', 'xuồng'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 580, cardX: 580, cardY: 266, forms: ['van', 'trẻ', 'ván'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 838, cardX: 860, cardY: 192, forms: ['năm', 'bông', 'nấm'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L23', num: 23, stage: 3,
+      title: 'Ngọn Lửa Trong Hang Dơi',
+      goal: 'Lấp hố bằng cọc gỗ, thắp lửa soi hang và lướt dù qua vực gió',
+      hint: 'Hố chọn cọc • Hang tối chọn lửa • Khe gió chọn dù',
+      skillTag: 'G10_S3_COC_LUA_DU',
+      skillLabel: 'Nhận diện cặp chính tả cọc/cóc, lửa/lừa, dù/du qua 3 địa hình',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'pit', x: 215, w: 145 },
+          { type: 'dark', x: 475, w: 205 },
+          { type: 'wind', x: 800, w: 255 }
+        ],
+        spots: [
+          { id: 1, x: 288, cardX: 288, cardY: 192, forms: ['cóc', 'gánh', 'cọc'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 445, cardX: 545, cardY: 266, forms: ['lừa', 'đêm', 'lửa'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 775, cardX: 865, cardY: 192, forms: ['du', 'túi', 'dù'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L24', num: 24, stage: 3,
+      title: 'Tường Thấp Và Bệ Mây',
+      goal: 'Nhảy qua tường thấp, xếp mây vượt vách cao và bắc cầu tre qua bụi gai',
+      hint: 'Tường thấp Rối tự nhảy • Vách cao chọn mây • Bụi gai chọn tre',
+      skillTag: 'G10_S3_LOW_WALL_CLOUD',
+      skillLabel: 'Kết hợp nhảy thường qua tường thấp với bệ mây và cầu tre',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'wall', x: 215, w: 46, h: 82 },
+          { type: 'wall', x: 585, w: 54, h: 168 },
+          { type: 'thorn', x: 810, w: 165 }
+        ],
+        spots: [
+          { id: 1, x: 500, cardX: 460, cardY: 192, forms: ['may', 'máy', 'mây'], init: 0, hazardIdx: 1 },
+          { id: 2, x: 892, cardX: 892, cardY: 192, forms: ['trẻ', 'cành', 'tre'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L25', num: 25, stage: 3,
+      title: 'Ánh Đuốc Xuyên Rừng Tối',
+      goal: 'Thả bè vượt suối, thắp đuốc soi hang và bật đệm qua tường cao',
+      hint: 'Suối chọn bè • Hang tối chọn đuốc • Tường chọn đệm',
+      skillTag: 'G10_S3_BE_DUOC_DEM',
+      skillLabel: 'Phân biệt chính tả bè/be, đuốc/được, đệm/đêm',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'water', x: 215, w: 185 },
+          { type: 'dark', x: 515, w: 205 },
+          { type: 'wall', x: 945, w: 54, h: 166 }
+        ],
+        spots: [
+          { id: 1, x: 308, cardX: 300, cardY: 192, forms: ['be', 'pháo', 'bè'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 485, cardX: 590, cardY: 266, forms: ['được', 'dây', 'đuốc'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 865, cardX: 880, cardY: 192, forms: ['đêm', 'bông', 'đệm'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L26', num: 26, stage: 3,
+      title: 'Hai Nhịp Đôi Chính Tả',
+      goal: 'Phân biệt nến/nền, sao/sào và cánh/cành qua 3 chướng ngại nối tiếp',
+      hint: 'Hố chọn nền • Hang chọn sao • Khe gió chọn cánh',
+      skillTag: 'G10_S3_NEN_SAO_CANH',
+      skillLabel: 'Phối hợp nền/nến, sao/sào và cánh/cành không nhầm lẫn',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'pit', x: 215, w: 150 },
+          { type: 'dark', x: 485, w: 205 },
+          { type: 'wind', x: 805, w: 250 }
+        ],
+        spots: [
+          { id: 1, x: 290, cardX: 290, cardY: 192, forms: ['nến', 'da', 'nền'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 455, cardX: 560, cardY: 266, forms: ['sào', 'lừa', 'sao'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 780, cardX: 870, cardY: 192, forms: ['cành', 'điều', 'cánh'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L27', num: 27, stage: 3,
+      title: 'Cầu Gỗ Vượt Bụi Gai Đôi',
+      goal: 'Bắc ván và cầu gỗ vượt hai bụi gai rộng, rồi thả diều bay qua vực gió',
+      hint: 'Bụi gai 1 chọn ván • Bụi gai 2 chọn gỗ • Vực gió chọn diều',
+      skillTag: 'G10_S3_DOUBLE_THORN_KITE',
+      skillLabel: 'Phân biệt cầu/ván/gỗ và cặp từ ngữ diều/điều',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'thorn', x: 205, w: 155 },
+          { type: 'thorn', x: 500, w: 155 },
+          { type: 'wind', x: 790, w: 255 }
+        ],
+        spots: [
+          { id: 1, x: 282, cardX: 282, cardY: 192, forms: ['van', 'gối', 'ván'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 578, cardX: 578, cardY: 266, forms: ['gối', 'cành', 'gỗ'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 768, cardX: 865, cardY: 192, forms: ['điều', 'du', 'diều'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L28', num: 28, stage: 3,
+      title: 'Bậc Thang Đá Cổ',
+      goal: 'Xếp gạch lấp hố, leo bậc thang đá qua vách rồi chèo xuồng qua suối',
+      hint: 'Hố chọn gạch • Vách đá chọn bậc • Suối rộng chọn xuồng',
+      skillTag: 'G10_S3_GACH_BAC_XUONG',
+      skillLabel: 'Vận dụng 3 cặp từ mới gạch/gánh, bậc/bấc, xuồng/xuống',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'pit', x: 205, w: 145 },
+          { type: 'wall', x: 545, w: 54, h: 170 },
+          { type: 'water', x: 750, w: 200 }
+        ],
+        spots: [
+          { id: 1, x: 278, cardX: 278, cardY: 192, forms: ['gánh', 'cóc', 'gạch'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 508, cardX: 525, cardY: 266, forms: ['bấc', 'than', 'bậc'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 850, cardX: 850, cardY: 192, forms: ['xuống', 'pháo', 'xuồng'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L29', num: 29, stage: 3,
+      title: 'Sân Khấu Hai Hang Dơi',
+      goal: 'Thắp sáng hai hang tối xen kẽ bức tường cao giữa sân khấu',
+      hint: 'Hang 1 chọn nến • Tường giữa chọn nấm • Hang 2 chọn lửa',
+      skillTag: 'G10_S3_DOUBLE_DARK_BOUNCE',
+      skillLabel: 'Phân biệt nhiều từ phát sáng (nến, lửa) và bật nảy (nấm)',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'dark', x: 210, w: 185 },
+          { type: 'wall', x: 575, w: 52, h: 168 },
+          { type: 'dark', x: 785, w: 195 }
+        ],
+        spots: [
+          { id: 1, x: 185, cardX: 255, cardY: 192, forms: ['nền', 'dây', 'nến'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 495, cardX: 525, cardY: 266, forms: ['năm', 'đêm', 'nấm'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 755, cardX: 845, cardY: 192, forms: ['lừa', 'sào', 'lửa'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L30', num: 30, stage: 3,
+      title: 'Gió Núi Và Cầu Tre',
+      goal: 'Mở đầu qua bụi gai bằng tre, nhảy mây qua tường rồi thả phao qua suối',
+      hint: 'Bụi gai chọn tre • Tường cao chọn mây • Suối chọn phao',
+      skillTag: 'G10_S3_TRE_MAY_PHAO',
+      skillLabel: 'Tổng kết Chặng 3: kết hợp tre, mây, phao chính xác qua 3 địa hình',
+      config: {
+        startX: 85, goalX: 1165,
+        hazards: [
+          { type: 'thorn', x: 195, w: 150 },
+          { type: 'wall', x: 590, w: 52, h: 168 },
+          { type: 'water', x: 780, w: 195 }
+        ],
+        spots: [
+          { id: 1, x: 270, cardX: 270, cardY: 192, forms: ['trẻ', 'be', 'tre'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 505, cardX: 525, cardY: 266, forms: ['may', 'máy', 'mây'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 878, cardX: 878, cardY: 192, forms: ['pháo', 'câu', 'phao'], init: 0, hazardIdx: 2 }
+        ],
+        solveIndices: [2, 2, 2]
+      }
+    }),
+
+    // ================= CHẶNG 4: ĐA TẦNG 4 CHƯỚNG NGẠI & 4 LỰA CHỌN (Màn 31–40) =================
+    buildLevel({
+      code: 'G10_L31', num: 31, stage: 4,
+      title: 'Tứ Trụ Rối Bóng',
+      goal: 'Chinh phục 4 chướng ngại: suối, hố, hang dơi và tường cao',
+      hint: 'Thứ tự: bè • đá • đèn • bóng (chú ý 4 thẻ dễ nhầm âm đầu!)',
+      skillTag: 'G10_S4_FOUR_STAGE_1',
+      skillLabel: 'Giải chuỗi 4 chướng ngại với 3–4 từ gần âm mỗi thẻ',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'water', x: 175, w: 165 },
+          { type: 'pit', x: 425, w: 140 },
+          { type: 'dark', x: 650, w: 175 },
+          { type: 'wall', x: 990, w: 50, h: 168 }
+        ],
+        spots: [
+          { id: 1, x: 258, cardX: 245, cardY: 190, forms: ['be', 'da', 'bánh', 'bè'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 495, cardX: 485, cardY: 264, forms: ['da', 'gánh', 'cóc', 'đá'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 625, cardX: 725, cardY: 190, forms: ['dây', 'đêm', 'lừa', 'đèn'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 912, cardX: 970, cardY: 264, forms: ['bông', 'gối', 'năm', 'bóng'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L32', num: 32, stage: 4,
+      title: 'Thung Lũng Bốn Cửa',
+      goal: 'Vượt bụi gai, suối, vực gió và vách đá với 4 thẻ chữ 4 lựa chọn',
+      hint: 'Thứ tự: ván • thuyền • diều • thang',
+      skillTag: 'G10_S4_FOUR_STAGE_2',
+      skillLabel: 'Phân biệt chính tả ván/van, thuyền, diều/điều, thang/than',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'thorn', x: 170, w: 145 },
+          { type: 'water', x: 395, w: 155 },
+          { type: 'wind', x: 645, w: 205 },
+          { type: 'wall', x: 995, w: 48, h: 166 }
+        ],
+        spots: [
+          { id: 1, x: 242, cardX: 240, cardY: 190, forms: ['van', 'trẻ', 'gối', 'ván'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 472, cardX: 480, cardY: 264, forms: ['xuống', 'be', 'câu', 'thuyền'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 622, cardX: 720, cardY: 190, forms: ['điều', 'du', 'cành', 'diều'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 958, cardX: 965, cardY: 264, forms: ['than', 'bấc', 'dây', 'thang'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L33', num: 33, stage: 4,
+      title: 'Khe Gió Và Đuốc Sáng',
+      goal: 'Xếp cọc lấp hố, lướt cánh qua gió, soi hang bằng đuốc và nảy nấm qua tường',
+      hint: 'Thứ tự: cọc • cánh • đuốc • nấm',
+      skillTag: 'G10_S4_FOUR_STAGE_3',
+      skillLabel: 'Vận dụng 4 cặp dễ nhầm: cọc/cóc, cánh/cành, đuốc/được, nấm/năm',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'pit', x: 170, w: 135 },
+          { type: 'wind', x: 390, w: 205 },
+          { type: 'dark', x: 675, w: 165 },
+          { type: 'wall', x: 1005, w: 48, h: 170 }
+        ],
+        spots: [
+          { id: 1, x: 238, cardX: 238, cardY: 190, forms: ['cóc', 'da', 'may', 'cọc'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 368, cardX: 475, cardY: 264, forms: ['cành', 'túi', 'điều', 'cánh'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 650, cardX: 735, cardY: 190, forms: ['được', 'đêm', 'nền', 'đuốc'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 928, cardX: 970, cardY: 264, forms: ['năm', 'bông', 'gối', 'nấm'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L34', num: 34, stage: 4,
+      title: 'Pháo Đài Hai Bức Tường',
+      goal: 'Bắc cầu qua suối, bật đệm qua tường 1, leo bậc qua tường 2 rồi thắp sao',
+      hint: 'Thứ tự: cầu • đệm • bậc • sao',
+      skillTag: 'G10_S4_DOUBLE_WALL_4',
+      skillLabel: 'Phối hợp đệm lò xo và bậc thang đá vượt hai tường cao xen kẽ suối & hang',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'water', x: 165, w: 150 },
+          { type: 'wall', x: 485, w: 48, h: 164 },
+          { type: 'wall', x: 705, w: 48, h: 168 },
+          { type: 'dark', x: 870, w: 185 }
+        ],
+        spots: [
+          { id: 1, x: 240, cardX: 240, cardY: 190, forms: ['câu', 'be', 'pháo', 'cầu'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 410, cardX: 460, cardY: 264, forms: ['đêm', 'bông', 'năm', 'đệm'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 668, cardX: 720, cardY: 190, forms: ['bấc', 'than', 'dây', 'bậc'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 842, cardX: 960, cardY: 264, forms: ['sào', 'lừa', 'được', 'sao'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L35', num: 35, stage: 4,
+      title: 'Dòng Sông Phao Vàng',
+      goal: 'Vượt hố gạch, lướt xuồng sông rộng, qua bụi gai tre và bay dù qua khe gió',
+      hint: 'Thứ tự: gạch • xuồng • tre • dù',
+      skillTag: 'G10_S4_FOUR_STAGE_4',
+      skillLabel: 'Phân biệt chính tả 4 nhóm từ vựng tiểu học nâng cao',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'pit', x: 165, w: 135 },
+          { type: 'water', x: 375, w: 165 },
+          { type: 'thorn', x: 625, w: 145 },
+          { type: 'wind', x: 865, w: 225 }
+        ],
+        spots: [
+          { id: 1, x: 232, cardX: 232, cardY: 190, forms: ['gánh', 'da', 'cóc', 'gạch'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 458, cardX: 465, cardY: 264, forms: ['xuống', 'be', 'bánh', 'xuồng'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 698, cardX: 710, cardY: 190, forms: ['trẻ', 'van', 'cành', 'tre'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 842, cardX: 960, cardY: 264, forms: ['du', 'túi', 'may', 'dù'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L36', num: 36, stage: 4,
+      title: 'Rừng Đêm Đom Đóm',
+      goal: 'Vượt tường thấp bằng nhảy thường, dựng mây, thắp lửa, bắc cầu gỗ và thả phao',
+      hint: 'Tường thấp đầu tự nhảy • 4 thẻ: mây • lửa • gỗ • phao',
+      skillTag: 'G10_S4_FIVE_OBS_MIX',
+      skillLabel: 'Phối hợp nhảy tường thấp + 4 phép biến đổi từ vựng nối tiếp',
+      config: {
+        startX: 70, goalX: 1180,
+        hazards: [
+          { type: 'wall', x: 155, w: 42, h: 76 },
+          { type: 'wall', x: 505, w: 48, h: 162 },
+          { type: 'dark', x: 615, w: 150 },
+          { type: 'thorn', x: 830, w: 120 },
+          { type: 'water', x: 1010, w: 120 }
+        ],
+        spots: [
+          { id: 1, x: 420, cardX: 255, cardY: 190, forms: ['may', 'máy', 'năm', 'mây'], init: 0, hazardIdx: 1 },
+          { id: 2, x: 590, cardX: 520, cardY: 264, forms: ['lừa', 'dây', 'sào', 'lửa'], init: 0, hazardIdx: 2 },
+          { id: 3, x: 890, cardX: 780, cardY: 190, forms: ['gối', 'van', 'trẻ', 'gỗ'], init: 0, hazardIdx: 3 },
+          { id: 4, x: 1070, cardX: 1020, cardY: 264, forms: ['pháo', 'be', 'câu', 'phao'], init: 0, hazardIdx: 4 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L37', num: 37, stage: 4,
+      title: 'Bốn Mùa Từ Vựng',
+      goal: 'Lát nền lấp hố, bắc ván qua suối, thắp nến soi hang và lướt diều qua gió',
+      hint: 'Chú ý cặp nền/nến đặt ở hai nơi khác nhau: nền • ván • nến • diều',
+      skillTag: 'G10_S4_NEN_SWAP',
+      skillLabel: 'Phân biệt chính xác vị trí thanh huyền/sắc (nền vs nến) trong tổ hợp 4 thẻ',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'pit', x: 175, w: 145 },
+          { type: 'water', x: 405, w: 165 },
+          { type: 'dark', x: 660, w: 175 },
+          { type: 'wind', x: 910, w: 195 }
+        ],
+        spots: [
+          { id: 1, x: 248, cardX: 245, cardY: 190, forms: ['nến', 'da', 'cóc', 'nền'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 488, cardX: 488, cardY: 264, forms: ['van', 'be', 'xuống', 'ván'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 632, cardX: 720, cardY: 190, forms: ['nền', 'được', 'lừa', 'nến'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 888, cardX: 970, cardY: 264, forms: ['điều', 'du', 'may', 'diều'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L38', num: 38, stage: 4,
+      title: 'Vách Đá Đôi Rực Sáng',
+      goal: 'Nảy bóng qua tường 1, leo thang qua tường 2, soi hang bằng đèn và bắc cầu tre',
+      hint: 'Thứ tự: bóng • thang • đèn • tre',
+      skillTag: 'G10_S4_BOUNCE_LADDER',
+      skillLabel: 'Phối hợp nảy bóng và leo thang vượt hai vách ngăn cao',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'wall', x: 300, w: 48, h: 168 },
+          { type: 'wall', x: 525, w: 50, h: 172 },
+          { type: 'dark', x: 665, w: 175 },
+          { type: 'thorn', x: 925, w: 155 }
+        ],
+        spots: [
+          { id: 1, x: 222, cardX: 235, cardY: 190, forms: ['bông', 'đêm', 'năm', 'bóng'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 488, cardX: 485, cardY: 264, forms: ['than', 'bấc', 'sào', 'thang'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 640, cardX: 725, cardY: 190, forms: ['dây', 'được', 'lừa', 'đèn'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 1002, cardX: 985, cardY: 264, forms: ['trẻ', 'gối', 'van', 'tre'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L39', num: 39, stage: 4,
+      title: 'Đôi Cánh Qua Hai Vực',
+      goal: 'Lướt dù qua vực gió 1, lấp hố bằng đá, qua bụi gai gỗ và lướt cánh vực gió 2',
+      hint: 'Thứ tự: dù • đá • gỗ • cánh',
+      skillTag: 'G10_S4_DOUBLE_WIND_GLIDE',
+      skillLabel: 'Phối hợp hai loại vật lướt gió (dù, cánh) với đá và gỗ',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'wind', x: 165, w: 195 },
+          { type: 'pit', x: 435, w: 135 },
+          { type: 'thorn', x: 650, w: 145 },
+          { type: 'wind', x: 885, w: 215 }
+        ],
+        spots: [
+          { id: 1, x: 142, cardX: 230, cardY: 190, forms: ['du', 'túi', 'điều', 'dù'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 502, cardX: 485, cardY: 264, forms: ['da', 'cóc', 'gánh', 'đá'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 722, cardX: 720, cardY: 190, forms: ['gối', 'cành', 'trẻ', 'gỗ'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 862, cardX: 970, cardY: 264, forms: ['cành', 'may', 'túi', 'cánh'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L40', num: 40, stage: 4,
+      title: 'Sân Khấu Đèn Lồng Đỏ',
+      goal: 'Vượt suối xuồng, bật nấm tường cao, soi hang đuốc và lấp hố gạch',
+      hint: 'Thứ tự: xuồng • nấm • đuốc • gạch',
+      skillTag: 'G10_S4_STAGE4_FINALE',
+      skillLabel: 'Tổng kết Chặng 4: làm chủ 4 cặp từ vựng tiểu học nâng cao',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'water', x: 165, w: 155 },
+          { type: 'wall', x: 485, w: 48, h: 170 },
+          { type: 'dark', x: 625, w: 185 },
+          { type: 'pit', x: 915, w: 155 }
+        ],
+        spots: [
+          { id: 1, x: 242, cardX: 240, cardY: 190, forms: ['xuống', 'pháo', 'be', 'xuồng'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 408, cardX: 465, cardY: 264, forms: ['năm', 'bông', 'đêm', 'nấm'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 600, cardX: 705, cardY: 190, forms: ['được', 'dây', 'sào', 'đuốc'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 992, cardX: 975, cardY: 264, forms: ['gánh', 'da', 'cóc', 'gạch'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [3, 3, 3, 3]
+      }
+    }),
+
+    // ================= CHẶNG 5: ĐẠI SÂN KHẤU RỐI BÓNG (Màn 41–50) =================
+    buildLevel({
+      code: 'G10_L41', num: 41, stage: 5,
+      title: 'Khúc Dạo Đêm Trăng',
+      goal: 'Mở đầu Chặng 5: vượt tường đệm, suối phao, hang lửa và vực diều',
+      hint: 'Thứ tự: đệm • phao • lửa • diều (các thẻ đang ở sẵn từ gây nhiễu khác nhau)',
+      skillTag: 'G10_S5_MASTER_1',
+      skillLabel: 'Tổng hợp 4 phép biến đổi đệm, phao, lửa, diều ở mức thành thạo',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'wall', x: 295, w: 48, h: 172 },
+          { type: 'water', x: 430, w: 165 },
+          { type: 'dark', x: 670, w: 170 },
+          { type: 'wind', x: 910, w: 200 }
+        ],
+        spots: [
+          { id: 1, x: 215, cardX: 235, cardY: 190, forms: ['đêm', 'năm', 'đệm', 'bông'], init: 1, hazardIdx: 0 },
+          { id: 2, x: 512, cardX: 495, cardY: 264, forms: ['be', 'pháo', 'phao', 'câu'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 645, cardX: 730, cardY: 190, forms: ['lừa', 'sào', 'lửa', 'được'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 888, cardX: 975, cardY: 264, forms: ['điều', 'du', 'diều', 'cành'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [2, 2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L42', num: 42, stage: 5,
+      title: 'Cầu Tre Lắt Léo',
+      goal: 'Bắc cầu tre qua bụi gai, xếp cọc lấp hố, dựng mây vượt vách và soi sáng hang',
+      hint: 'Thứ tự: tre • cọc • mây • sao',
+      skillTag: 'G10_S5_MASTER_2',
+      skillLabel: 'Nhận diện nhanh cặp chính tả ẩn giữa 4 lựa chọn',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'thorn', x: 165, w: 145 },
+          { type: 'pit', x: 390, w: 135 },
+          { type: 'wall', x: 715, w: 48, h: 172 },
+          { type: 'dark', x: 865, w: 195 }
+        ],
+        spots: [
+          { id: 1, x: 238, cardX: 238, cardY: 190, forms: ['tre', 'trẻ', 'gối', 'van'], init: 1, hazardIdx: 0 },
+          { id: 2, x: 458, cardX: 468, cardY: 264, forms: ['cóc', 'cọc', 'da', 'gánh'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 632, cardX: 705, cardY: 190, forms: ['may', 'máy', 'mây', 'than'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 840, cardX: 960, cardY: 264, forms: ['sào', 'dây', 'sao', 'đêm'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [0, 1, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L43', num: 43, stage: 5,
+      title: 'Mê Cung Bóng Đêm',
+      goal: 'Vượt hai hang dơi xen kẽ suối sâu và tường cao bằng bậc thang đá',
+      hint: 'Thứ tự: đèn • bè • bậc • nến',
+      skillTag: 'G10_S5_MASTER_3',
+      skillLabel: 'Phối hợp hai từ phát sáng (đèn, nến), bè và bậc thang đá',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'dark', x: 175, w: 165 },
+          { type: 'water', x: 415, w: 155 },
+          { type: 'wall', x: 700, w: 48, h: 172 },
+          { type: 'dark', x: 865, w: 190 }
+        ],
+        spots: [
+          { id: 1, x: 152, cardX: 235, cardY: 190, forms: ['dây', 'đèn', 'lừa', 'nền'], init: 0, hazardIdx: 0 },
+          { id: 2, x: 492, cardX: 485, cardY: 264, forms: ['bè', 'be', 'bánh', 'đá'], init: 1, hazardIdx: 1 },
+          { id: 3, x: 662, cardX: 715, cardY: 190, forms: ['bấc', 'than', 'bậc', 'cành'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 840, cardX: 965, cardY: 264, forms: ['nền', 'được', 'nến', 'dây'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [1, 0, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L44', num: 44, stage: 5,
+      title: 'Đoàn Thuyền Vượt Gió',
+      goal: 'Chèo thuyền qua suối, bắc ván qua bụi gai, lướt cánh qua gió và nảy bóng tường',
+      hint: 'Thứ tự: thuyền • ván • cánh • bóng',
+      skillTag: 'G10_S5_MASTER_4',
+      skillLabel: 'Tổ hợp 4 động tác liên hoàn: nổi, cầu, lướt và nảy',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'water', x: 165, w: 155 },
+          { type: 'thorn', x: 395, w: 145 },
+          { type: 'wind', x: 630, w: 205 },
+          { type: 'wall', x: 1005, w: 48, h: 174 }
+        ],
+        spots: [
+          { id: 1, x: 242, cardX: 240, cardY: 190, forms: ['xuống', 'thuyền', 'pháo', 'câu'], init: 2, hazardIdx: 0 },
+          { id: 2, x: 468, cardX: 480, cardY: 264, forms: ['van', 'trẻ', 'ván', 'gối'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 608, cardX: 715, cardY: 190, forms: ['cành', 'điều', 'cánh', 'túi'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 928, cardX: 970, cardY: 264, forms: ['bông', 'năm', 'đêm', 'bóng'], init: 2, hazardIdx: 3 }
+        ],
+        solveIndices: [1, 2, 2, 3]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L45', num: 45, stage: 5,
+      title: 'Nhịp Đàn Rối Gỗ',
+      goal: 'Nhảy tường thấp, lấp hố gạch, dựng thang leo vách, mở dù và bắc cầu gỗ',
+      hint: 'Tường thấp đầu tự nhảy • 4 thẻ: gạch • thang • dù • gỗ',
+      skillTag: 'G10_S5_MASTER_5',
+      skillLabel: 'Kết hợp nhảy thường + 4 thẻ phân biệt chính tả cấp độ cao',
+      config: {
+        startX: 70, goalX: 1180,
+        hazards: [
+          { type: 'wall', x: 190, w: 42, h: 80 },
+          { type: 'pit', x: 315, w: 125 },
+          { type: 'wall', x: 585, w: 48, h: 172 },
+          { type: 'wind', x: 705, w: 180 },
+          { type: 'thorn', x: 960, w: 125 }
+        ],
+        spots: [
+          { id: 1, x: 378, cardX: 245, cardY: 190, forms: ['gánh', 'gạch', 'cóc', 'da'], init: 0, hazardIdx: 1 },
+          { id: 2, x: 548, cardX: 490, cardY: 264, forms: ['than', 'bấc', 'thang', 'dây'], init: 1, hazardIdx: 2 },
+          { id: 3, x: 682, cardX: 735, cardY: 190, forms: ['du', 'túi', 'dù', 'may'], init: 0, hazardIdx: 3 },
+          { id: 4, x: 1022, cardX: 985, cardY: 264, forms: ['gối', 'gỗ', 'van', 'trẻ'], init: 2, hazardIdx: 4 }
+        ],
+        solveIndices: [1, 2, 2, 1]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L46', num: 46, stage: 5,
+      title: 'Đỉnh Núi Hai Tường Nảy',
+      goal: 'Bật nấm tường 1, bật đệm tường 2, chèo xuồng và thắp đuốc soi hang cuối',
+      hint: 'Thứ tự: nấm • đệm • xuồng • đuốc',
+      skillTag: 'G10_S5_MASTER_6',
+      skillLabel: 'Điều phối hai vật bật nảy (nấm, đệm) cùng xuồng và đuốc',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'wall', x: 285, w: 48, h: 172 },
+          { type: 'wall', x: 530, w: 48, h: 174 },
+          { type: 'water', x: 675, w: 155 },
+          { type: 'dark', x: 910, w: 175 }
+        ],
+        spots: [
+          { id: 1, x: 205, cardX: 235, cardY: 190, forms: ['năm', 'nấm', 'bông', 'đêm'], init: 2, hazardIdx: 0 },
+          { id: 2, x: 452, cardX: 485, cardY: 264, forms: ['đêm', 'gối', 'đệm', 'năm'], init: 1, hazardIdx: 1 },
+          { id: 3, x: 752, cardX: 730, cardY: 190, forms: ['xuống', 'be', 'xuồng', 'pháo'], init: 0, hazardIdx: 2 },
+          { id: 4, x: 882, cardX: 970, cardY: 264, forms: ['được', 'lừa', 'đuốc', 'sào'], init: 1, hazardIdx: 3 }
+        ],
+        solveIndices: [1, 2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L47', num: 47, stage: 5,
+      title: 'Vịnh Ánh Trăng',
+      goal: 'Bắc cầu vượt suối, lấp hố nền đá, thắp lửa hang sâu và thả diều bay cao',
+      hint: 'Thứ tự: cầu • nền • lửa • diều',
+      skillTag: 'G10_S5_MASTER_7',
+      skillLabel: 'Vững vàng chính tả câu/cầu, nến/nền, lửa/lừa, diều/điều',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'water', x: 165, w: 155 },
+          { type: 'pit', x: 395, w: 140 },
+          { type: 'dark', x: 620, w: 170 },
+          { type: 'wind', x: 870, w: 220 }
+        ],
+        spots: [
+          { id: 1, x: 242, cardX: 240, cardY: 190, forms: ['câu', 'cầu', 'be', 'pháo'], init: 2, hazardIdx: 0 },
+          { id: 2, x: 465, cardX: 480, cardY: 264, forms: ['nến', 'da', 'nền', 'cóc'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 595, cardX: 710, cardY: 190, forms: ['lừa', 'nền', 'lửa', 'được'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 848, cardX: 970, cardY: 264, forms: ['điều', 'cành', 'diều', 'du'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [1, 2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L48', num: 48, stage: 5,
+      title: 'Thành Cổ Năm Cửa Ải',
+      goal: 'Vượt tường thấp, thả phao suối, lấp hố đá, leo bậc vách và bay cánh gió',
+      hint: 'Tường thấp đầu tự nhảy • 4 thẻ: phao • đá • bậc • cánh',
+      skillTag: 'G10_S5_MASTER_8',
+      skillLabel: 'Vượt chuỗi 5 chướng ngại kết hợp nhảy và 4 từ vựng chính xác',
+      config: {
+        startX: 70, goalX: 1180,
+        hazards: [
+          { type: 'wall', x: 190, w: 42, h: 78 },
+          { type: 'water', x: 300, w: 150 },
+          { type: 'pit', x: 515, w: 125 },
+          { type: 'wall', x: 775, w: 48, h: 174 },
+          { type: 'wind', x: 910, w: 195 }
+        ],
+        spots: [
+          { id: 1, x: 375, cardX: 250, cardY: 190, forms: ['pháo', 'be', 'phao', 'xuống'], init: 1, hazardIdx: 1 },
+          { id: 2, x: 578, cardX: 495, cardY: 264, forms: ['da', 'cóc', 'đá', 'gánh'], init: 0, hazardIdx: 2 },
+          { id: 3, x: 738, cardX: 735, cardY: 190, forms: ['bấc', 'bậc', 'than', 'dây'], init: 2, hazardIdx: 3 },
+          { id: 4, x: 888, cardX: 980, cardY: 264, forms: ['cành', 'túi', 'cánh', 'điều'], init: 1, hazardIdx: 4 }
+        ],
+        solveIndices: [2, 2, 1, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L49', num: 49, stage: 5,
+      title: 'Dải Ngân Hà Rối Bóng',
+      goal: 'Bắc ván qua bụi gai, tạo mây vượt tường, thắp sao hang tối và thả bè qua suối',
+      hint: 'Thứ tự: ván • mây • sao • bè',
+      skillTag: 'G10_S5_MASTER_9',
+      skillLabel: 'Thành thạo tuyệt đối mọi biến đổi vật lý từ vựng trên sân khấu đêm',
+      config: {
+        startX: 75, goalX: 1175,
+        hazards: [
+          { type: 'thorn', x: 155, w: 135 },
+          { type: 'wall', x: 540, w: 48, h: 174 },
+          { type: 'dark', x: 660, w: 170 },
+          { type: 'water', x: 900, w: 175 }
+        ],
+        spots: [
+          { id: 1, x: 222, cardX: 240, cardY: 190, forms: ['van', 'trẻ', 'ván', 'gối'], init: 1, hazardIdx: 0 },
+          { id: 2, x: 455, cardX: 480, cardY: 264, forms: ['may', 'máy', 'mây', 'đêm'], init: 0, hazardIdx: 1 },
+          { id: 3, x: 635, cardX: 725, cardY: 190, forms: ['sào', 'lừa', 'sao', 'được'], init: 1, hazardIdx: 2 },
+          { id: 4, x: 988, cardX: 980, cardY: 264, forms: ['be', 'pháo', 'bè', 'bánh'], init: 0, hazardIdx: 3 }
+        ],
+        solveIndices: [2, 2, 2, 2]
+      }
+    }),
+    buildLevel({
+      code: 'G10_L50', num: 50, stage: 5,
+      title: 'Đại Lễ Hội Ánh Sáng Rối Bóng',
+      goal: 'Màn chung kết 50: vượt tường thấp, lấp hố cọc, bật bóng tường, thắp đuốc và bay dù về Đèn Bướm!',
+      hint: 'Tường thấp đầu tự nhảy • 4 thẻ cuối: cọc • bóng • đuốc • dù',
+      skillTag: 'G10_S5_GRAND_CHAMPION',
+      skillLabel: 'Tốt nghiệp Đảo 11: làm chủ hoàn toàn 50 màn ngữ nghĩa & chính tả Tiếng Việt',
+      config: {
+        startX: 70, goalX: 1180,
+        hazards: [
+          { type: 'wall', x: 185, w: 42, h: 80 },
+          { type: 'pit', x: 295, w: 130 },
+          { type: 'wall', x: 575, w: 48, h: 176 },
+          { type: 'dark', x: 700, w: 165 },
+          { type: 'wind', x: 925, w: 190 }
+        ],
+        spots: [
+          { id: 1, x: 360, cardX: 245, cardY: 190, forms: ['cóc', 'cọc', 'da', 'gánh'], init: 2, hazardIdx: 1 },
+          { id: 2, x: 498, cardX: 495, cardY: 264, forms: ['bông', 'năm', 'bóng', 'đêm'], init: 0, hazardIdx: 2 },
+          { id: 3, x: 675, cardX: 740, cardY: 190, forms: ['được', 'dây', 'đuốc', 'lừa'], init: 1, hazardIdx: 3 },
+          { id: 4, x: 902, cardX: 985, cardY: 264, forms: ['du', 'điều', 'dù', 'túi'], init: 1, hazardIdx: 4 }
+        ],
+        solveIndices: [1, 2, 2, 2]
+      }
     })
   ];
 
@@ -480,7 +1324,7 @@
           bridges.push({ x: s.x - 56, y: FLOOR_Y, w: 112, kind: word, spotIdx: idx });
         }
       } else if (def.kind === 'heavy' && hz && hz.type === 'pit') {
-        if (word === 'đá' || word === 'nền') {
+        if (word === 'đá' || word === 'nền' || word === 'cọc' || word === 'gạch') {
           bridges.push({ x: hz.x - 2, y: FLOOR_Y, w: hz.w + 4, kind: word, spotIdx: idx });
         }
       } else if (def.kind === 'bounce' || (def.kind === 'soft' && def.bounceVy)) {
@@ -902,7 +1746,7 @@
             coyoteT = 0;
             spots[b.spotIdx].bounceSquash = 1;
             playBounceFx();
-            spawnBurst(b.x, b.y, b.word === 'bóng' ? '#fda4af' : '#d8b4fe', 10);
+            spawnBurst(b.x, b.y, (b.word === 'bóng' || b.word === 'nấm') ? '#fda4af' : (b.word === 'đệm' ? '#c4b5fd' : '#d8b4fe'), 10);
           }
         }
 
@@ -1195,51 +2039,78 @@
         }
 
         // Vẽ vật thể 2.5D tùy theo từ
-        if (word === 'bè' && hz && hz.type === 'water') {
+        if ((word === 'bè' || word === 'phao') && hz && hz.type === 'water') {
           const by = FLOOR_Y + sin(t * 3 + s.id) * 2;
-          box(hz.x + 2, by, hz.w - 4, 18, 7, '#d97706', '#fef3c7', 2);
-          for (let lx = hz.x + 14; lx < hz.x + hz.w - 14; lx += 24) {
-            box(lx, by + 2, 16, 14, 5, '#b45309', '#fde68a', 1.5);
+          if (word === 'phao') {
+            box(hz.x + 2, by + 2, hz.w - 4, 14, 7, '#f97316', '#fff', 2);
+            for (let lx = hz.x + 22; lx < hz.x + hz.w - 18; lx += 34) {
+              oval(lx, by + 9, 13, 9, '#ef4444', '#ffffff', 2.2);
+              oval(lx, by + 9, 5, 3.5, '#0284c7');
+            }
+          } else {
+            box(hz.x + 2, by, hz.w - 4, 18, 7, '#d97706', '#fef3c7', 2);
+            for (let lx = hz.x + 14; lx < hz.x + hz.w - 14; lx += 24) {
+              box(lx, by + 2, 16, 14, 5, '#b45309', '#fde68a', 1.5);
+            }
           }
-        } else if (word === 'thuyền' && hz && hz.type === 'water') {
+        } else if ((word === 'thuyền' || word === 'xuồng') && hz && hz.type === 'water') {
           const by = FLOOR_Y + sin(t * 2.6 + s.id) * 2.5;
-          path(`M${hz.x + 4} ${by + 2} L${hz.x + hz.w - 4} ${by + 2} L${hz.x + hz.w - 22} ${by + 24} L${hz.x + 22} ${by + 24} Z`, '#c2410c', '#fed7aa', 2.5);
-          box(hz.x + 8, by - 4, hz.w - 16, 9, 4, '#ea580c', '#ffedd5', 2);
-          oval(hz.x + hz.w - 22, by - 12, 7, 7, '#fde047', '#fff', 1.5);
-        } else if ((word === 'cầu' || word === 'gỗ') && hz) {
+          const hullCol = word === 'xuồng' ? '#0284c7' : '#c2410c';
+          const deckCol = word === 'xuồng' ? '#0ea5e9' : '#ea580c';
+          const rimCol = word === 'xuồng' ? '#bae6fd' : '#fed7aa';
+          path(`M${hz.x + 4} ${by + 2} L${hz.x + hz.w - 4} ${by + 2} L${hz.x + hz.w - 22} ${by + 24} L${hz.x + 22} ${by + 24} Z`, hullCol, rimCol, 2.5);
+          box(hz.x + 8, by - 4, hz.w - 16, 9, 4, deckCol, '#ffedd5', 2);
+          oval(hz.x + hz.w - 22, by - 12, 7, 7, word === 'xuồng' ? '#38bdf8' : '#fde047', '#fff', 1.5);
+        } else if ((word === 'cầu' || word === 'gỗ' || word === 'ván' || word === 'tre') && hz) {
           const elev = hz.type === 'thorn' ? FLOOR_Y - 40 : FLOOR_Y;
           const x0 = hz.type === 'thorn' ? hz.x - 22 : hz.x - 4;
           const w0 = hz.type === 'thorn' ? hz.w + 44 : hz.w + 8;
+          const bodyCol = word === 'cầu' ? '#0284c7' : word === 'tre' ? '#65a30d' : word === 'ván' ? '#b45309' : '#d97706';
+          const rimCol = word === 'tre' ? '#ecfccb' : '#e0f2fe';
           if (hz.type === 'thorn') {
             // Dốc lên xuống 2 đầu
             path(`M${x0} ${FLOOR_Y} L${x0 + 28} ${elev} L${x0 + w0 - 28} ${elev} L${x0 + w0} ${FLOOR_Y} L${x0 + w0} ${FLOOR_Y + 10} L${x0 + w0 - 28} ${elev + 12} L${x0 + 28} ${elev + 12} L${x0} ${FLOOR_Y + 10} Z`,
-              word === 'cầu' ? '#0284c7' : '#b45309', '#e0f2fe', 2.5);
-            // Lan can cầu
+              bodyCol, rimCol, 2.5);
             for (let px0 = x0 + 36; px0 <= x0 + w0 - 36; px0 += 28) {
-              box(px0 - 2, elev - 18, 4, 18, 2, '#fde68a');
+              box(px0 - 2, elev - 18, 4, 18, 2, word === 'tre' ? '#bef264' : '#fde68a');
             }
-            box(x0 + 28, elev - 18, w0 - 56, 4, 2, '#fef08a');
+            box(x0 + 28, elev - 18, w0 - 56, 4, 2, word === 'tre' ? '#d9f99d' : '#fef08a');
           } else {
-            box(x0, elev, w0, 15, 6, word === 'cầu' ? '#0ea5e9' : '#d97706', '#e0f2fe', 2.5);
+            box(x0, elev, w0, 15, 6, word === 'cầu' ? '#0ea5e9' : bodyCol, rimCol, 2.5);
             for (let px0 = x0 + 18; px0 < x0 + w0 - 12; px0 += 32) {
-              box(px0 - 2, elev - 16, 4, 16, 2, '#bae6fd');
+              box(px0 - 2, elev - 16, 4, 16, 2, word === 'tre' ? '#d9f99d' : '#bae6fd');
             }
             box(x0 + 6, elev - 16, w0 - 12, 4, 2, '#e0f2fe');
           }
-        } else if ((word === 'đá' || word === 'nền') && hz && hz.type === 'pit') {
-          const col = word === 'đá' ? '#94a3b8' : '#3b82f6';
-          const rim = word === 'đá' ? '#e2e8f0' : '#dbeafe';
+        } else if ((word === 'đá' || word === 'nền' || word === 'cọc' || word === 'gạch') && hz && hz.type === 'pit') {
+          const col = word === 'đá' ? '#94a3b8' : word === 'nền' ? '#3b82f6' : word === 'cọc' ? '#92400e' : '#dc2626';
+          const rim = word === 'đá' ? '#e2e8f0' : word === 'nền' ? '#dbeafe' : word === 'cọc' ? '#fde68a' : '#fecaca';
           box(hz.x, FLOOR_Y, hz.w, 46, 8, col, rim, 2.5);
-          for (let rx = hz.x + 16; rx < hz.x + hz.w - 20; rx += 32) {
-            box(rx, FLOOR_Y + 8, 22, 12, 4, '#ffffff33');
+          if (word === 'cọc') {
+            for (let rx = hz.x + 12; rx < hz.x + hz.w - 12; rx += 22) {
+              box(rx, FLOOR_Y + 2, 14, 42, 4, '#b45309', '#fde68a', 1.5);
+            }
+          } else if (word === 'gạch') {
+            for (let rx = hz.x + 10; rx < hz.x + hz.w - 22; rx += 30) {
+              box(rx, FLOOR_Y + 6, 24, 14, 3, '#ef4444', '#fee2e2', 1.2);
+              box(rx + 6, FLOOR_Y + 24, 20, 14, 3, '#b91c1c', '#fee2e2', 1.2);
+            }
+          } else {
+            for (let rx = hz.x + 16; rx < hz.x + hz.w - 20; rx += 32) {
+              box(rx, FLOOR_Y + 8, 22, 12, 4, '#ffffff33');
+            }
           }
-        } else if (word === 'đá' || word === 'máy' || word === 'bánh') {
+        } else if (word === 'đá' || word === 'máy' || word === 'bánh' || word === 'cọc' || word === 'gạch') {
           // Chìm dưới suối hoặc nằm nặng dưới đất
           const dropY = hz && hz.type === 'water' ? FLOOR_Y + 34 : FLOOR_Y - 18;
           at(s.x, dropY, sc);
           if (word === 'bánh') {
             oval(0, 0, 19, 19, '#92400e', '#fed7aa', 3);
             oval(0, 0, 7, 7, '#fde68a');
+          } else if (word === 'cọc') {
+            box(-8, -22, 16, 40, 4, '#92400e', '#fde68a', 2);
+          } else if (word === 'gạch') {
+            box(-20, -12, 40, 24, 4, '#dc2626', '#fecaca', 2.5);
           } else {
             box(-20, -14, 40, 28, 8, '#64748b', '#cbd5e1', 2.5);
             if (word === 'máy') oval(0, 0, 8, 8, '#94a3b8', '#f8fafc', 2);
@@ -1252,6 +2123,23 @@
           oval(0, 0, 24, 24, '#f43f5e', '#fff', 3);
           path('M-16 -14 Q0 0 -16 14 M16 -14 Q0 0 16 14', null, '#fde047', 3);
           oval(-7, -8, 5, 5, '#ffffffaa');
+          end();
+        } else if (word === 'nấm') {
+          const sq = s.bounceSquash;
+          at(s.x, FLOOR_Y - 18, sc);
+          c.scale(1 + sq * 0.25, 1 - sq * 0.22);
+          box(-8, -4, 16, 22, 5, '#fef3c7', '#cbd5e1', 2);
+          path('M-26 -2 A26 22 0 0 1 26 -2 Z', '#f43f5e', '#ffffff', 2.5);
+          oval(-10, -12, 4.5, 4.5, '#ffffff');
+          oval(8, -14, 4, 4, '#ffffff');
+          oval(1, -7, 3.5, 3.5, '#ffffff');
+          end();
+        } else if (word === 'đệm') {
+          const sq = s.bounceSquash;
+          at(s.x, FLOOR_Y - 14, sc);
+          c.scale(1 + sq * 0.24, 1 - sq * 0.24);
+          box(-26, -12, 52, 24, 9, '#8b5cf6', '#ddd6fe', 2.8);
+          box(-18, -6, 36, 12, 5, '#a78bfa', '#f5f3ff', 1.6);
           end();
         } else if (word === 'bông') {
           at(s.x, FLOOR_Y - 14, sc);
@@ -1279,6 +2167,18 @@
           path(`M0 -28 Q8 -16 0 -8 Q-8 -16 0 -28 Z`, '#f97316', '#fef08a', 1.5);
           oval(fl * 0.3, -16, 3.5, 6, '#fef08a');
           end();
+        } else if (word === 'lửa' || word === 'đuốc') {
+          at(s.x, FLOOR_Y - 32, sc);
+          if (word === 'đuốc') {
+            box(-5, -4, 10, 36, 4, '#78350f', '#fde68a', 2);
+            box(-11, -9, 22, 7, 3, '#b45309', '#fde68a', 1.5);
+          } else {
+            box(-16, 14, 32, 14, 5, '#475569', '#cbd5e1', 2);
+          }
+          const fl = sin(t * 11 + s.id) * 3;
+          path(`M0 ${-36 + fl * 0.4} Q18 -14 10 2 L-10 2 Q-18 -14 0 ${-36 + fl * 0.4} Z`, '#f97316', '#fef08a', 2);
+          path(`M0 ${-24 + fl * 0.3} Q9 -10 4 0 L-4 0 Q-9 -10 0 ${-24 + fl * 0.3} Z`, '#fef08a');
+          end();
         } else if (word === 'sao') {
           at(s.x, FLOOR_Y - 48 + sin(t * 3) * 4, sc);
           star(0, 0, 1.35);
@@ -1293,13 +2193,26 @@
           at(s.x, FLOOR_Y - 34 + sin(t * 3.5) * 4, sc);
           path('M0 4 Q-26 -24 -32 -2 Q-20 12 0 10 Q20 12 32 -2 Q26 -24 0 4 Z', '#38bdf8', '#e0f2fe', 2.5);
           end();
-        } else if (word === 'thang' && hz && hz.type === 'wall') {
+        } else if (word === 'diều') {
+          at(s.x, FLOOR_Y - 40 + sin(t * 3.1) * 4, sc);
+          path('M0 -24 L22 0 L0 26 L-22 0 Z', '#06b6d4', '#ffffff', 2.5);
+          path('M0 -24 L22 0 L0 2 Z', '#facc15');
+          path('M0 26 Q8 36 0 44 Q-6 50 4 56', null, '#fb7185', 2.5);
+          end();
+        } else if ((word === 'thang' || word === 'bậc') && hz && hz.type === 'wall') {
           const topY = FLOOR_Y - hz.h - 4;
           const lx = hz.x - 20;
-          box(lx, topY, 6, hz.h + 4, 3, '#d97706', '#fef3c7', 1.5);
-          box(lx + 34, topY, 6, hz.h + 4, 3, '#d97706', '#fef3c7', 1.5);
-          for (let ry = topY + 18; ry < FLOOR_Y - 8; ry += 24) {
-            box(lx + 2, ry, 36, 6, 3, '#f59e0b', '#fef3c7', 1);
+          if (word === 'bậc') {
+            for (let ry = FLOOR_Y - 22, step = 0; ry >= topY; ry -= 26, step++) {
+              const bw = 38 - (step % 2) * 4;
+              box(lx + (step % 2) * 2, ry, bw, 14, 4, '#94a3b8', '#f1f5f9', 2);
+            }
+          } else {
+            box(lx, topY, 6, hz.h + 4, 3, '#d97706', '#fef3c7', 1.5);
+            box(lx + 34, topY, 6, hz.h + 4, 3, '#d97706', '#fef3c7', 1.5);
+            for (let ry = topY + 18; ry < FLOOR_Y - 8; ry += 24) {
+              box(lx + 2, ry, 36, 6, 3, '#f59e0b', '#fef3c7', 1);
+            }
           }
         } else if (word === 'mây') {
           const my = FLOOR_Y - 98 + sin(t * 2.2) * 3;
@@ -1321,10 +2234,50 @@
             box(-8, -14, 16, 6, 3, '#a8a29e');
           } else if (word === 'than') {
             path('M-16 12 L-10 -8 L8 -12 L18 4 L10 14 Z', '#1e293b', '#64748b', 2);
-          } else if (word === 'sào' || word === 'cành') {
-            box(-26, -4, 52, 8, 4, word === 'sào' ? '#84cc16' : '#854d0e', '#fef3c7', 1.8);
+          } else if (word === 'sào' || word === 'cành' || word === 'be' || word === 'trẻ' || word === 'gánh') {
+            const cBar = word === 'sào' || word === 'be' ? '#84cc16' : word === 'trẻ' ? '#4ade80' : '#a16207';
+            box(-26, -4, 52, 8, 4, cBar, '#fef3c7', 1.8);
           } else if (word === 'nền') {
             box(-22, -6, 44, 14, 4, '#60a5fa', '#dbeafe', 2);
+          } else if (word === 'da') {
+            box(-20, -7, 40, 14, 6, '#d97706', '#fde68a', 2);
+            oval(14, 0, 5, 7, '#92400e', '#fde68a', 1.5);
+          } else if (word === 'du') {
+            box(-16, -24, 4, 38, 2, '#94a3b8');
+            box(12, -24, 4, 38, 2, '#94a3b8');
+            box(-18, -26, 36, 5, 2, '#f472b6');
+            box(-10, 4, 20, 6, 3, '#fbcfe8');
+          } else if (word === 'van') {
+            oval(0, 0, 15, 15, null, '#ef4444', 4);
+            box(-14, -2, 28, 4, 2, '#fca5a5');
+            box(-2, -14, 4, 28, 2, '#fca5a5');
+          } else if (word === 'năm') {
+            box(-16, -16, 32, 32, 8, '#475569', '#cbd5e1', 2);
+            txt('5', 0, 0, 20, '#fef08a');
+          } else if (word === 'lừa') {
+            oval(0, 4, 17, 11, '#94a3b8', '#e2e8f0', 2);
+            oval(-13, -6, 7, 7, '#94a3b8', '#e2e8f0', 1.8);
+            path('M-16 -12 L-19 -24 L-12 -14 Z M-11 -12 L-9 -24 L-7 -13 Z', '#64748b', '#e2e8f0', 1.2);
+          } else if (word === 'may') {
+            box(-12, -14, 24, 28, 5, '#ec4899', '#fbcfe8', 2);
+            box(-15, -16, 30, 5, 2, '#fde68a');
+            box(-15, 11, 30, 5, 2, '#fde68a');
+          } else if (word === 'đêm') {
+            oval(0, -4, 15, 15, '#334155', '#94a3b8', 2);
+            oval(5, -6, 11, 11, '#0c1e3e');
+          } else if (word === 'cóc') {
+            oval(0, 4, 16, 12, '#22c55e', '#bbf7d0', 2);
+            oval(-7, -7, 5, 5, '#4ade80', '#ffffff', 1.5);
+            oval(7, -7, 5, 5, '#4ade80', '#ffffff', 1.5);
+          } else if (word === 'điều') {
+            oval(0, 0, 13, 9, '#a16207', '#fef08a', 2);
+          } else if (word === 'pháo') {
+            box(-18, -8, 36, 16, 5, '#ef4444', '#fecaca', 2);
+            box(-6, -8, 12, 16, 2, '#facc15');
+          } else if (word === 'xuống') {
+            path('M0 16 L-14 0 L-6 0 L-6 -14 L6 -14 L6 0 L14 0 Z', '#64748b', '#cbd5e1', 2);
+          } else if (word === 'bấc') {
+            path('M-16 8 Q-4 -6 6 6 Q14 14 20 -2', null, '#f8fafc', 5);
           } else {
             box(-18, -10, 36, 20, 6, def.color, '#fff', 2);
           }
@@ -1395,7 +2348,7 @@
         c.stroke();
         c.restore();
 
-        // Đuôi dù / cánh khi đang lướt gió
+        // Đuôi dù / cánh / diều khi đang lướt gió
         if (glideType === 'dù') {
           at(px, py - 52, 1);
           path('M-28 0 A28 22 0 0 1 28 0 Z', '#14b8a6', '#ffffff', 2.5);
@@ -1405,6 +2358,12 @@
         } else if (glideType === 'cánh') {
           const flap = sin(t * 14) * 8;
           path(`M${px} ${py - 28} Q${px - 28} ${py - 50 + flap} ${px - 34} ${py - 24} Q${px - 18} ${py - 16} ${px} ${py - 22} Q${px + 18} ${py - 16} ${px + 34} ${py - 24} Q${px + 28} ${py - 50 + flap} ${px} ${py - 28} Z`, '#38bdf8', '#e0f2fe', 2);
+        } else if (glideType === 'diều') {
+          at(px + 6, py - 66 + sin(t * 6) * 3, 1);
+          path('M0 -20 L18 0 L0 20 L-18 0 Z', '#06b6d4', '#ffffff', 2.2);
+          path('M0 -20 L18 0 L0 2 Z', '#facc15');
+          path('M-4 18 L-6 42', null, '#fef08a', 2);
+          end();
         }
 
         const stride = onGround && abs(vx) > 20 ? sin(t * 16) * 6 : 0;
@@ -1720,4 +2679,13 @@
       };
     }
   });
+
+  // Đăng ký danh mục 50 màn cho màn hình chọn màn của Đảo 11
+  const titles10 = {};
+  for (let i = 0; i < window.LEVELS_10.length; i++) {
+    const lv = window.LEVELS_10[i];
+    titles10[String(lv.num)] = lv.title;
+  }
+  window.EXTRA_CATALOG_TITLES = window.EXTRA_CATALOG_TITLES || {};
+  window.EXTRA_CATALOG_TITLES[10] = Object.assign({}, window.EXTRA_CATALOG_TITLES[10] || {}, titles10);
 })();

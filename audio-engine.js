@@ -30,7 +30,15 @@
     8: 'bgm/bgm_09_tho_lat_san.mp3',
     9: 'bgm/bgm_10_ngan_ha_phan_so.mp3',
     10: 'bgm/bgm_07_tho_nhay_may.mp3', // Sân khấu rối bóng
-    11: 'bgm/bgm_03_xuong_bong_bay.mp3' // Họa sĩ tắc kè
+    11: 'bgm/bgm_03_xuong_bong_bay.mp3', // Họa sĩ tắc kè
+    12: 'bgm/bgm_09_tho_lat_san.mp3', // Cầu cân cú mèo
+    13: 'bgm/bgm_10_ngan_ha_phan_so.mp3', // Tháp đồng hồ cát
+    14: 'bgm/bgm_04_robot_san_sao.mp3', // Xưởng đèn pin điện
+    15: 'bgm/bgm_02_vuon_ca_rot.mp3', // Bếp trưởng dinh dưỡng
+    16: 'bgm/bgm_01_vinh_rai_ca.mp3', // Ngã tư an toàn
+    17: 'bgm/bgm_05_suoi_ve_vuon.mp3', // Bưu điện rừng xanh
+    18: 'bgm/bgm_06_hat_giong_bay.mp3', // Thuyền trưởng gió bốn phương
+    19: 'bgm/bgm_02_vuon_ca_rot.mp3' // Khu vườn tái chế
   };
 
   const AMB_MAP = {
@@ -874,6 +882,7 @@
   }
 
   function startStageBacking(songIdx, slow = false, offsetSec = 0) {
+    if (songIdx < 0 || songIdx > 5) { pauseStageBacking(); return; }
     if (settings.muted || state.game !== 7 || state.paused || state.result !== null || document.hidden) return;
     const rel = `stage/backing_${songIdx}${slow ? '_slow' : ''}.mp3`;
     const url = audioUrl(rel);
@@ -916,6 +925,7 @@
   }
 
   function syncStageBacking(songIdx, slow, tSec) {
+    if (songIdx < 0 || songIdx > 5) return;
     if (settings.muted || state.game !== 7 || state.paused || state.result !== null) return;
     if (!stageTrack.el || stageTrack.idx !== songIdx || stageTrack.slow !== slow) {
       startStageBacking(songIdx, slow, tSec);
