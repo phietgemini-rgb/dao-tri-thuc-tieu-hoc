@@ -28,7 +28,9 @@
     6: 'bgm/bgm_07_tho_nhay_may.mp3',
     7: null, // Sân khấu gấu hồng dùng nhạc đệm đồng bộ từng bài, không phát BGM chồng lên giai điệu
     8: 'bgm/bgm_09_tho_lat_san.mp3',
-    9: 'bgm/bgm_10_ngan_ha_phan_so.mp3'
+    9: 'bgm/bgm_10_ngan_ha_phan_so.mp3',
+    10: 'bgm/bgm_07_tho_nhay_may.mp3', // Sân khấu rối bóng
+    11: 'bgm/bgm_03_xuong_bong_bay.mp3' // Họa sĩ tắc kè
   };
 
   const AMB_MAP = {
@@ -487,7 +489,7 @@
   function shouldPlayBgm() {
     if (settings.muted || hiddenPaused || document.hidden) return false;
     const g = state.game;
-    if (g < 0 || g > 9) return false;
+    if (g < 0 || g > 11) return false;
     if (!BGM_MAP[g]) return false;
     if (state.paused || state.result !== null) return false;
     if (g === 0 && state.bayMode && state.bayMode !== 'play' && state.bayMode !== 'ready') return false;
@@ -552,8 +554,11 @@
     return playFile(`sfx/common/${name}.mp3`, { bus: 'sfx', ...opts });
   }
 
+  const COMMON_SFX = new Set(['ui_click', 'level_win', 'level_fail', 'star_unlock']);
+
   function sfx(gameIdx, name, opts = {}) {
     if (gameIdx === null || gameIdx === undefined || gameIdx < 0) return playCommon(name, opts);
+    if (gameIdx > 9) return playCommon(COMMON_SFX.has(name) ? name : 'ui_click', opts);
     return playFile(`sfx/g0${gameIdx}/${name}.mp3`, { bus: 'sfx', ...opts });
   }
 
@@ -992,7 +997,7 @@
   let uiBtn = null;
   let uiDialog = null;
   let uiMounted = false;
-  let prevW = 0, prevH = 0, prevGamePos = -99;
+  let prevW = 0, prevH = 0, prevGamePos = -99, prevCvRectKey = '';
 
   function ensureStyles() {
     if (document.getElementById('dao-audio-style')) return;
@@ -1000,7 +1005,8 @@
     st.id = 'dao-audio-style';
     st.textContent = `
       .dao-audio-btn{
-        position:fixed;z-index:6;border:2px solid #fff;border-radius:24px;
+        position:fixed;z-index:6;box-sizing:border-box;min-width:0;min-height:0;
+        border:2px solid #fff;border-radius:24px;
         background:#ffe07c;color:#05335b;font:bold 16px/1.1 Arial,sans-serif;
         cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;
         box-shadow:0 3px #b68228;padding:0 6px;user-select:none;
@@ -1042,12 +1048,18 @@
     if (!uiBtn) return;
     uiBtn.classList.toggle('blocked', blocked && !settings.muted);
     uiBtn.classList.toggle('muted', settings.muted);
+    const btnW = uiBtn.getBoundingClientRect().width || parseFloat(uiBtn.style.width) || 151;
+    const compact = btnW < 102;
+    const iconOnly = btnW < 72;
     if (blocked && !settings.muted) {
-      uiBtn.textContent = '▶ Bật tiếng';
+      uiBtn.textContent = iconOnly ? '▶' : compact ? '▶ Tiếng' : '▶ Bật tiếng';
     } else if (settings.muted) {
-      uiBtn.textContent = '🔇 Tắt tiếng';
+      uiBtn.textContent = iconOnly ? '🔇' : compact ? '🔇 Tắt' : '🔇 Tắt tiếng';
     } else {
-      uiBtn.textContent = '🎚️ Âm thanh';
+      uiBtn.textContent = iconOnly ? '🎚️' : compact ? '🎚️ Loa' : '🎚️ Âm thanh';
+    }
+    if (uiBtn.clientWidth > 0 && uiBtn.scrollWidth > uiBtn.clientWidth) {
+      uiBtn.textContent = blocked && !settings.muted ? '▶' : settings.muted ? '🔇' : '🎚️';
     }
   }
 
@@ -1178,19 +1190,20 @@
     const r = cv.getBoundingClientRect();
     if (!r.width) return;
     const scale = r.width / 1280;
-    // Game 0 (Vịnh Rái Cá) có nút Lướt tròn góc phải x=1189 y=632, nên đặt bảng âm thanh bên trái nút Lướt (x=946..1098)
-    // Các màn còn lại đặt gọn trong thanh chân dưới bên phải (x=1116..1268), không che text hay nút Nghe bên trái
-    const x1280 = state.game === 0 ? 946 : 1116;
-    const w1280 = 152;
-    const y1280 = 651;
-    const h1280 = 53;
+    const btnW = 151 * scale;
+    const btnH = 53 * scale;
     Object.assign(uiBtn.style, {
-      left: (r.left + x1280 * scale) + 'px',
-      top: (r.top + y1280 * scale) + 'px',
-      width: (w1280 * scale) + 'px',
-      height: (h1280 * scale) + 'px',
-      fontSize: Math.max(10, Math.round(15.5 * scale)) + 'px'
+      left: (r.left + (1280 - 160) * scale) + 'px',
+      top: (r.top + 651 * scale) + 'px',
+      width: btnW + 'px',
+      height: btnH + 'px',
+      fontSize: Math.max(10, Math.round(20 * scale)) + 'px',
+      padding: '0 6px',
+      whiteSpace: 'nowrap',
+      overflow: 'hidden',
+      borderWidth: btnW < 72 ? '1px' : '2px'
     });
+    updateButtonLabel();
   }
 
   function mountControlPanel() {
@@ -1213,14 +1226,19 @@
       }
     };
     document.body.appendChild(uiBtn);
-    updateButtonLabel();
     positionButton();
 
+    window.addEventListener('resize', positionButton, { passive: true });
+    window.addEventListener('orientationchange', positionButton, { passive: true });
+
     const tickPos = () => {
-      if (innerWidth !== prevW || innerHeight !== prevH || prevGamePos !== state.game) {
+      const r = cv.getBoundingClientRect();
+      const rectKey = `${Math.round(r.left)}:${Math.round(r.top)}:${Math.round(r.width)}:${Math.round(r.height)}`;
+      if (innerWidth !== prevW || innerHeight !== prevH || prevGamePos !== state.game || rectKey !== prevCvRectKey) {
         prevW = innerWidth;
         prevH = innerHeight;
         prevGamePos = state.game;
+        prevCvRectKey = rectKey;
         positionButton();
       }
       requestAnimationFrame(tickPos);

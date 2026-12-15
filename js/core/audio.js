@@ -320,7 +320,17 @@
     if (!opts.force && !isSoundEnabled()) return false;
     var cleaned = cleanSpeechText(text);
     if (!cleaned) return false;
-    return playVoice(fnv1aHex(cleaned), resolveVoicePack(opts), opts.force);
+    var key = fnv1aHex(cleaned);
+    var manifest = window.DAO_VOICE_MANIFEST;
+    if (manifest) {
+      var hasFemale = Boolean(manifest.female && manifest.female[key]);
+      var hasMale = Boolean(manifest.male && manifest.male[key]);
+      if (!hasFemale && !hasMale) {
+        stopSpeech();
+        return false;
+      }
+    }
+    return playVoice(key, resolveVoicePack(opts), opts.force);
   }
 
   function playDemo(preset, lang) {

@@ -60,6 +60,23 @@ window.DAO_DATA.grades[5] = {
                 { text: "5,6", bucket: "b" }
               ],
               explain: "So sánh phần nguyên trước rồi đến hàng phần mười, phần trăm: 5,49 < 5,5 và 5,09 < 5,5; còn 5,508 > 5,5 và 5,6 > 5,5."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Trong số thập phân 24,578, chữ số 7 nằm ở hàng nào và có giá trị là bao nhiêu?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🔢📐✨",
+                caption: "Hàng của số thập phân"
+              },
+              options: [
+                "Hàng phần mười, giá trị là 7/10",
+                "Hàng phần trăm, giá trị là 7/100",
+                "Hàng phần nghìn, giá trị là 7/1000",
+                "Hàng chục, giá trị là 70"
+              ],
+              answer: 1,
+              explain: "Sau dấu phẩy từ trái sang phải lần lượt là hàng phần mười (5), hàng phần trăm (7) và hàng phần nghìn (8). Vậy chữ số 7 có giá trị 7/100."
             }
           ]
         },
@@ -95,6 +112,14 @@ window.DAO_DATA.grades[5] = {
               answerOrder: ["a", ":", "b", "×", "100", "=", "%"],
               joinWith: " ",
               explain: "Muốn tìm tỉ số phần trăm của hai số a và b, ta tìm thương của a chia b rồi nhân thương đó với 100 và viết thêm kí hiệu %."
+            },
+            {
+              type: "quick_math_play",
+              prompt: "Một cửa hàng có 150 kg gạo, đã bán được 20% số gạo đó. Hỏi cửa hàng đã bán bao nhiêu ki-lô-gam gạo?",
+              expression: "150 × 20 : 100 = ?",
+              answer: "30",
+              unit: "kg",
+              explain: "Tìm 20% của 150 kg: lấy 150 × 20 : 100 = 30 kg gạo."
             }
           ]
         },
@@ -181,6 +206,29 @@ window.DAO_DATA.grades[5] = {
                 }
               ],
               explain: "Công thức tính quãng đường chuyển động đều: s = v × t = 45 × 2,5 = 112,5 km."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các đại lượng của bài toán Chuyển động đều với công thức tính đúng:",
+              pairs: [
+                {
+                  left: "Quãng đường (s)",
+                  right: "Vận tốc × Thời gian (v × t)"
+                },
+                {
+                  left: "Vận tốc (v)",
+                  right: "Quãng đường : Thời gian (s : t)"
+                },
+                {
+                  left: "Thời gian (t)",
+                  right: "Quãng đường : Vận tốc (s : v)"
+                },
+                {
+                  left: "Thể tích hình hộp chữ nhật (V)",
+                  right: "Chiều dài × chiều rộng × chiều cao"
+                }
+              ],
+              explain: "Ghi nhớ bộ ba công thức s = v × t, v = s : t, t = s : v và chú ý thống nhất đơn vị đo km/giờ hoặc m/phút."
             }
           ]
         }
@@ -236,6 +284,25 @@ window.DAO_DATA.grades[5] = {
               options: ["ánh nắng", "trải khắp", "vàng rực rỡ", "cánh đồng"],
               answer: 2,
               explain: "'Vàng rực rỡ' là tính từ miêu tả sắc màu tươi sáng nổi bật của ánh nắng."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các từ để tạo thành câu văn sử dụng từ Hán Việt ca ngợi truyền thống biết ơn thầy cô:",
+              hint: "Bắt đầu bằng cụm từ Hán Việt \"Tôn sư trọng đạo\".",
+              tokens: [
+                "quý báu",
+                "của dân tộc ta.",
+                "Tôn sư trọng đạo",
+                "là truyền thống"
+              ],
+              answerOrder: [
+                "Tôn sư trọng đạo",
+                "là truyền thống",
+                "quý báu",
+                "của dân tộc ta."
+              ],
+              joinWith: " ",
+              explain: "Cụm từ Hán Việt \"tôn sư trọng đạo\" có nghĩa là kính trọng thầy cô giáo và coi trọng đạo lí làm người."
             }
           ]
         },
@@ -278,6 +345,29 @@ window.DAO_DATA.grades[5] = {
                 { text: "Hễ trống trường vang lên thì học sinh vào lớp.", bucket: "b" }
               ],
               explain: "Câu đơn chỉ có một cụm Chủ ngữ - Vị ngữ nòng cốt; câu ghép có từ hai cụm Chủ ngữ - Vị ngữ bình đẳng nối với nhau."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối mỗi cặp kết từ trong câu ghép với quan hệ ý nghĩa mà nó biểu thị:",
+              pairs: [
+                {
+                  left: "Vì ... nên ...",
+                  right: "Quan hệ nguyên nhân – kết quả"
+                },
+                {
+                  left: "Nếu ... thì ...",
+                  right: "Quan hệ điều kiện – kết quả"
+                },
+                {
+                  left: "Tuy ... nhưng ...",
+                  right: "Quan hệ tương phản"
+                },
+                {
+                  left: "Không những ... mà còn ...",
+                  right: "Quan hệ tăng tiến"
+                }
+              ],
+              explain: "Chọn đúng cặp kết từ giúp các vế câu ghép liên kết chặt chẽ và diễn đạt chính xác ý đồ."
             }
           ]
         },
@@ -332,6 +422,43 @@ window.DAO_DATA.grades[5] = {
                 }
               ],
               explain: "Dùng đại từ hoặc từ ngữ đồng nghĩa thay thế cho từ ở câu trước là phép thế giúp liên kết câu hiệu quả."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các câu văn sau vào giỏ Biện pháp điệp từ/điệp ngữ hoặc Biện pháp so sánh:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Biện pháp điệp từ / điệp ngữ",
+                  color: "#8B5CF6",
+                  emoji: "🔁"
+                },
+                {
+                  id: "b",
+                  label: "Biện pháp so sánh",
+                  color: "#0EA5E9",
+                  emoji: "🌟"
+                }
+              ],
+              items: [
+                {
+                  text: "Đoàn kết, đoàn kết, đại đoàn kết! Thành công, thành công, đại thành công!",
+                  bucket: "a"
+                },
+                {
+                  text: "Thoắt cái, trắng long lanh một cơn mưa tuyết. Thoắt cái, gió xuân hây hẩy nồng nàn.",
+                  bucket: "a"
+                },
+                {
+                  text: "Tiếng suối trong như tiếng hát xa.",
+                  bucket: "b"
+                },
+                {
+                  text: "Cánh đồng lúa chín vàng óng tựa tấm thảm khổng lồ.",
+                  bucket: "b"
+                }
+              ],
+              explain: "Điệp từ/điệp ngữ lặp lại từ ngữ để nhấn mạnh cảm xúc, nhịp điệu; còn so sánh đối chiếu hai sự vật có nét tương đồng."
             }
           ]
         },
@@ -449,6 +576,44 @@ window.DAO_DATA.grades[5] = {
                 { left: "Scientist", right: "Nhà khoa học" }
               ],
               explain: "Ghi nhớ các nghề nghiệp quen thuộc để trả lời câu hỏi 'What would you like to be in the future?'."
+            },
+            {
+              type: "sort_baskets",
+              lang: "en",
+              prompt: "Sort the English words into Personality Adjectives or Free-time Activities:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Personality Adjectives",
+                  color: "#EC4899",
+                  emoji: "😊"
+                },
+                {
+                  id: "b",
+                  label: "Free-time Activities",
+                  color: "#10B981",
+                  emoji: "🎨"
+                }
+              ],
+              items: [
+                {
+                  text: "friendly",
+                  bucket: "a"
+                },
+                {
+                  text: "helpful",
+                  bucket: "a"
+                },
+                {
+                  text: "surfing the Internet",
+                  bucket: "b"
+                },
+                {
+                  text: "watering the flowers",
+                  bucket: "b"
+                }
+              ],
+              explain: "Friendly (thân thiện), helpful (hay giúp đỡ) là tính từ chỉ tính cách; surfing the Internet, watering the flowers là hoạt động lúc rảnh."
             }
           ]
         },
@@ -495,6 +660,30 @@ window.DAO_DATA.grades[5] = {
                 { text: "bought", bucket: "b" }
               ],
               explain: "'went' là quá khứ của 'go', còn 'bought' là quá khứ bất quy tắc của 'buy'."
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Match each famous place in Viet Nam with its short English description:",
+              pairs: [
+                {
+                  left: "Ha Long Bay",
+                  right: "beautiful islands and caves in Quang Ninh"
+                },
+                {
+                  left: "Hoi An Ancient Town",
+                  right: "colorful lanterns and old yellow houses"
+                },
+                {
+                  left: "Hoan Kiem Lake",
+                  right: "famous lake in the center of Ha Noi"
+                },
+                {
+                  left: "Phu Quoc Island",
+                  right: "sunny beaches in southern Viet Nam"
+                }
+              ],
+              explain: "Luyện giới thiệu các danh lam thắng cảnh Việt Nam bằng tiếng Anh thật tự hào và tự nhiên."
             }
           ]
         },
@@ -613,6 +802,30 @@ window.DAO_DATA.grades[5] = {
                 }
               ],
               explain: "Khi được hỏi 'What are you going to do...?', ta trả lời bằng 'I am going to + động từ nguyên mẫu'."
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Match each green action in English with its Vietnamese meaning:",
+              pairs: [
+                {
+                  left: "plant more trees",
+                  right: "trồng thêm nhiều cây xanh"
+                },
+                {
+                  left: "turn off the lights",
+                  right: "tắt đèn khi không sử dụng"
+                },
+                {
+                  left: "reuse cloth bags",
+                  right: "tái sử dụng túi vải"
+                },
+                {
+                  left: "save clean water",
+                  right: "tiết kiệm nước sạch"
+                }
+              ],
+              explain: "Ghi nhớ các cụm từ tiếng Anh về bảo vệ Trái Đất xanh."
             }
           ]
         }
@@ -673,6 +886,27 @@ window.DAO_DATA.grades[5] = {
                 { left: "Dung dịch đồng nhất", right: "Nước đường khuấy tan đều" }
               ],
               explain: "Ba thể cơ bản của chất là rắn, lỏng, khí có tính chất hình dạng và thể tích khác nhau."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các mảnh từ để hoàn thành đặc điểm của Dung dịch trong Khoa học Lớp 5:",
+              hint: "Chất rắn tan hoàn toàn vào nước tạo thành hỗn hợp gì?",
+              tokens: [
+                "hòa tan hoàn toàn",
+                "tạo thành",
+                "Chất rắn",
+                "hỗn hợp đồng nhất.",
+                "trong chất lỏng"
+              ],
+              answerOrder: [
+                "Chất rắn",
+                "hòa tan hoàn toàn",
+                "trong chất lỏng",
+                "tạo thành",
+                "hỗn hợp đồng nhất."
+              ],
+              joinWith: " ",
+              explain: "Dung dịch là hỗn hợp đồng nhất giữa chất lỏng với chất rắn (hoặc chất lỏng, chất khí) hòa tan hoàn toàn vào nhau, như nước đường hoặc nước muối."
             }
           ]
         },
@@ -700,15 +934,19 @@ window.DAO_DATA.grades[5] = {
               explain: "Mặt Trời và gió là nguồn năng lượng sạch, ít gây ô nhiễm và tái tạo tự nhiên liên tục."
             },
             {
-              type: "drag_match",
-              prompt: "Ghép các vật liệu với tính chất dẫn điện hoặc cách điện của chúng.",
-              pairs: [
-                { left: "Đồng, nhôm", right: "Vật dẫn điện" },
-                { left: "Nhựa bọc dây điện", right: "Vật cách điện" },
-                { left: "Cao su khô, thủy tinh", right: "Vật cách điện" },
-                { left: "Sắt, thép", right: "Vật dẫn điện" }
+              type: "sort_baskets",
+              prompt: "Phân loại các vật liệu sau vào đúng nhóm Vật dẫn điện hoặc Vật cách điện.",
+              baskets: [
+                { id: "a", label: "Vật dẫn điện", color: "#F59E0B", emoji: "⚡" },
+                { id: "b", label: "Vật cách điện", color: "#3B82F6", emoji: "🧤" }
               ],
-              explain: "Vỏ bọc dây điện làm bằng nhựa hoặc cao su để cách điện, bảo vệ người sử dụng."
+              items: [
+                { text: "Đồng, nhôm", bucket: "a" },
+                { text: "Nhựa bọc dây điện", bucket: "b" },
+                { text: "Cao su khô, thủy tinh", bucket: "b" },
+                { text: "Sắt, thép", bucket: "a" }
+              ],
+              explain: "Kim loại như đồng, nhôm, sắt, thép dẫn điện tốt; còn nhựa, cao su khô, thủy tinh, gỗ khô là vật cách điện."
             },
             {
               type: "story_choice",
@@ -734,6 +972,23 @@ window.DAO_DATA.grades[5] = {
                 }
               ],
               explain: "Luôn giữ tay khô ráo và không chạm vào dây điện bị hở vỏ cách điện."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Nguồn năng lượng nào sau đây KHÔNG phát thải khí gây ô nhiễm không khí khi tạo ra điện?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "☀️🌬️⚡",
+                caption: "Năng lượng tái tạo sạch"
+              },
+              options: [
+                "Đốt than đá trong nhà máy nhiệt điện",
+                "Pin năng lượng Mặt Trời và tua-bin gió",
+                "Đốt dầu diesel chạy máy phát điện",
+                "Đốt rác thải nhựa ngoài trời"
+              ],
+              answer: 1,
+              explain: "Năng lượng Mặt Trời và năng lượng gió là nguồn năng lượng tái tạo sạch, thân thiện với môi trường."
             }
           ]
         },
@@ -776,6 +1031,29 @@ window.DAO_DATA.grades[5] = {
               answerOrder: ["Trứng", "Sâu (ấu trùng)", "Nhộng", "Bướm trưởng thành"],
               joinWith: " → ",
               explain: "Vòng đời của bướm trải qua 4 giai đoạn biến thái hoàn toàn: Trứng → Sâu → Nhộng → Bướm."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các bộ phận chính của hoa với chức năng trong quá trình sinh sản ở thực vật có hoa:",
+              pairs: [
+                {
+                  left: "Nhị hoa",
+                  right: "Chứa bao phấn tạo ra các hạt phấn"
+                },
+                {
+                  left: "Nhụy hoa",
+                  right: "Có đầu nhụy nhận hạt phấn và bầu nhụy chứa noãn"
+                },
+                {
+                  left: "Bầu nhụy sau thụ tinh",
+                  right: "Phát triển thành quả chứa hạt"
+                },
+                {
+                  left: "Cánh hoa (tràng hoa)",
+                  right: "Sặc sỡ hương thơm thu hút côn trùng thụ phấn"
+                }
+              ],
+              explain: "Nhị và nhụy là hai bộ phận sinh sản chủ yếu của hoa; sau thụ tinh, noãn phát triển thành hạt còn bầu nhụy phát triển thành quả."
             }
           ]
         },
@@ -895,6 +1173,27 @@ window.DAO_DATA.grades[5] = {
                 { text: "Đảo Phú Quốc", bucket: "b" }
               ],
               explain: "Phan-xi-păng (Lào Cai) và Huế thuộc Bắc - Trung Bộ; Đồng bằng sông Cửu Long và Phú Quốc thuộc Nam Bộ."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các từ để hoàn thành câu kiến thức chuẩn về địa hình phần đất liền Việt Nam:",
+              hint: "Phần lớn diện tích đất liền nước ta là đồi núi hay đồng bằng?",
+              tokens: [
+                "là đồng bằng.",
+                "diện tích đất liền",
+                "và 1/4",
+                "nước ta là đồi núi",
+                "3/4"
+              ],
+              answerOrder: [
+                "3/4",
+                "diện tích đất liền",
+                "nước ta là đồi núi",
+                "và 1/4",
+                "là đồng bằng."
+              ],
+              joinWith: " ",
+              explain: "Trên phần đất liền nước ta, 3/4 diện tích là đồi núi và 1/4 diện tích là đồng bằng."
             }
           ]
         },
@@ -938,6 +1237,31 @@ window.DAO_DATA.grades[5] = {
                 { left: "Kim Đồng", right: "Đội trưởng đầu tiên của Đội Nhi đồng Cứu quốc" }
               ],
               explain: "Các anh hùng và chí sĩ yêu nước đã góp phần hun đúc truyền thống bất khuất của dân tộc."
+            },
+            {
+              type: "story_choice",
+              prompt: "Tìm hiểu ý nghĩa lịch sử vĩ đại của Cách mạng tháng Tám năm 1945!",
+              sceneEmoji: "🇻🇳",
+              character: "Rồng Con",
+              story: "Tháng 8 năm 1945, dưới sự lãnh đạo của Đảng và Bác Hồ, nhân dân cả nước vùng lên giành chính quyền trong cả nước.",
+              choices: [
+                {
+                  text: "Lật đổ ách thống trị thực dân, phong kiến; khai sinh nước Việt Nam Dân chủ Cộng hòa.",
+                  correct: true,
+                  outcome: "Chính xác! Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam mới."
+                },
+                {
+                  text: "Chỉ diễn ra tại một tỉnh miền núi phía Bắc.",
+                  correct: false,
+                  outcome: "Tổng khởi nghĩa tháng Tám năm 1945 nổ ra thắng lợi trên phạm vi cả nước."
+                },
+                {
+                  text: "Diễn ra sau chiến thắng Điện Biên Phủ năm 1954.",
+                  correct: false,
+                  outcome: "Cách mạng tháng Tám diễn ra năm 1945, trước chiến thắng Điện Biên Phủ (1954)."
+                }
+              ],
+              explain: "Cách mạng tháng Tám năm 1945 là bước ngoặt vĩ đại đưa nhân dân ta từ thân phận nô lệ trở thành người làm chủ đất nước."
             }
           ]
         },
@@ -1043,6 +1367,31 @@ window.DAO_DATA.grades[5] = {
                 { text: "Đại Tây Dương", bucket: "b" }
               ],
               explain: "Châu Mỹ và Châu Đại Dương là châu lục; Ấn Độ Dương và Đại Tây Dương là các đại dương rộng lớn."
+            },
+            {
+              type: "story_choice",
+              prompt: "Cùng Rồng Con tìm hiểu vai trò của đại dương đối với sự sống trên Trái Đất!",
+              sceneEmoji: "🌊",
+              character: "Rồng Con",
+              story: "Các đại dương bao phủ hơn 70% bề mặt Trái Đất nhưng hiện nay nhiều vùng biển đang đối mặt với rác thải nhựa.",
+              choices: [
+                {
+                  text: "Đại dương điều hòa khí hậu, cung cấp nguồn ô-xi và tài nguyên biển; mọi người cần giảm rác nhựa bảo vệ biển.",
+                  correct: true,
+                  outcome: "Tuyệt vời! Bảo vệ đại dương chính là bảo vệ mái nhà chung của nhân loại."
+                },
+                {
+                  text: "Đại dương quá rộng nên có thể đổ rác thoải mái không ảnh hưởng gì.",
+                  correct: false,
+                  outcome: "Rác thải nhựa đầu độc sinh vật biển và quay trở lại chuỗi thức ăn của con người."
+                },
+                {
+                  text: "Đại dương không liên quan đến thời tiết trên đất liền.",
+                  correct: false,
+                  outcome: "Đại dương đóng vai trò then chốt trong vòng tuần hoàn nước và điều hòa khí hậu toàn cầu."
+                }
+              ],
+              explain: "Bốn đại dương lớn (Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương, Bắc Băng Dương) là lá phổi xanh của hành tinh."
             }
           ]
         }
@@ -1117,6 +1466,29 @@ window.DAO_DATA.grades[5] = {
                 { text: "Đường link lạ yêu cầu nhập mật khẩu nhận thưởng", bucket: "b" }
               ],
               explain: "Luôn kiểm chứng nguồn thông tin và cảnh giác với các đường link tặng quà, hỏi mật khẩu."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các khái niệm Công dân số (TT 02/2025) với mô tả chính xác của chúng:",
+              pairs: [
+                {
+                  left: "Dấu chân số",
+                  right: "Những thông tin, bình luận, ảnh ta để lại trên Internet"
+                },
+                {
+                  left: "Bản quyền số",
+                  right: "Quyền sở hữu hợp pháp của tác giả đối với sản phẩm số"
+                },
+                {
+                  left: "Xác thực nguồn tin",
+                  right: "Kiểm tra trang uy tín trước khi tin hoặc chia sẻ"
+                },
+                {
+                  left: "Mật khẩu mạnh",
+                  right: "Kết hợp chữ hoa, chữ thường, số và kí tự đặc biệt"
+                }
+              ],
+              explain: "Nắm vững 4 khái niệm cốt lõi giúp học sinh lớp 5 sử dụng Internet an toàn, thông minh và có trách nhiệm."
             }
           ]
         },
@@ -1160,6 +1532,43 @@ window.DAO_DATA.grades[5] = {
                 { left: "Điều khiển (Control)", right: "Chờ đợi, lặp lại, rẽ nhánh nếu-thì" }
               ],
               explain: "Nhận biết đúng nhóm lệnh theo màu sắc giúp em ghép kịch bản trò chơi hoạt hình rất nhanh."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các mô tả thuật toán sau vào đúng giỏ Cấu trúc tuần tự hay Cấu trúc lặp:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Cấu trúc tuần tự",
+                  color: "#3B82F6",
+                  emoji: "➡️"
+                },
+                {
+                  id: "b",
+                  label: "Cấu trúc lặp",
+                  color: "#F59E0B",
+                  emoji: "🔁"
+                }
+              ],
+              items: [
+                {
+                  text: "Bước 1 chào bạn, Bước 2 giới thiệu tên, Bước 3 vẫy tay",
+                  bucket: "a"
+                },
+                {
+                  text: "Thực hiện các lệnh từ trên xuống dưới đúng một lượt",
+                  bucket: "a"
+                },
+                {
+                  text: "Vỗ tay 5 lần liên tiếp cho đến khi hết bài hát",
+                  bucket: "b"
+                },
+                {
+                  text: "Đi 50 bước rồi rẽ phải, thực hiện 4 lần để vẽ hình vuông",
+                  bucket: "b"
+                }
+              ],
+              explain: "Cấu trúc tuần tự chạy từng bước theo thứ tự; cấu trúc lặp lặp lại một nhóm lệnh nhiều lần."
             }
           ]
         },
@@ -1223,6 +1632,23 @@ window.DAO_DATA.grades[5] = {
                 { text: "Kiểm tra an toàn khi dùng bếp điện", bucket: "b" }
               ],
               explain: "Môn Tin học và Công nghệ Lớp 5 kết hợp hài hòa giữa thao tác máy tính sáng tạo và lắp ghép kỹ thuật thực tế."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các mảnh từ thành mô tả chuẩn của Cấu trúc rẽ nhánh dạng đủ trong lập trình:",
+              hint: "Gồm 3 từ khóa: Nếu ... thì ... nếu không thì ...",
+              tokens: [
+                "thì làm việc A,",
+                "nếu không thì làm việc B.",
+                "Nếu điều kiện đúng"
+              ],
+              answerOrder: [
+                "Nếu điều kiện đúng",
+                "thì làm việc A,",
+                "nếu không thì làm việc B."
+              ],
+              joinWith: " ",
+              explain: "Cấu trúc rẽ nhánh dạng đủ (If - Then - Else) giúp máy tính chọn một trong hai nhánh hành động tùy điều kiện đúng hay sai."
             }
           ]
         },

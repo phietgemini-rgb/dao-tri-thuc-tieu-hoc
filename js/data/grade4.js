@@ -61,6 +61,29 @@ window.DAO_DATA.grades[4] = {
               answer: "10",
               unit: "",
               explain: "Từ năm 901 đến năm 1000 là thế kỉ X (thế kỉ 10)."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối tên mỗi loại góc với đặc điểm số đo đúng của nó:",
+              pairs: [
+                {
+                  left: "Góc nhọn",
+                  right: "Bé hơn góc vuông (nhỏ hơn 90°)"
+                },
+                {
+                  left: "Góc vuông",
+                  right: "Có số đo đúng bằng 90°"
+                },
+                {
+                  left: "Góc tù",
+                  right: "Lớn hơn góc vuông và bé hơn góc bẹt"
+                },
+                {
+                  left: "Góc bẹt",
+                  right: "Bằng hai góc vuông (180°)"
+                }
+              ],
+              explain: "Ghi nhớ mốc 90° (góc vuông) và 180° (góc bẹt) để phân biệt nhanh cả bốn loại góc."
             }
           ]
         },
@@ -151,6 +174,43 @@ window.DAO_DATA.grades[4] = {
               options: ["53 cây", "60 cây", "63 cây", "65 cây"],
               answer: 2,
               explain: "Tổng số cây cả 3 tổ trồng được là: 18 + 24 + 21 = 63 cây."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các phân số sau vào giỏ Bé hơn 1 hoặc Lớn hơn 1:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Phân số bé hơn 1",
+                  color: "#0EA5E9",
+                  emoji: "⬇️"
+                },
+                {
+                  id: "b",
+                  label: "Phân số lớn hơn 1",
+                  color: "#F59E0B",
+                  emoji: "⬆️"
+                }
+              ],
+              items: [
+                {
+                  text: "3/5",
+                  bucket: "a"
+                },
+                {
+                  text: "7/9",
+                  bucket: "a"
+                },
+                {
+                  text: "8/5",
+                  bucket: "b"
+                },
+                {
+                  text: "11/4",
+                  bucket: "b"
+                }
+              ],
+              explain: "Phân số có tử số bé hơn mẫu số thì bé hơn 1; tử số lớn hơn mẫu số thì lớn hơn 1."
             }
           ]
         },
@@ -202,6 +262,14 @@ window.DAO_DATA.grades[4] = {
                 }
               ],
               explain: "Muốn tìm 3/4 của 24, ta lấy 24 × 3/4 = (24 : 4) × 3 = 18 chiếc."
+            },
+            {
+              type: "quick_math_play",
+              prompt: "Đổi đơn vị đo khối lượng sau sang ki-lô-gam: 3 tấn 50 kg = ? kg",
+              expression: "3 tấn 50 kg = ? kg",
+              answer: "3050",
+              unit: "kg",
+              explain: "1 tấn = 1 000 kg nên 3 tấn = 3 000 kg. Cộng thêm 50 kg ta được 3 050 kg."
             }
           ]
         }
@@ -259,6 +327,27 @@ window.DAO_DATA.grades[4] = {
                 { text: "Trần Quốc Toản", bucket: "b" }
               ],
               explain: "Danh từ chung gọi tên một loại sự vật nói chung; danh từ riêng gọi tên riêng một sự vật nhất định và phải viết hoa."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các từ thành câu văn miêu tả buổi sáng có đủ Danh từ, Động từ và Tính từ:",
+              hint: "Bắt đầu bằng hình ảnh mặt trời buổi sớm.",
+              tokens: [
+                "dịu dàng",
+                "chiếu",
+                "nắng ấm",
+                "Ông mặt trời",
+                "xuống sân trường."
+              ],
+              answerOrder: [
+                "Ông mặt trời",
+                "dịu dàng",
+                "chiếu",
+                "nắng ấm",
+                "xuống sân trường."
+              ],
+              joinWith: " ",
+              explain: "Câu có danh từ (ông mặt trời, nắng ấm, sân trường), động từ (chiếu), tính từ (dịu dàng, ấm)."
             }
           ]
         },
@@ -296,6 +385,43 @@ window.DAO_DATA.grades[4] = {
                 { left: "Thất bại là mẹ thành công", right: "Biết rút kinh nghiệm sau sai lầm sẽ tiến bộ" }
               ],
               explain: "Các thành ngữ, tục ngữ đúc kết bài học quý về sự kiên trì và dũng cảm vượt khó."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại câu văn: Câu sử dụng biện pháp Nhân hóa hay Câu miêu tả thông thường:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Có biện pháp nhân hóa",
+                  color: "#EC4899",
+                  emoji: "🌷"
+                },
+                {
+                  id: "b",
+                  label: "Miêu tả thông thường",
+                  color: "#64748B",
+                  emoji: "📄"
+                }
+              ],
+              items: [
+                {
+                  text: "Bác bàng già giang rộng cánh tay che mát cho đàn em nhỏ.",
+                  bucket: "a"
+                },
+                {
+                  text: "Những giọt sương mai thì thầm trò chuyện trên lá cỏ.",
+                  bucket: "a"
+                },
+                {
+                  text: "Cây bàng ở góc sân trường có tán lá rất rộng.",
+                  bucket: "b"
+                },
+                {
+                  text: "Buổi sáng trên mặt lá cỏ có nhiều giọt sương.",
+                  bucket: "b"
+                }
+              ],
+              explain: "Nhân hóa là gọi hoặc tả vật bằng những từ ngữ vốn dùng cho con người (bác, giang tay, thì thầm trò chuyện)."
             }
           ]
         },
@@ -337,6 +463,31 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["Mùa xuân,", "trăm hoa", "đua nhau", "khoe sắc."],
               joinWith: " ",
               explain: "'Mùa xuân,' là trạng ngữ chỉ thời gian; 'trăm hoa' là chủ ngữ; 'đua nhau khoe sắc' là vị ngữ."
+            },
+            {
+              type: "story_choice",
+              prompt: "Giúp Gấu Trúc chọn dấu câu đúng khi viết lời đối thoại của nhân vật trong bài văn kể chuyện!",
+              sceneEmoji: "💬",
+              character: "Gấu Trúc",
+              story: "Gấu Trúc muốn viết lại câu nói trực tiếp của cô giáo sau dấu hai chấm trong đoạn văn.",
+              choices: [
+                {
+                  text: "Đặt lời nói trực tiếp sau dấu hai chấm và trong dấu ngoặc kép (hoặc xuống dòng gạch đầu dòng).",
+                  correct: true,
+                  outcome: "Chính xác! Đó là hai cách trình bày lời nói trực tiếp chuẩn xác trong tiếng Việt."
+                },
+                {
+                  text: "Dùng dấu chấm hỏi đặt vào đầu và cuối lời nói.",
+                  correct: false,
+                  outcome: "Dấu chấm hỏi chỉ đặt ở cuối câu hỏi, không dùng bao quanh lời nói trực tiếp."
+                },
+                {
+                  text: "Viết dính liền không cần bất kỳ dấu câu nào.",
+                  correct: false,
+                  outcome: "Không có dấu câu sẽ khiến người đọc không phân biệt được đâu là lời nhân vật."
+                }
+              ],
+              explain: "Dấu ngoặc kép hoặc dấu gạch đầu dòng giúp đánh dấu rõ lời nói trực tiếp của nhân vật."
             }
           ]
         },
@@ -452,6 +603,44 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["Where", "are", "you", "from?"],
               joinWith: " ",
               explain: "Câu hỏi quê quán/quốc gia: 'Where are you from?'."
+            },
+            {
+              type: "sort_baskets",
+              lang: "en",
+              prompt: "Sort the words into Countries or Nationalities:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Countries",
+                  color: "#3B82F6",
+                  emoji: "🌍"
+                },
+                {
+                  id: "b",
+                  label: "Nationalities",
+                  color: "#10B981",
+                  emoji: "🪪"
+                }
+              ],
+              items: [
+                {
+                  text: "Viet Nam",
+                  bucket: "a"
+                },
+                {
+                  text: "Japan",
+                  bucket: "a"
+                },
+                {
+                  text: "Australian",
+                  bucket: "b"
+                },
+                {
+                  text: "British",
+                  bucket: "b"
+                }
+              ],
+              explain: "Viet Nam, Japan là tên quốc gia; Australian (người Úc), British (người Anh) là quốc tịch."
             }
           ]
         },
@@ -498,6 +687,30 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["I", "have", "English", "on", "Tuesdays", "and", "Fridays."],
               joinWith: " ",
               explain: "Trước các thứ trong tuần ta dùng giới từ 'on': 'on Tuesdays and Fridays'."
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Match each school subject with what you usually do in class:",
+              pairs: [
+                {
+                  left: "Maths",
+                  right: "solve problems with numbers"
+                },
+                {
+                  left: "Music",
+                  right: "sing songs and play instruments"
+                },
+                {
+                  left: "Art",
+                  right: "draw and paint pictures"
+                },
+                {
+                  left: "Science",
+                  right: "do simple experiments"
+                }
+              ],
+              explain: "Maths (Toán), Music (Âm nhạc), Art (Mĩ thuật), Science (Khoa học)."
             }
           ]
         },
@@ -602,6 +815,30 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["We", "decorate", "our", "house", "at", "Tet."],
               joinWith: " ",
               explain: "Câu đúng: 'We decorate our house at Tet.'"
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Match each job with the correct workplace:",
+              pairs: [
+                {
+                  left: "a teacher",
+                  right: "in a school"
+                },
+                {
+                  left: "a doctor",
+                  right: "in a hospital"
+                },
+                {
+                  left: "a farmer",
+                  right: "on a farm"
+                },
+                {
+                  left: "a cook",
+                  right: "in a restaurant kitchen"
+                }
+              ],
+              explain: "Teacher làm việc ở school; doctor ở hospital; farmer ở farm; cook ở kitchen/restaurant."
             }
           ]
         }
@@ -654,6 +891,43 @@ window.DAO_DATA.grades[4] = {
               ],
               answer: 1,
               explain: "Nước ở thể lỏng không có hình dạng nhất định mà có hình dạng của vật chứa nó."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các hành động: Bảo vệ nguồn nước sạch hay Gây ô nhiễm, lãng phí nước:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Bảo vệ và tiết kiệm nước",
+                  color: "#0EA5E9",
+                  emoji: "💧"
+                },
+                {
+                  id: "b",
+                  label: "Gây ô nhiễm, lãng phí",
+                  color: "#EF4444",
+                  emoji: "⚠️"
+                }
+              ],
+              items: [
+                {
+                  text: "Khóa chặt vòi nước sau khi sử dụng",
+                  bucket: "a"
+                },
+                {
+                  text: "Tận dụng nước vo gạo để tưới cây cảnh",
+                  bucket: "a"
+                },
+                {
+                  text: "Vứt rác thải sinh hoạt xuống mương thoát nước",
+                  bucket: "b"
+                },
+                {
+                  text: "Để vòi nước chảy tràn khi đang đánh răng",
+                  bucket: "b"
+                }
+              ],
+              explain: "Nước ngọt sạch là tài nguyên quý giá, mỗi học sinh cần tiết kiệm và giữ gìn vệ sinh nguồn nước."
             }
           ]
         },
@@ -694,6 +968,29 @@ window.DAO_DATA.grades[4] = {
               options: ["Nhỏ lại", "To ra", "Biến mất hoàn toàn", "Không thay đổi"],
               answer: 1,
               explain: "Khi vật cản sáng lại gần nguồn sáng (đèn pin), vùng khuất sáng mở rộng nên bóng tối trên màn chắn to ra."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối hiện tượng thực tế với tính chất khoa học của Không khí và Ánh sáng:",
+              pairs: [
+                {
+                  left: "Bơm căng quả bóng bay",
+                  right: "Không khí chiếm khoảng không gian và có thể bị nén"
+                },
+                {
+                  left: "Thắp nến trong cốc đậy kín",
+                  right: "Nến tắt dần vì hết khí ô-xi duy trì sự cháy"
+                },
+                {
+                  left: "Bóng râm dưới gốc cây trưa nắng",
+                  right: "Ánh sáng truyền theo đường thẳng bị tán lá chắn lại"
+                },
+                {
+                  left: "Đeo kính râm khi nắng gắt",
+                  right: "Giảm cường độ ánh sáng mạnh bảo vệ mắt"
+                }
+              ],
+              explain: "Hiểu tính chất của không khí và ánh sáng giúp ta giải thích được nhiều hiện tượng quen thuộc quanh mình."
             }
           ]
         },
@@ -799,6 +1096,31 @@ window.DAO_DATA.grades[4] = {
               ],
               answer: 1,
               explain: "Thực vật cần ánh sáng, nước, khí các-bô-níc/ô-xi và chất khoáng để quang hợp, hô hấp và lớn lên."
+            },
+            {
+              type: "story_choice",
+              prompt: "Gấu Trúc phát hiện chiếc bánh mì để quên ngoài bàn 4 ngày xuất hiện các đốm mốc xanh đen. Nên xử lý thế nào?",
+              sceneEmoji: "🍞",
+              character: "Gấu Trúc",
+              story: "Trời ẩm nồm làm chiếc bánh mì bị nấm mốc phát triển nhanh chóng.",
+              choices: [
+                {
+                  text: "Bỏ chiếc bánh đã mốc vào thùng rác và bảo quản thực phẩm khô ráo, đúng nhiệt độ.",
+                  correct: true,
+                  outcome: "Chính xác! Thực phẩm bị nấm mốc có chứa độc tố gây hại cho hệ tiêu hóa, tuyệt đối không ăn."
+                },
+                {
+                  text: "Gọt bỏ lớp mốc bên ngoài rồi nướng lại ăn phần bên trong.",
+                  correct: false,
+                  outcome: "Sợi nấm và độc tố có thể đã lan sâu vào bên trong chiếc bánh dù mắt thường chưa thấy!"
+                },
+                {
+                  text: "Rửa chiếc bánh bằng nước sạch rồi để tủ lạnh.",
+                  correct: false,
+                  outcome: "Không thể rửa sạch nấm mốc đã ngấm vào thức ăn đâu nhé."
+                }
+              ],
+              explain: "Nấm mốc phát triển mạnh ở nơi ẩm ướt, ấm áp; thực phẩm bị mốc phải bỏ đi để phòng ngộ độc."
             }
           ]
         }
@@ -855,6 +1177,43 @@ window.DAO_DATA.grades[4] = {
                 { left: "Cồng chiêng & Lễ hội Lồng Tồng", right: "Đồng bào dân tộc miền núi phía Bắc" }
               ],
               explain: "Mỗi vùng miền nước ta đều có cảnh quan thiên nhiên và bản sắc văn hóa độc đáo."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại đặc điểm tự nhiên và văn hóa tiêu biểu của vùng Trung du - Miền núi Bắc Bộ và Đồng bằng Bắc Bộ:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Trung du & Miền núi Bắc Bộ",
+                  color: "#10B981",
+                  emoji: "⛰️"
+                },
+                {
+                  id: "b",
+                  label: "Đồng bằng Bắc Bộ",
+                  color: "#F59E0B",
+                  emoji: "🌾"
+                }
+              ],
+              items: [
+                {
+                  text: "Ruộng bậc thang Sa Pa, Mù Cang Chải",
+                  bucket: "a"
+                },
+                {
+                  text: "Đỉnh Phan-xi-păng trên dãy Hoàng Liên Sơn",
+                  bucket: "a"
+                },
+                {
+                  text: "Hệ thống đê điều ven sông Hồng, sông Thái Bình",
+                  bucket: "b"
+                },
+                {
+                  text: "Làng gốm Bát Tràng và dân ca Quan họ Bắc Ninh",
+                  bucket: "b"
+                }
+              ],
+              explain: "Địa hình vùng núi phía Bắc nổi tiếng với ruộng bậc thang và dãy Hoàng Liên Sơn, còn Đồng bằng Bắc Bộ bằng phẳng với truyền thống đắp đê và nhiều làng nghề cổ."
             }
           ]
         },
@@ -898,6 +1257,31 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["Giặc", "đến nhà,", "đàn bà", "cũng đánh"],
               joinWith: " ",
               explain: "Truyền thống yêu nước: 'Giặc đến nhà, đàn bà cũng đánh' tỏa sáng từ cuộc khởi nghĩa Hai Bà Trưng năm 40."
+            },
+            {
+              type: "story_choice",
+              prompt: "Tìm hiểu kế sách tài tình của Ngô Quyền trong trận chiến trên sông Bạch Đằng năm 938!",
+              sceneEmoji: "⚔️",
+              character: "Gấu Trúc",
+              story: "Ngô Quyền chỉ huy quân dân ta chống lại đội chiến thuyền hùng mạnh của quân Nam Hán tiến vào cửa sông Bạch Đằng.",
+              choices: [
+                {
+                  text: "Cho đóng cọc gỗ đầu vót nhọn bịt sắt dưới lòng sông, lợi dụng thủy triều lên xuống để đánh tan quân xâm lược.",
+                  correct: true,
+                  outcome: "Xuất sắc! Chiến thắng Bạch Đằng năm 938 đã chấm dứt hơn 1000 năm Bắc thuộc, mở ra kỷ nguyên độc lập lâu dài."
+                },
+                {
+                  text: "Rút toàn bộ quân lên núi cao chờ quân địch tự quay về.",
+                  correct: false,
+                  outcome: "Ngô Quyền đã chủ động bố trí trận địa cọc ngầm lợi dụng thủy triều rất thông minh."
+                },
+                {
+                  text: "Đốt cháy toàn bộ cầu gỗ trên cạn để ngăn bộ binh.",
+                  correct: false,
+                  outcome: "Quân Nam Hán tiến công bằng đường thủy qua cửa sông Bạch Đằng."
+                }
+              ],
+              explain: "Chiến thắng Bạch Đằng năm 938 là mốc son chói lọi mở đầu thời kỳ độc lập tự chủ của dân tộc Việt Nam."
             }
           ]
         },
@@ -1004,6 +1388,25 @@ window.DAO_DATA.grades[4] = {
               options: ["Nhà Đinh", "Nhà Tiền Lê", "Nhà Trần", "Nhà Hồ"],
               answer: 2,
               explain: "Vua tôi nhà Trần cùng Hưng Đạo Đại vương Trần Quốc Tuấn và Hội nghị Diên Hồng đã ba lần chiến thắng quân Nguyên – Mông (1258, 1285, 1288)."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các từ thành câu khẳng định chủ quyền thiêng liêng đối với biển đảo Tổ quốc:",
+              hint: "Nhắc đến hai quần đảo Hoàng Sa và Trường Sa.",
+              tokens: [
+                "Hoàng Sa và Trường Sa",
+                "của Việt Nam.",
+                "là phần lãnh thổ",
+                "thiêng liêng"
+              ],
+              answerOrder: [
+                "Hoàng Sa và Trường Sa",
+                "là phần lãnh thổ",
+                "thiêng liêng",
+                "của Việt Nam."
+              ],
+              joinWith: " ",
+              explain: "Quần đảo Hoàng Sa và quần đảo Trường Sa là bộ phận lãnh thổ thiêng liêng không thể tách rời của Tổ quốc Việt Nam."
             }
           ]
         }
@@ -1063,6 +1466,29 @@ window.DAO_DATA.grades[4] = {
               ],
               answer: 1,
               explain: "Thư mục chứa một thư mục khác được gọi là thư mục mẹ; thư mục nằm bên trong là thư mục con."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các thao tác quản lí tệp và thư mục trên máy tính với ý nghĩa đúng:",
+              pairs: [
+                {
+                  left: "Copy (Sao chép)",
+                  right: "Tạo thêm bản sao ở vị trí mới, giữ nguyên bản gốc"
+                },
+                {
+                  left: "Move / Cut (Di chuyển)",
+                  right: "Chuyển tệp sang thư mục khác, không giữ ở chỗ cũ"
+                },
+                {
+                  left: "Rename (Đổi tên)",
+                  right: "Đặt lại tên mới dễ nhớ cho tệp hoặc thư mục"
+                },
+                {
+                  left: "Delete (Xóa)",
+                  right: "Đưa tệp không cần thiết vào thùng rác"
+                }
+              ],
+              explain: "Quản lí tệp và thư mục khoa học giúp em tìm kiếm bài học nhanh chóng và tránh xóa nhầm dữ liệu quan trọng."
             }
           ]
         },
@@ -1121,6 +1547,25 @@ window.DAO_DATA.grades[4] = {
                 }
               ],
               explain: "Khi sử dụng hình ảnh, bài viết hoặc nhạc của người khác trên mạng, cần tôn trọng bản quyền và ghi rõ nguồn gốc."
+            },
+            {
+              type: "word_builder",
+              prompt: "Ghép nguyên tắc tôn trọng bản quyền khi lấy hình ảnh trên Internet đưa vào bài trình chiếu (TT 02/2025):",
+              hint: "Luôn ghi rõ tên tác giả hoặc nguồn trang web.",
+              tokens: [
+                "khi dùng",
+                "ghi rõ nguồn",
+                "hình ảnh trên mạng.",
+                "Em luôn"
+              ],
+              answerOrder: [
+                "Em luôn",
+                "ghi rõ nguồn",
+                "khi dùng",
+                "hình ảnh trên mạng."
+              ],
+              joinWith: " ",
+              explain: "Tôn trọng quyền tác giả và trích dẫn nguồn rõ ràng là phẩm chất cốt lõi của công dân số văn minh."
             }
           ]
         },
@@ -1214,6 +1659,23 @@ window.DAO_DATA.grades[4] = {
               answerOrder: ["Khi bấm vào lá cờ xanh", "Nói 'Xin chào!' trong 2 giây", "Di chuyển 50 bước"],
               joinWith: " → ",
               explain: "Chương trình luôn bắt đầu từ khối Sự kiện ('Khi bấm vào lá cờ xanh'), tiếp theo là các lệnh thực thi tuần tự."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Trong lập trình Scratch, khi đặt lệnh \"Đi tới 10 bước\" vào bên trong khối lệnh \"Lặp lại 10 lần\", điều gì sẽ xảy ra?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🔁🐱💻",
+                caption: "Khối lệnh vòng lặp trong Scratch"
+              },
+              options: [
+                "Nhân vật đứng yên một chỗ",
+                "Nhân vật thực hiện bước đi tổng cộng 100 bước một cách gọn gàng",
+                "Nhân vật biến mất khỏi sân khấu",
+                "Chương trình báo lỗi vì lặp quá nhiều"
+              ],
+              answer: 1,
+              explain: "Khối lệnh lặp giúp thực hiện tự động một hành động nhiều lần (10 × 10 = 100 bước) mà không cần ghép 10 khối giống hệt nhau."
             }
           ]
         }

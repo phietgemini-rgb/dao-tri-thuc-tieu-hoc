@@ -1496,7 +1496,7 @@
         });
       }
       if(feelings) {
-        return play('<h3>Lắp đèn theo thứ tự em sẽ làm</h3><div class="rp-lights"></div><div class="rp-tokens">'+shuffleArray(q.tokens).map(function(t,i){return button(i,lamp(t)+'<span>'+esc(t)+'</span>');}).join("")+'</div><button type="button" class="btn btn-soft rp-clear">↶ Xếp lại</button> <button type="button" class="btn btn-primary rp-go" disabled>Thử đèn</button>',function(root,done){
+        return play('<h3>Lắp đèn theo thứ tự em sẽ làm</h3><div class="rp-lights"></div><div class="rp-tokens">'+shuffleArray(q.tokens).map(function(t,i){return button(i,lamp(t)+'<span>'+esc(t)+'</span>');}).join("")+'</div><div class="wb-actions"><button type="button" class="btn btn-soft rp-clear">↶ Xếp lại</button><button type="button" class="btn btn-primary rp-go" disabled>Thử đèn</button></div>',function(root,done){
           var sequence=[], lights=root.querySelector(".rp-lights"), submit=root.querySelector(".rp-go");
           var buttons=root.querySelectorAll("[data-rp]");
           function update(){
@@ -1514,7 +1514,7 @@
       var options=shuffleArray(q.options.map(function(_,i){return i;}));
       return play(stage+'<div class="rp-caption" aria-live="polite">'+(signal?"Chạm màu để bật thử đèn":stop?"Chọn hành động cho bạn nhỏ":"Tên nhóm biển")+'</div>'+
         '<div class="rp-controls '+(signal?"rp-bulbs":"")+'">'+options.map(function(i){return button(i,(signal?lamp(q.options[i]):"")+esc(q.options[i]));}).join("")+'</div>'+
-        '<button type="button" class="btn btn-primary rp-go" disabled>'+(blue?"Gắn nhãn":stop?"Thực hiện":"Kiểm tra đèn")+'</button>',function(root,done){
+        '<div class="wb-actions"><button type="button" class="btn btn-primary rp-go" disabled>'+(blue?"Gắn nhãn":stop?"Thực hiện":"Kiểm tra đèn")+'</button></div>',function(root,done){
           var selected=null,submit=root.querySelector(".rp-go"),buttons=root.querySelectorAll("[data-rp]");
           buttons.forEach(function(btn){
             btn.onclick=function(){

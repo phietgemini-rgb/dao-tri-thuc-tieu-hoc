@@ -118,6 +118,29 @@ window.DAO_DATA.lifeSkills = [
             ],
             answer: 0,
             explain: "Chỉ xuống xe khi xe dừng hẳn ở phía lề đường an toàn và tránh đi ngay sát đầu hoặc đuôi xe lớn (điểm mù)."
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối mỗi phương tiện giao thông với quy tắc an toàn phù hợp khi bé ngồi trên xe:",
+            pairs: [
+              {
+                left: "Xe máy cùng bố mẹ",
+                right: "Đội mũ bảo hiểm cài quai chắc chắn và ôm nhẹ eo người lái"
+              },
+              {
+                left: "Xe ô tô gia đình",
+                right: "Ngồi ghế sau và thắt dây an toàn suốt chuyến đi"
+              },
+              {
+                left: "Xe buýt trường học",
+                right: "Ngồi yên trên ghế, không thò đầu hay tay ra cửa sổ"
+              },
+              {
+                left: "Thuyền, phà qua sông",
+                right: "Mặc áo phao vừa vặn trước khi tàu rời bến"
+              }
+            ],
+            explain: "Mỗi phương tiện đều có quy tắc an toàn riêng giúp bảo vệ bé suốt mọi hành trình."
           }
         ]
       },
@@ -240,6 +263,23 @@ window.DAO_DATA.lifeSkills = [
               }
             ],
             explain: "Không bao giờ đi sát bên hông hoặc ngay sát đầu, đuôi xe tải lớn vì tài xế có những vùng điểm mù không quan sát được."
+          },
+          {
+            type: "word_builder",
+            prompt: "Sắp xếp 3 bước an toàn trước và trong khi rẽ hướng bằng xe đạp trên đường:",
+            hint: "Nhìn kỹ trước, ra tín hiệu xin đường rồi mới chuyển hướng từ từ.",
+            tokens: [
+              "Giơ tay xin đường rõ ràng",
+              "Chậm rãi rẽ khi đã an toàn",
+              "Quan sát phía trước và phía sau"
+            ],
+            answerOrder: [
+              "Quan sát phía trước và phía sau",
+              "Giơ tay xin đường rõ ràng",
+              "Chậm rãi rẽ khi đã an toàn"
+            ],
+            joinWith: " → ",
+            explain: "Không bao giờ rẽ bất ngờ cắt ngang đầu xe khác; luôn quan sát và báo hiệu bằng tay trước khi chuyển hướng."
           }
         ]
       },
@@ -367,6 +407,29 @@ window.DAO_DATA.lifeSkills = [
             ],
             answer: 0,
             explain: "Tuyệt đối không nếm hay uống bất cứ dung dịch lạ nào không rõ nguồn gốc để tránh ngộ độc."
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối các mối nguy hiểm có thể gặp trong nhà với cách phòng tránh an toàn cho bé Lớp 1:",
+            pairs: [
+              {
+                left: "Ấm nước vừa đun sôi",
+                right: "Không lại gần chạm tay, tránh bị bỏng nóng"
+              },
+              {
+                left: "Ban công hoặc cửa sổ cao",
+                right: "Không kê ghế leo trèo, không thò người ra ngoài"
+              },
+              {
+                left: "Ổ cắm điện ở tường",
+                right: "Không dùng ngón tay hay que sắt chọc vào lỗ cắm"
+              },
+              {
+                left: "Sàn nhà tắm có nước xà phòng",
+                right: "Đi chậm từng bước nhỏ, mang dép chống trượt"
+              }
+            ],
+            explain: "Nhận biết sớm các nguy cơ trong nhà giúp bé tự bảo vệ mình an toàn mỗi ngày."
           }
         ]
       },
@@ -594,6 +657,43 @@ window.DAO_DATA.lifeSkills = [
               }
             ],
             explain: "Khi nghi ngờ rò rỉ gas: không tạo tia lửa (không bật/tắt thiết bị điện), mở cửa thông gió và thoát ra ngoài báo người lớn."
+          },
+          {
+            type: "sort_baskets",
+            prompt: "Ứng phó thiên tai: Phân loại việc NÊN làm và KHÔNG nên làm khi có cảnh báo lũ quét hoặc dông sét:",
+            baskets: [
+              {
+                id: "a",
+                label: "Nên làm để an toàn",
+                color: "#10B981",
+                emoji: "🛡️"
+              },
+              {
+                id: "b",
+                label: "Nguy hiểm, tuyệt đối tránh",
+                color: "#EF4444",
+                emoji: "⚠️"
+              }
+            ],
+            items: [
+              {
+                text: "Tìm nơi trú ẩn kiên cố trong nhà, tránh xa cửa kính khi có sét",
+                bucket: "a"
+              },
+              {
+                text: "Di chuyển lên khu vực cao ráo và nghe hướng dẫn của người lớn khi nước dâng",
+                bucket: "a"
+              },
+              {
+                text: "Đứng trú mưa dưới gốc cây cao giữa đồng trống",
+                bucket: "b"
+              },
+              {
+                text: "Lội qua suối hoặc dòng nước chảy xiết để về nhà",
+                bucket: "b"
+              }
+            ],
+            explain: "Không trú mưa dưới cây cao khi có sấm sét và không lội qua dòng nước chảy xiết khi mưa lũ."
           }
         ]
       }
@@ -706,6 +806,25 @@ window.DAO_DATA.lifeSkills = [
               { text: "Gục mặt sát xuống vở khi viết", bucket: "b" }
             ],
             explain: "Đeo balo hai quai cân đối và ngồi học đủ sáng giúp phát triển vóc dáng khỏe đẹp."
+          },
+          {
+            type: "word_builder",
+            prompt: "Sắp xếp các cụm từ thành quy tắc ngồi học đúng tư thế bảo vệ cột sống và đôi mắt:",
+            hint: "Lưng thẳng, đầu không cúi sát mặt bàn.",
+            tokens: [
+              "cách vở 25–30 cm.",
+              "Ngồi học lưng thẳng,",
+              "mắt nhìn xuống",
+              "hai chân đặt thoải mái,"
+            ],
+            answerOrder: [
+              "Ngồi học lưng thẳng,",
+              "hai chân đặt thoải mái,",
+              "mắt nhìn xuống",
+              "cách vở 25–30 cm."
+            ],
+            joinWith: " ",
+            explain: "Tư thế ngồi học ngay ngắn cùng ánh sáng đầy đủ giúp phòng tránh cận thị và cong vẹo cột sống."
           }
         ]
       },
@@ -812,6 +931,29 @@ window.DAO_DATA.lifeSkills = [
               }
             ],
             explain: "Diệt loăng quăng/bọ gậy, đậy kín dụng cụ chứa nước và ngủ màn là biện pháp phòng sốt xuất huyết hiệu quả."
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối thói quen sinh hoạt khoa học với lợi ích cụ thể cho sức khỏe học sinh Lớp 4:",
+            pairs: [
+              {
+                left: "Ngủ đủ 9–10 tiếng mỗi đêm",
+                right: "Não bộ ghi nhớ tốt và phát triển chiều cao"
+              },
+              {
+                left: "Ăn sáng đầy đủ trước khi đến trường",
+                right: "Cung cấp năng lượng tập trung cho buổi học sáng"
+              },
+              {
+                left: "Uống đủ nước lọc hằng ngày",
+                right: "Giúp cơ thể giải nhiệt và trao đổi chất nhịp nhàng"
+              },
+              {
+                left: "Vận động ngoài trời 30–60 phút",
+                right: "Tăng sức bền, dẻo dai và tinh thần sảng khoái"
+              }
+            ],
+            explain: "Kết hợp dinh dưỡng cân bằng, giấc ngủ ngon và vận động đều đặn giúp em học giỏi và khỏe mạnh."
           }
         ]
       },
@@ -1002,6 +1144,29 @@ window.DAO_DATA.lifeSkills = [
               { text: "Nói lời thô lỗ với bạn khi đang bực", bucket: "b" }
             ],
             explain: "Mọi cảm xúc buồn, giận đều bình thường, nhưng cách chúng ta hành động mới quan trọng."
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối trạng thái cảm xúc của bạn với lời động viên ấm áp, tinh tế nhất:",
+            pairs: [
+              {
+                left: "Bạn buồn vì làm bài kiểm tra chưa tốt",
+                right: "\"Không sao đâu, mình cùng ôn lại phần này nhé!\""
+              },
+              {
+                left: "Bạn lo lắng trước giờ lên hát văn nghệ",
+                right: "\"Hít thở sâu nào, cậu tập rất tốt rồi, mình cổ vũ cậu!\""
+              },
+              {
+                left: "Bạn vui mừng vì được cô giáo khen",
+                right: "\"Chúc mừng cậu nhé, cậu xứng đáng lắm!\""
+              },
+              {
+                left: "Bạn đang tức giận vì bị đổ hộp màu",
+                right: "\"Mình giúp cậu nhặt lại nhé, bình tĩnh nào.\""
+              }
+            ],
+            explain: "Lời nói chân thành và sự thấu cảm sẽ giúp tình bạn thêm bền chặt và xoa dịu những cảm xúc tiêu cực."
           }
         ]
       },
@@ -1173,6 +1338,43 @@ window.DAO_DATA.lifeSkills = [
             ],
             answer: 0,
             explain: "Lắng nghe góp ý với tinh thần cầu thị là chìa khóa giúp học sinh trưởng thành mỗi ngày."
+          },
+          {
+            type: "sort_baskets",
+            prompt: "Xử lí mâu thuẫn tuổi học trò: Phân loại cách giải quyết Tích cực xây dựng và cách ứng xử Làm căng thẳng thêm:",
+            baskets: [
+              {
+                id: "a",
+                label: "Giải quyết tích cực, văn minh",
+                color: "#0EA5E9",
+                emoji: "🤝"
+              },
+              {
+                id: "b",
+                label: "Làm mâu thuẫn căng thẳng hơn",
+                color: "#EF4444",
+                emoji: "🔥"
+              }
+            ],
+            items: [
+              {
+                text: "Bình tĩnh lắng nghe hết góc nhìn của bạn trước khi góp ý",
+                bucket: "a"
+              },
+              {
+                text: "Dùng lời nói nhẹ nhàng nêu cảm nhận của mình thay vì đổ lỗi",
+                bucket: "a"
+              },
+              {
+                text: "Nói xấu sau lưng hoặc kéo bè phái cô lập bạn",
+                bucket: "b"
+              },
+              {
+                text: "Quát mắng to tiếng hoặc xô đẩy nhau giữa lớp",
+                bucket: "b"
+              }
+            ],
+            explain: "Lắng nghe tôn trọng và đối thoại bình tĩnh là chìa khóa hóa giải mọi hiểu lầm ở trường học."
           }
         ]
       }
@@ -1245,6 +1447,27 @@ window.DAO_DATA.lifeSkills = [
             ],
             answer: 0,
             explain: "Khóa chặt vòi nước sau mỗi lần dùng giúp tiết kiệm nguồn nước sạch quý giá."
+          },
+          {
+            type: "word_builder",
+            prompt: "Ghép câu nhắc nhở cùng bạn chăm sóc và bảo vệ vườn cây xanh ở trường:",
+            hint: "Không bẻ cành hái hoa, nhớ tưới cây đều đặn.",
+            tokens: [
+              "tưới nước",
+              "và không bẻ cành",
+              "Chúng mình cùng",
+              "cho cây xanh",
+              "hái hoa nhé!"
+            ],
+            answerOrder: [
+              "Chúng mình cùng",
+              "tưới nước",
+              "cho cây xanh",
+              "và không bẻ cành",
+              "hái hoa nhé!"
+            ],
+            joinWith: " ",
+            explain: "Mỗi hành động nhỏ như tưới cây và không ngắt hoa giúp sân trường luôn xanh mát tươi vui."
           }
         ]
       },
@@ -1361,6 +1584,29 @@ window.DAO_DATA.lifeSkills = [
               }
             ],
             explain: "Dùng bình nước cá nhân, hộp cơm nhiều lần là cách thiết thực chống ô nhiễm trắng."
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối những đồ dùng đã qua sử dụng với cách tái sử dụng sáng tạo, thân thiện môi trường:",
+            pairs: [
+              {
+                left: "Lọ thủy tinh đựng mứt sạch",
+                right: "Rửa sạch làm lọ cắm bút hoặc trồng cây thủy sinh"
+              },
+              {
+                left: "Thùng bìa các-tông cũ",
+                right: "Cắt ghép làm hộp phân loại sách vở hoặc đồ chơi"
+              },
+              {
+                left: "Giấy in một mặt còn sạch mặt sau",
+                right: "Đóng thành tập giấy nháp tính toán hằng ngày"
+              },
+              {
+                left: "Áo phông cũ bị chật sạch sẽ",
+                right: "May thành túi vải nhỏ hoặc khăn lau bàn học"
+              }
+            ],
+            explain: "Tái sử dụng đồ cũ giúp giảm lượng rác thải ra môi trường và phát huy trí sáng tạo."
           }
         ]
       },
@@ -1667,6 +1913,23 @@ window.DAO_DATA.lifeSkills = [
               { text: "Đặt mật khẩu là số điện thoại của mình", bucket: "b" }
             ],
             explain: "Luôn đăng xuất khi dùng máy tính dùng chung ở trường hoặc thư viện và không tiết lộ mật khẩu cho bạn bè."
+          },
+          {
+            type: "word_builder",
+            prompt: "Sắp xếp 3 bước an toàn trước khi bấm chia sẻ một tin tức hoặc đường link lạ trên mạng (TT 02/2025):",
+            hint: "Dừng lại kiểm chứng rồi mới quyết định.",
+            tokens: [
+              "Hỏi người lớn hoặc kiểm tra nguồn tin chính thống",
+              "Không chia sẻ nếu thấy dấu hiệu đáng ngờ",
+              "Dừng lại đọc kỹ, không vội bấm ngay"
+            ],
+            answerOrder: [
+              "Dừng lại đọc kỹ, không vội bấm ngay",
+              "Hỏi người lớn hoặc kiểm tra nguồn tin chính thống",
+              "Không chia sẻ nếu thấy dấu hiệu đáng ngờ"
+            ],
+            joinWith: " → ",
+            explain: "Kiểm chứng thông tin trước khi nhấn chia sẻ giúp ngăn chặn tin giả và bảo vệ thiết bị khỏi mã độc."
           }
         ]
       },
@@ -1783,6 +2046,29 @@ window.DAO_DATA.lifeSkills = [
             answerOrder: ["Bảo mật thông tin", "Kiểm chứng tin giả", "Ứng xử văn minh", "Tôn trọng bản quyền"],
             joinWith: " • ",
             explain: "Chúc mừng em đã nắm vững 4 nguyên tắc cốt lõi của Công dân số thế hệ mới!"
+          },
+          {
+            type: "drag_match",
+            prompt: "Nối tình huống sử dụng công nghệ hằng ngày với chuẩn mực Đạo đức số (TT 02/2025):",
+            pairs: [
+              {
+                left: "Dùng công cụ AI giải thích bài toán khó",
+                right: "Đọc hiểu cách giải và tự làm lại, không chép y nguyên"
+              },
+              {
+                left: "Đăng ảnh tập thể lớp lên mạng",
+                right: "Hỏi ý kiến bạn bè và thầy cô trước khi chia sẻ công khai"
+              },
+              {
+                left: "Gặp bình luận ác ý trêu chọc bạn",
+                right: "Không hùa theo, chụp bằng chứng và báo ngay người lớn"
+              },
+              {
+                left: "Sử dụng tranh ảnh từ website khác",
+                right: "Ghi rõ tên tác giả hoặc đường dẫn nguồn gốc"
+              }
+            ],
+            explain: "Công dân số tiểu học văn minh biết dùng AI trung thực, tôn trọng quyền riêng tư, bản quyền và bảo vệ nhau trên mạng."
           }
         ]
       }

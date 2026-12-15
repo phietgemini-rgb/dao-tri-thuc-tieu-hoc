@@ -53,6 +53,43 @@ window.DAO_DATA.grades[3] = {
               options: ["9 999", "9 876", "9 870", "8 976"],
               answer: 1,
               explain: "Số lớn nhất có bốn chữ số khác nhau chọn các chữ số lớn nhất từ trái sang phải không lặp lại: 9, 8, 7, 6 → 9 876."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các số sau vào đúng giỏ Số chẵn và Số lẻ:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Số chẵn",
+                  color: "#3B82F6",
+                  emoji: "2️⃣"
+                },
+                {
+                  id: "b",
+                  label: "Số lẻ",
+                  color: "#F59E0B",
+                  emoji: "1️⃣"
+                }
+              ],
+              items: [
+                {
+                  text: "2 468",
+                  bucket: "a"
+                },
+                {
+                  text: "5 130",
+                  bucket: "a"
+                },
+                {
+                  text: "1 725",
+                  bucket: "b"
+                },
+                {
+                  text: "8 049",
+                  bucket: "b"
+                }
+              ],
+              explain: "Số có chữ số tận cùng là 0, 2, 4, 6, 8 là số chẵn; tận cùng là 1, 3, 5, 7, 9 là số lẻ."
             }
           ]
         },
@@ -94,6 +131,29 @@ window.DAO_DATA.grades[3] = {
                 { text: "Ki-lô-mét (km)", bucket: "b" }
               ],
               explain: "Gam đo khối lượng, mi-li-lít đo dung tích; mi-li-mét và ki-lô-mét là đơn vị đo độ dài."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các đơn vị đo độ dài, khối lượng, dung tích và thời gian với giá trị quy đổi tương ứng:",
+              pairs: [
+                {
+                  left: "1 m",
+                  right: "1 000 mm"
+                },
+                {
+                  left: "1 kg",
+                  right: "1 000 g"
+                },
+                {
+                  left: "1 lít",
+                  right: "1 000 ml"
+                },
+                {
+                  left: "1 giờ",
+                  right: "60 phút"
+                }
+              ],
+              explain: "1 m = 100 cm = 1 000 mm; 1 kg = 1 000 g; 1 lít = 1 000 ml; 1 giờ = 60 phút."
             }
           ]
         },
@@ -131,6 +191,31 @@ window.DAO_DATA.grades[3] = {
               answer: "603",
               unit: "quyển",
               explain: "36 chia 6 được 6; 1 chia 6 được 0; hạ 8 được 18 chia 6 được 3. Kết quả là 603 quyển."
+            },
+            {
+              type: "story_choice",
+              prompt: "Giúp Cáo Cam tính nhanh 1/4 số quả cam trong rổ!",
+              sceneEmoji: "🍊",
+              character: "Cáo Cam",
+              story: "Trong rổ có tất cả 36 quả cam chín mọng. Cáo Cam muốn chia đều lấy 1/4 số cam trong rổ để biếu bà ngoại.",
+              choices: [
+                {
+                  text: "Thực hiện phép chia 36 : 4 = 9 quả cam.",
+                  correct: true,
+                  outcome: "Chính xác! Muốn tìm 1/4 của 36, ta lấy 36 chia cho 4 được 9 quả cam."
+                },
+                {
+                  text: "Thực hiện phép trừ 36 - 4 = 32 quả cam.",
+                  correct: false,
+                  outcome: "Tìm một phần mấy của một số phải dùng phép chia chứ không phải phép trừ."
+                },
+                {
+                  text: "Thực hiện phép nhân 36 × 4 = 144 quả cam.",
+                  correct: false,
+                  outcome: "Số cam biếu bà không thể nhiều hơn tổng số cam trong rổ được đâu!"
+                }
+              ],
+              explain: "Muốn tìm một phần mấy (1/n) của một số, ta lấy số đó chia cho n."
             }
           ]
         },
@@ -184,6 +269,29 @@ window.DAO_DATA.grades[3] = {
                 }
               ],
               explain: "Giá 1 hộp: 64 000 : 4 = 16 000 đồng. Giá 7 hộp: 16 000 × 7 = 112 000 đồng."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối quy tắc tính chu vi và diện tích với hình học tương ứng:",
+              pairs: [
+                {
+                  left: "Chu vi hình chữ nhật",
+                  right: "(Chiều dài + chiều rộng) × 2"
+                },
+                {
+                  left: "Diện tích hình chữ nhật",
+                  right: "Chiều dài × chiều rộng"
+                },
+                {
+                  left: "Chu vi hình vuông",
+                  right: "Độ dài 1 cạnh × 4"
+                },
+                {
+                  left: "Diện tích hình vuông",
+                  right: "Độ dài 1 cạnh × chính nó"
+                }
+              ],
+              explain: "Nhớ cùng một đơn vị đo trước khi áp dụng công thức tính chu vi và diện tích nhé!"
             }
           ]
         }
@@ -241,6 +349,29 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["cơm", "cha", "áo", "mẹ", "chữ", "thầy"],
               joinWith: " ",
               explain: "Thành ngữ đúng là: 'Cơm cha, áo mẹ, chữ thầy' nhắc nhở lòng biết ơn cha mẹ và thầy cô."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối phần đầu với phần sau để tạo thành từ viết ĐÚNG chính tả tr/ch và s/x:",
+              pairs: [
+                {
+                  left: "tr",
+                  right: "ong sáng"
+                },
+                {
+                  left: "ch",
+                  right: "ong chóng"
+                },
+                {
+                  left: "s",
+                  right: "ẻ chia"
+                },
+                {
+                  left: "x",
+                  right: "anh biếc"
+                }
+              ],
+              explain: "Phân biệt đúng: trong sáng, chong chóng, sẻ chia, xanh biếc."
             }
           ]
         },
@@ -283,6 +414,43 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["Cánh đồng", "lúa chín", "rực", "tựa", "tấm thảm vàng"],
               joinWith: " ",
               explain: "Câu hoàn chỉnh: 'Cánh đồng lúa chín rực tựa tấm thảm vàng'."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các câu dưới đây vào giỏ Câu có hình ảnh so sánh hay Câu kể thông thường:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Có hình ảnh so sánh",
+                  color: "#EC4899",
+                  emoji: "✨"
+                },
+                {
+                  id: "b",
+                  label: "Câu kể thông thường",
+                  color: "#0EA5E9",
+                  emoji: "📝"
+                }
+              ],
+              items: [
+                {
+                  text: "Dòng sông uốn lượn như dải lụa mềm.",
+                  bucket: "a"
+                },
+                {
+                  text: "Tiếng suối reo vui tựa tiếng đàn.",
+                  bucket: "a"
+                },
+                {
+                  text: "Sáng nay lớp em tập thể dục ngoài sân.",
+                  bucket: "b"
+                },
+                {
+                  text: "Bố em đọc báo vào mỗi buổi tối.",
+                  bucket: "b"
+                }
+              ],
+              explain: "Hình ảnh so sánh thường dùng các từ như \"như\", \"tựa\", \"là\" để đối chiếu sự vật này với sự vật khác có nét tương đồng."
             }
           ]
         },
@@ -326,6 +494,27 @@ window.DAO_DATA.grades[3] = {
                 { text: "Các bạn hãy xếp hàng ngay ngắn!", bucket: "b" }
               ],
               explain: "Câu cảm thể hiện cảm xúc ngạc nhiên, yêu thích; câu khiến dùng để nhờ, khuyên bảo, yêu cầu người khác làm việc gì đó."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp các từ sau thành một câu khiến lịch sự khuyên bạn giữ gìn sách thư viện:",
+              hint: "Có từ \"nhé\" ở cuối câu để câu nhẹ nhàng, thân thiện.",
+              tokens: [
+                "giữ gìn",
+                "nhé!",
+                "sách thư viện",
+                "thật sạch đẹp",
+                "Các bạn hãy"
+              ],
+              answerOrder: [
+                "Các bạn hãy",
+                "giữ gìn",
+                "sách thư viện",
+                "thật sạch đẹp",
+                "nhé!"
+              ],
+              joinWith: " ",
+              explain: "Câu khiến dùng để nêu yêu cầu, đề nghị hoặc khuyên bảo, thường có từ \"hãy\", \"đừng\", \"nhé\"."
             }
           ]
         },
@@ -377,6 +566,29 @@ window.DAO_DATA.grades[3] = {
               options: ["Cần cù", "Siêng năng", "Lười biếng", "Nhanh nhẹn"],
               answer: 2,
               explain: "'Cần cù' và 'siêng năng' là từ cùng nghĩa với 'chăm chỉ'; từ trái nghĩa là 'lười biếng'."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các cặp từ đồng nghĩa (có nghĩa giống nhau hoặc gần giống nhau):",
+              pairs: [
+                {
+                  left: "siêng năng",
+                  right: "chăm chỉ"
+                },
+                {
+                  left: "quê hương",
+                  right: "nơi chôn rau cắt rốn"
+                },
+                {
+                  left: "dũng cảm",
+                  right: "gan dạ"
+                },
+                {
+                  left: "thân thiện",
+                  right: "hòa đồng"
+                }
+              ],
+              explain: "Vốn từ đồng nghĩa phong phú giúp em diễn đạt câu văn sinh động và tránh lặp từ."
             }
           ]
         }
@@ -436,6 +648,32 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["May", "I", "come", "in?"],
               joinWith: " ",
               explain: "Mẫu câu xin phép vào lớp chuẩn: 'May I come in?'."
+            },
+            {
+              type: "story_choice",
+              lang: "en",
+              prompt: "Help Fox ask politely for the way to the school library!",
+              sceneEmoji: "📚",
+              character: "Fox",
+              story: "Fox wants to borrow a storybook at the new school, so he asks a teacher for directions.",
+              choices: [
+                {
+                  text: "Excuse me, where is the library, please?",
+                  correct: true,
+                  outcome: "Polite and clear! Starting with 'Excuse me' and ending with 'please' is great manners."
+                },
+                {
+                  text: "Tell me library now!",
+                  correct: false,
+                  outcome: "That sounds impolite when talking to a teacher."
+                },
+                {
+                  text: "Where is my pen?",
+                  correct: false,
+                  outcome: "You are looking for the library, not a pen!"
+                }
+              ],
+              explain: "Khi hỏi đường hoặc nhờ giúp đỡ bằng tiếng Anh, hãy dùng \"Excuse me\" và \"please\" để thật lịch sự."
             }
           ]
         },
@@ -482,6 +720,30 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["I", "am", "eight", "years", "old."],
               joinWith: " ",
               explain: "Câu giới thiệu tuổi đúng là: 'I am eight years old.'"
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Match each English question with the correct answer:",
+              pairs: [
+                {
+                  left: "Who is that?",
+                  right: "That is my sister."
+                },
+                {
+                  left: "How old is your brother?",
+                  right: "He is ten years old."
+                },
+                {
+                  left: "What is your mother's job?",
+                  right: "She is a teacher."
+                },
+                {
+                  left: "Is that your friend?",
+                  right: "Yes, it is."
+                }
+              ],
+              explain: "Chú ý từ để hỏi: Who (ai), How old (bao nhiêu tuổi), What... job (nghề nghiệp gì)."
             }
           ]
         },
@@ -586,6 +848,44 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["I", "play", "football", "in", "the", "afternoon."],
               joinWith: " ",
               explain: "Câu đúng: 'I play football in the afternoon.'"
+            },
+            {
+              type: "sort_baskets",
+              lang: "en",
+              prompt: "Sort the English words into Weather Words or Outdoor Activities:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Weather Words",
+                  color: "#0EA5E9",
+                  emoji: "🌦️"
+                },
+                {
+                  id: "b",
+                  label: "Outdoor Activities",
+                  color: "#10B981",
+                  emoji: "⚽"
+                }
+              ],
+              items: [
+                {
+                  text: "sunny",
+                  bucket: "a"
+                },
+                {
+                  text: "windy",
+                  bucket: "a"
+                },
+                {
+                  text: "flying a kite",
+                  bucket: "b"
+                },
+                {
+                  text: "cycling",
+                  bucket: "b"
+                }
+              ],
+              explain: "Sunny (nắng), windy (nhiều gió) tả thời tiết; flying a kite (thả diều), cycling (đạp xe) là hoạt động ngoài trời."
             }
           ]
         }
@@ -659,6 +959,29 @@ window.DAO_DATA.grades[3] = {
               ],
               answer: 2,
               explain: "Chăm sóc cây xanh và bỏ rác đúng nơi quy định giúp không gian học tập luôn sạch đẹp, trong lành."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối tình huống mất an toàn có thể gặp ở trường với cách phòng tránh đúng:",
+              pairs: [
+                {
+                  left: "Lan can tầng hai",
+                  right: "Không trèo lên hay nhoài người ra ngoài"
+                },
+                {
+                  left: "Cầu thang giờ tan học",
+                  right: "Đi chậm bên phải, không xô đẩy bạn"
+                },
+                {
+                  left: "Phòng thực hành có ổ điện",
+                  right: "Không nghịch dây điện hay chọc vật nhọn vào ổ"
+                },
+                {
+                  left: "Sân trường trơn sau mưa",
+                  right: "Đi lại cẩn thận, không chạy đuổi nhau"
+                }
+              ],
+              explain: "Chủ động phòng tránh nguy cơ giúp trường học luôn là môi trường an toàn cho mọi học sinh."
             }
           ]
         },
@@ -764,6 +1087,43 @@ window.DAO_DATA.grades[3] = {
                 }
               ],
               explain: "Ngủ đúng giờ, hạn chế thiết bị điện tử buổi tối giúp bảo vệ cơ quan thần kinh."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các thói quen hằng ngày: Tốt cho hệ tuần hoàn và thần kinh hay Có hại cho sức khỏe:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Tốt cho tim và não bộ",
+                  color: "#10B981",
+                  emoji: "❤️"
+                },
+                {
+                  id: "b",
+                  label: "Có hại cần tránh",
+                  color: "#EF4444",
+                  emoji: "🚫"
+                }
+              ],
+              items: [
+                {
+                  text: "Ngủ đủ 9–10 tiếng mỗi đêm, đúng giờ",
+                  bucket: "a"
+                },
+                {
+                  text: "Tập thể dục đều đặn, ăn đủ rau quả",
+                  bucket: "a"
+                },
+                {
+                  text: "Thức khuya chơi điện tử quá giờ",
+                  bucket: "b"
+                },
+                {
+                  text: "Uống nhiều nước ngọt có ga thay nước lọc",
+                  bucket: "b"
+                }
+              ],
+              explain: "Ngủ đủ giấc, vận động hợp lý và hạn chế thiết bị điện tử buổi tối giúp hệ thần kinh và tim mạch khỏe mạnh."
             }
           ]
         },
@@ -800,6 +1160,25 @@ window.DAO_DATA.grades[3] = {
               options: ["Mặt Trăng", "Mặt Trời", "Sao Hỏa", "Sao Kim"],
               answer: 1,
               explain: "Trái Đất vừa tự quay quanh mình nó (tạo ngày và đêm), vừa chuyển động quanh Mặt Trời (tạo thành năm)."
+            },
+            {
+              type: "word_builder",
+              prompt: "Ghép câu kiến thức chuẩn về Mặt Trời và bốn phương hướng trên Trái Đất:",
+              hint: "Buổi sáng Mặt Trời mọc ở hướng nào?",
+              tokens: [
+                "và lặn",
+                "ở hướng Đông",
+                "ở hướng Tây.",
+                "Mặt Trời mọc"
+              ],
+              answerOrder: [
+                "Mặt Trời mọc",
+                "ở hướng Đông",
+                "và lặn",
+                "ở hướng Tây."
+              ],
+              joinWith: " ",
+              explain: "Do Trái Đất tự quay từ Tây sang Đông, ta thấy Mặt Trời mọc ở hướng Đông và lặn ở hướng Tây."
             }
           ]
         }
@@ -859,6 +1238,23 @@ window.DAO_DATA.grades[3] = {
               ],
               answer: 1,
               explain: "Thông tin là 'đèn đỏ', quyết định đúng là 'dừng lại' để bảo đảm an toàn giao thông."
+            },
+            {
+              type: "word_builder",
+              prompt: "Sắp xếp 3 bước trong quá trình con người xử lí thông tin hằng ngày:",
+              hint: "Nghe/nhìn trước, rồi suy nghĩ, sau đó mới hành động.",
+              tokens: [
+                "Ra quyết định",
+                "Xử lí thông tin",
+                "Tiếp nhận thông tin"
+              ],
+              answerOrder: [
+                "Tiếp nhận thông tin",
+                "Xử lí thông tin",
+                "Ra quyết định"
+              ],
+              joinWith: " → ",
+              explain: "Con người tiếp nhận thông tin qua giác quan, bộ não xử lí thông tin rồi đưa ra quyết định phù hợp."
             }
           ]
         },
@@ -898,6 +1294,29 @@ window.DAO_DATA.grades[3] = {
               answerOrder: ["đóng ứng dụng", "Nhấn nút Start", "chọn Power", "chọn Shut down"],
               joinWith: " → ",
               explain: "Quy trình tắt máy an toàn: đóng các ứng dụng đang mở → nhấn Start → chọn Power → chọn Shut down."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối tên các hàng phím ở khu vực chính của bàn phím với phím tiêu biểu:",
+              pairs: [
+                {
+                  left: "Hàng phím số",
+                  right: "Chứa các số 1, 2, 3, ..., 0"
+                },
+                {
+                  left: "Hàng phím trên",
+                  right: "Chứa Q, W, E, R, T, Y"
+                },
+                {
+                  left: "Hàng phím cơ sở",
+                  right: "Chứa A, S, D, F, G, H, J, K, L"
+                },
+                {
+                  left: "Hàng phím dưới",
+                  right: "Chứa Z, X, C, V, B, N, M"
+                }
+              ],
+              explain: "Đặt các ngón tay đúng vị trí xuất phát ở hàng phím cơ sở (trên hai phím có gai F và J) giúp gõ nhanh và chuẩn xác."
             }
           ]
         },
@@ -960,6 +1379,29 @@ window.DAO_DATA.grades[3] = {
               ],
               answer: 1,
               explain: "Nước dẫn điện! Tuyệt đối lau thật khô tay mới chạm vào công tắc hay phích cắm điện."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối bộ phận của chiếc đèn học thông minh với tác dụng chính của nó:",
+              pairs: [
+                {
+                  left: "Đế đèn",
+                  right: "Giữ đèn đứng vững trên mặt bàn"
+                },
+                {
+                  left: "Thân đèn linh hoạt",
+                  right: "Điều chỉnh độ cao và góc chiếu sáng"
+                },
+                {
+                  left: "Chụp đèn",
+                  right: "Tập trung ánh sáng xuống vở, chống chói mắt"
+                },
+                {
+                  left: "Công tắc nguồn",
+                  right: "Bật, tắt và chọn mức sáng phù hợp"
+                }
+              ],
+              explain: "Hiểu rõ công dụng từng bộ phận giúp em sử dụng đèn học an toàn, bền lâu và bảo vệ thị lực."
             }
           ]
         },
@@ -1011,6 +1453,43 @@ window.DAO_DATA.grades[3] = {
               options: ["Tư duy đoán mò", "Tư duy giải quyết vấn đề từng bước", "Làm ngẫu nhiên không cần kế hoạch", "Bỏ qua bước chuẩn bị"],
               answer: 1,
               explain: "Chia nhỏ công việc thành các bước rõ ràng (từng bước tuần tự) giúp ta thực hiện nhanh, ít sai sót — đó là nền tảng tư duy thuật toán."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Thực hành Công dân số lớp 3 (TT 02/2025): Phân loại thông tin Nên giữ bí mật và Có thể giới thiệu nhẹ nhàng:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Bí mật phải bảo vệ",
+                  color: "#EF4444",
+                  emoji: "🔐"
+                },
+                {
+                  id: "b",
+                  label: "Thông tin chia sẻ được",
+                  color: "#10B981",
+                  emoji: "🌟"
+                }
+              ],
+              items: [
+                {
+                  text: "Mật khẩu tài khoản học tập và số điện thoại bố mẹ",
+                  bucket: "a"
+                },
+                {
+                  text: "Địa chỉ nhà riêng và lịch trình đi học hằng ngày",
+                  bucket: "a"
+                },
+                {
+                  text: "Sở thích đọc truyện tranh hoặc vẽ tranh",
+                  bucket: "b"
+                },
+                {
+                  text: "Môn học em yêu thích ở trường",
+                  bucket: "b"
+                }
+              ],
+              explain: "Không bao giờ chia sẻ mật khẩu, địa chỉ nhà hay số điện thoại lên mạng để tránh rủi ro mất an toàn."
             }
           ]
         }
@@ -1321,11 +1800,11 @@ window.DAO_DATA.grades[3] = {
           questions: [
             {
               type: "quiz_visual",
-              prompt: "Khi pha màu Đỏ với màu Vàng theo tỉ lệ bằng nhau, ta thu được màu gì?",
-              visual: { kind: "color_mix", c1: "#EF4444", c2: "#FACC15", label1: "Đỏ", label2: "Vàng" },
+              prompt: "Khi pha màu Đỏ với màu Xanh lam theo tỉ lệ bằng nhau, ta thu được màu gì?",
+              visual: { kind: "color_mix", c1: "#EF4444", c2: "#3B82F6", label1: "Đỏ", label2: "Xanh lam" },
               options: ["Màu Xanh lục", "Màu Tím", "Màu Da cam", "Màu Nâu"],
-              answer: 2,
-              explain: "Đỏ + Vàng = Da cam; Vàng + Xanh lam = Xanh lục; Đỏ + Xanh lam = Tím."
+              answer: 1,
+              explain: "Đỏ + Xanh lam = Tím; Đỏ + Vàng = Da cam; Vàng + Xanh lam = Xanh lục."
             },
             {
               type: "sort_baskets",

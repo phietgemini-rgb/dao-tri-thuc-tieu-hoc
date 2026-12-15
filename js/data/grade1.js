@@ -58,6 +58,23 @@ window.DAO_DATA.grades[1] = {
               answer: "7",
               unit: "củ",
               explain: "4 thêm 3 bằng 7. Vậy 4 + 3 = 7 củ cà rốt!"
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Đếm số ngôi sao lấp lánh dưới đây. Có tất cả bao nhiêu ngôi sao?",
+              visual: {
+                kind: "count",
+                emoji: "⭐",
+                count: 8
+              },
+              options: [
+                "6 ngôi sao",
+                "7 ngôi sao",
+                "8 ngôi sao",
+                "9 ngôi sao"
+              ],
+              answer: 2,
+              explain: "Đếm lần lượt từ 1 đến 8: có tất cả 8 ngôi sao vàng lấp lánh!"
             }
           ]
         },
@@ -96,6 +113,43 @@ window.DAO_DATA.grades[1] = {
                 { left: "Biển báo nguy hiểm", right: "Hình tam giác" }
               ],
               explain: "Các đồ vật quanh ta đều mang dáng dấp của hình vuông, tròn, tam giác, chữ nhật hoặc khối lập phương."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các đồ vật quen thuộc theo dạng hình khối của chúng nhé:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Khối lập phương",
+                  color: "#3B82F6",
+                  emoji: "🧊"
+                },
+                {
+                  id: "b",
+                  label: "Khối hộp chữ nhật",
+                  color: "#10B981",
+                  emoji: "📦"
+                }
+              ],
+              items: [
+                {
+                  text: "Con xúc xắc",
+                  bucket: "a"
+                },
+                {
+                  text: "Hộp phấn vuông 6 mặt đều nhau",
+                  bucket: "a"
+                },
+                {
+                  text: "Quyển sách giáo khoa",
+                  bucket: "b"
+                },
+                {
+                  text: "Hộp bút hình chữ nhật",
+                  bucket: "b"
+                }
+              ],
+              explain: "Khối lập phương có 6 mặt đều là hình vuông bằng nhau (như xúc xắc), còn hộp bút, quyển sách thường có dạng khối hộp chữ nhật."
             }
           ]
         },
@@ -137,6 +191,29 @@ window.DAO_DATA.grades[1] = {
               answer: "43",
               unit: "",
               explain: "8 trừ 5 bằng 3; 6 trừ 2 bằng 4. Vậy 68 - 25 = 43!"
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối mỗi số có hai chữ số với cấu tạo chục và đơn vị đúng:",
+              pairs: [
+                {
+                  left: "25",
+                  right: "2 chục và 5 đơn vị"
+                },
+                {
+                  left: "40",
+                  right: "4 chục và 0 đơn vị"
+                },
+                {
+                  left: "73",
+                  right: "7 chục và 3 đơn vị"
+                },
+                {
+                  left: "91",
+                  right: "9 chục và 1 đơn vị"
+                }
+              ],
+              explain: "Trong số có hai chữ số, chữ số đứng trước chỉ số chục, chữ số đứng sau chỉ số đơn vị."
             }
           ]
         },
@@ -188,6 +265,23 @@ window.DAO_DATA.grades[1] = {
               answer: "14",
               unit: "nhãn vở",
               explain: "Lấy 24 trừ đi 10 còn 14 nhãn vở. Rất giỏi!"
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Quan sát đồng hồ lúc Thỏ Bông bắt đầu giờ đọc truyện buổi chiều. Đồng hồ chỉ mấy giờ đúng?",
+              visual: {
+                kind: "clock",
+                hour: 3,
+                minute: 0
+              },
+              options: [
+                "2 giờ",
+                "3 giờ",
+                "6 giờ",
+                "12 giờ"
+              ],
+              answer: 1,
+              explain: "Kim ngắn chỉ số 3, kim dài chỉ đúng số 12 là 3 giờ đúng!"
             }
           ]
         }
@@ -242,6 +336,23 @@ window.DAO_DATA.grades[1] = {
                 { text: "bà", bucket: "b" }
               ],
               explain: "Tiếng \"lá\", \"cá\" mang dấu sắc; tiếng \"cò\", \"bà\" mang dấu huyền."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Tiếng nào dưới đây mang thanh ngã (~)?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🪵🌲🌊",
+                caption: "Nhận biết dấu thanh"
+              },
+              options: [
+                "cái bàn",
+                "ngôi nhà",
+                "gỗ quý",
+                "quyển vở"
+              ],
+              answer: 2,
+              explain: "Tiếng \"gỗ\" có thanh ngã (~); \"cái\", \"quyển\" có thanh sắc/hỏi; \"nhà\" có thanh huyền."
             }
           ]
         },
@@ -284,6 +395,29 @@ window.DAO_DATA.grades[1] = {
               answerOrder: ["con", "nghé", "non"],
               joinWith: " ",
               explain: "Tiếng \"nghé\" có âm \"ngh\" đứng trước \"e\": \"con nghé non\"!"
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối chữ cái đứng đầu đúng với phần vần để tạo thành từ viết chuẩn chính tả:",
+              pairs: [
+                {
+                  left: "ngh",
+                  right: "ỉ hè"
+                },
+                {
+                  left: "gh",
+                  right: "ế gỗ"
+                },
+                {
+                  left: "k",
+                  right: "ẹo ngọt"
+                },
+                {
+                  left: "g",
+                  right: "à trống"
+                }
+              ],
+              explain: "Quy tắc chính tả: k, gh, ngh đứng trước e, ê, i; còn c, g, ng đứng trước các âm còn lại."
             }
           ]
         },
@@ -322,6 +456,43 @@ window.DAO_DATA.grades[1] = {
               options: ["hoa phượng", "hoa pượng", "hoa phượn", "hoa phương"],
               answer: 0,
               explain: "\"Hoa phượng\" mang vần \"ương\" và dấu nặng — loài hoa báo hiệu mùa hè tới."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Xếp các tiếng sau vào đúng giỏ chứa vần \"an\" hoặc vần \"ang\":",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Chứa vần an",
+                  color: "#F59E0B",
+                  emoji: "🌼"
+                },
+                {
+                  id: "b",
+                  label: "Chứa vần ang",
+                  color: "#0EA5E9",
+                  emoji: "🌤️"
+                }
+              ],
+              items: [
+                {
+                  text: "bạn bè",
+                  bucket: "a"
+                },
+                {
+                  text: "cái bàn",
+                  bucket: "a"
+                },
+                {
+                  text: "ánh nắng vàng",
+                  bucket: "b"
+                },
+                {
+                  text: "bảng đen",
+                  bucket: "b"
+                }
+              ],
+              explain: "Các tiếng \"bạn\", \"bàn\" có vần an; các tiếng \"vàng\", \"bảng\" có vần ang."
             }
           ]
         },
@@ -374,6 +545,31 @@ window.DAO_DATA.grades[1] = {
               options: ["Dấu chấm (.)", "Dấu phẩy (,)", "Dấu chấm hỏi (?)", "Dấu gạch ngang (-)"],
               answer: 2,
               explain: "Khi viết câu hỏi, ta luôn đặt dấu chấm hỏi (?) ở cuối câu."
+            },
+            {
+              type: "story_choice",
+              prompt: "Đọc đoạn ngắn: \"Sáng chủ nhật, nắng vàng trải khắp sân. Bé Na phụ mẹ tưới khóm hoa hồng trước hiên.\" Bé Na là người thế nào?",
+              sceneEmoji: "🌺",
+              character: "Bé Na",
+              story: "Bé Na tranh thủ sáng chủ nhật không phải đi học để phụ giúp mẹ chăm sóc vườn hoa nhỏ.",
+              choices: [
+                {
+                  text: "Bé Na rất chăm chỉ và biết giúp đỡ mẹ việc nhà.",
+                  correct: true,
+                  outcome: "Chính xác! Em đã hiểu đúng nội dung câu chuyện về sự chăm chỉ của Bé Na."
+                },
+                {
+                  text: "Bé Na mải ngủ nướng đến tận trưa.",
+                  correct: false,
+                  outcome: "Trong đoạn văn, Bé Na dậy từ sáng chủ nhật để phụ mẹ tưới hoa đấy nhé!"
+                },
+                {
+                  text: "Bé Na làm gãy hết cành hoa hồng.",
+                  correct: false,
+                  outcome: "Bé Na tưới nước chăm sóc hoa chứ không làm hỏng hoa đâu."
+                }
+              ],
+              explain: "Đọc kỹ từng câu trong đoạn ngắn giúp em nắm đúng nhân vật và hành động chính."
             }
           ]
         }
@@ -444,6 +640,23 @@ window.DAO_DATA.grades[1] = {
                 }
               ],
               explain: "Giữ sàn nhà tắm khô ráo giúp cả gia đình phòng tránh té ngã."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Khi nhìn thấy dây điện bị sờn rách vỏ nhựa trong nhà, bé Lớp 1 cần làm gì?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "⚡🔌🚫",
+                caption: "An toàn điện trong gia đình"
+              },
+              options: [
+                "Tự lấy băng dính quấn lại ngay",
+                "Đứng tránh xa và báo ngay cho bố mẹ biết",
+                "Chạm tay vào xem có giật không",
+                "Lấy nước lau sạch đoạn dây bị hở"
+              ],
+              answer: 1,
+              explain: "Tuyệt đối không tự chạm vào dây điện hở hoặc dùng nước gần thiết bị điện; phải báo ngay cho người lớn xử lý."
             }
           ]
         },
@@ -503,6 +716,25 @@ window.DAO_DATA.grades[1] = {
                 }
               ],
               explain: "Bỏ rác đúng nơi quy định giúp lớp học xanh - sạch - đẹp."
+            },
+            {
+              type: "word_builder",
+              prompt: "Ghép câu nhắc nhở giữ gìn lớp học sạch sẽ mỗi ngày:",
+              hint: "Không vứt rác bừa bãi trong lớp.",
+              tokens: [
+                "bỏ rác",
+                "Chúng em",
+                "quy định",
+                "đúng nơi"
+              ],
+              answerOrder: [
+                "Chúng em",
+                "bỏ rác",
+                "đúng nơi",
+                "quy định"
+              ],
+              joinWith: " ",
+              explain: "Mỗi bạn nhỏ đều bỏ rác vào thùng sẽ giúp lớp học luôn thoáng mát, sạch đẹp!"
             }
           ]
         },
@@ -552,6 +784,31 @@ window.DAO_DATA.grades[1] = {
               ],
               answer: 2,
               explain: "Cây xanh cũng cần được nâng niu; bẻ cành ngắt lá sẽ làm cây bị héo và chết."
+            },
+            {
+              type: "story_choice",
+              prompt: "Thỏ Bông cho chú mèo con ở nhà ăn xong và muốn vuốt ve mèo. Việc nào giúp bảo vệ sức khỏe cho bé?",
+              sceneEmoji: "🐱",
+              character: "Thỏ Bông",
+              story: "Chú mèo con rất đáng yêu nhưng vừa chạy chơi ngoài sân có nhiều bụi đất.",
+              choices: [
+                {
+                  text: "Chơi nhẹ nhàng với mèo rồi rửa tay sạch bằng xà phòng trước khi ăn uống.",
+                  correct: true,
+                  outcome: "Tuyệt vời! Rửa tay bằng xà phòng sau khi chơi với vật nuôi giúp phòng tránh vi khuẩn và giun sán."
+                },
+                {
+                  text: "Ôm mèo lên giường ngủ chung và không cần rửa tay.",
+                  correct: false,
+                  outcome: "Lông và chân mèo có thể dính bụi bẩn từ sân đất đấy nhé!"
+                },
+                {
+                  text: "Kéo đuôi mèo thật mạnh để trêu đùa.",
+                  correct: false,
+                  outcome: "Làm đau vật nuôi có thể khiến mèo hoảng sợ và cào trúng tay em."
+                }
+              ],
+              explain: "Yêu thương vật nuôi đúng cách là chăm sóc nhẹ nhàng và luôn giữ vệ sinh sạch sẽ."
             }
           ]
         },
@@ -611,6 +868,43 @@ window.DAO_DATA.grades[1] = {
               ],
               answer: 1,
               explain: "Đánh răng đều đặn ít nhất 2 lần sáng và tối giúp răng luôn chắc khỏe, thơm tho."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Chọn trang phục phù hợp theo thời tiết Trời nắng nóng hay Trời rét lạnh:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Trời nắng nóng",
+                  color: "#F97316",
+                  emoji: "☀️"
+                },
+                {
+                  id: "b",
+                  label: "Trời rét lạnh",
+                  color: "#0EA5E9",
+                  emoji: "❄️"
+                }
+              ],
+              items: [
+                {
+                  text: "Áo cộc tay cotton thoáng mát",
+                  bucket: "a"
+                },
+                {
+                  text: "Mũ rộng vành che nắng",
+                  bucket: "a"
+                },
+                {
+                  text: "Áo khoác phao ấm áp",
+                  bucket: "b"
+                },
+                {
+                  text: "Khăn len quàng cổ và găng tay",
+                  bucket: "b"
+                }
+              ],
+              explain: "Mặc quần áo phù hợp thời tiết giúp cơ thể không bị cảm nắng hay nhiễm lạnh."
             }
           ]
         }
@@ -683,6 +977,29 @@ window.DAO_DATA.grades[1] = {
               ],
               answer: 1,
               explain: "Rửa tay bằng xà phòng đúng cách đánh bay các vi khuẩn vô hình."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối thói quen tự giác buổi sáng với đồ dùng phù hợp của em:",
+              pairs: [
+                {
+                  left: "Đánh răng sạch sẽ",
+                  right: "Bàn chải và kem đánh răng"
+                },
+                {
+                  left: "Gấp gọn chỗ ngủ",
+                  right: "Chăn gối ngay ngắn"
+                },
+                {
+                  left: "Chải tóc gọn gàng",
+                  right: "Chiếc lược nhỏ"
+                },
+                {
+                  left: "Kiểm tra đồ học tập",
+                  right: "Cặp sách và hộp bút"
+                }
+              ],
+              explain: "Tự làm các việc cá nhân hằng ngày giúp em rèn luyện tính tự lập từ lớp 1!"
             }
           ]
         },
@@ -1422,6 +1739,25 @@ window.DAO_DATA.grades[1] = {
                 }
               ],
               explain: "Lập kế hoạch gọn gàng vào buổi tối giúp em có giấc ngủ ngon và buổi sáng đầy năng lượng."
+            },
+            {
+              type: "word_builder",
+              prompt: "Ghép câu nói về thói quen gọn gàng sau khi học bài xong:",
+              hint: "Cất sách vở và tắt đèn khi rời bàn học.",
+              tokens: [
+                "vào đúng chỗ",
+                "Em xếp",
+                "sách vở",
+                "sau khi học"
+              ],
+              answerOrder: [
+                "Em xếp",
+                "sách vở",
+                "vào đúng chỗ",
+                "sau khi học"
+              ],
+              joinWith: " ",
+              explain: "Xếp sách vở đúng chỗ ngay sau khi học giúp bàn học luôn ngăn nắp và không bị thất lạc đồ dùng."
             }
           ]
         },
@@ -1588,6 +1924,25 @@ window.DAO_DATA.grades[1] = {
               answerOrder: ["Hello,", "how", "are", "you?"],
               joinWith: " ",
               explain: "\"Hello, how are you?\" — Câu hỏi thăm sức khỏe cực kỳ dễ thương!"
+            },
+            {
+              type: "quiz_visual",
+              lang: "en",
+              prompt: "Khi tan học chào tạm biệt cô giáo và bạn bè, em nói câu tiếng Anh nào?",
+              speech: "Goodbye!",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "👋🏫😊",
+                caption: "Saying farewell after school"
+              },
+              options: [
+                "Good morning!",
+                "Goodbye!",
+                "Thank you!",
+                "I am fine."
+              ],
+              answer: 1,
+              explain: "\"Goodbye!\" nghĩa là \"Tạm biệt!\" dùng khi chia tay nhau ra về."
             }
           ]
         },
@@ -1631,6 +1986,44 @@ window.DAO_DATA.grades[1] = {
               options: ["Black", "Yellow", "Purple", "White"],
               answer: 1,
               explain: "\"Yellow\" nghĩa là màu vàng!"
+            },
+            {
+              type: "sort_baskets",
+              lang: "en",
+              prompt: "Phân loại các số đếm tiếng Anh vào hai nhóm: Từ 1 đến 5 và Từ 6 đến 10.",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Numbers 1 – 5",
+                  color: "#3B82F6",
+                  emoji: "1️⃣"
+                },
+                {
+                  id: "b",
+                  label: "Numbers 6 – 10",
+                  color: "#10B981",
+                  emoji: "🔟"
+                }
+              ],
+              items: [
+                {
+                  text: "three",
+                  bucket: "a"
+                },
+                {
+                  text: "five",
+                  bucket: "a"
+                },
+                {
+                  text: "seven",
+                  bucket: "b"
+                },
+                {
+                  text: "nine",
+                  bucket: "b"
+                }
+              ],
+              explain: "One (1), two (2), three (3), four (4), five (5) ở nhóm đầu; six (6), seven (7), eight (8), nine (9), ten (10) ở nhóm sau."
             }
           ]
         },
@@ -1682,6 +2075,25 @@ window.DAO_DATA.grades[1] = {
                 { text: "Eraser (Cục tẩy)", bucket: "b" }
               ],
               explain: "Mom và Dad là thành viên gia đình; Pencil và Eraser là đồ dùng học tập."
+            },
+            {
+              type: "quiz_visual",
+              lang: "en",
+              prompt: "Đồ dùng nào giúp em kẻ đường thẳng ngay ngắn: \"ruler\" nghĩa là gì?",
+              speech: "What is a ruler?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "📏✏️📘",
+                caption: "School things"
+              },
+              options: [
+                "Cục tẩy",
+                "Thước kẻ",
+                "Cặp sách",
+                "Bảng viết"
+              ],
+              answer: 1,
+              explain: "\"Ruler\" là cái thước kẻ, \"eraser\" là cục tẩy, \"bag\" là cặp sách."
             }
           ]
         },
@@ -1740,6 +2152,30 @@ window.DAO_DATA.grades[1] = {
                 }
               ],
               explain: "Luôn nói \"Thank you!\" khi nhận sự giúp đỡ bằng tiếng Anh nhé!"
+            },
+            {
+              type: "drag_match",
+              lang: "en",
+              prompt: "Nối tên các con vật tiếng Anh với đặc điểm quen thuộc của chúng:",
+              pairs: [
+                {
+                  left: "dog",
+                  right: "chú chó sủa gâu gâu"
+                },
+                {
+                  left: "cat",
+                  right: "chú mèo kêu meo meo"
+                },
+                {
+                  left: "bird",
+                  right: "chú chim bay trên trời"
+                },
+                {
+                  left: "fish",
+                  right: "chú cá bơi dưới nước"
+                }
+              ],
+              explain: "Ghi nhớ: dog (chó), cat (mèo), bird (chim), fish (cá)."
             }
           ]
         }

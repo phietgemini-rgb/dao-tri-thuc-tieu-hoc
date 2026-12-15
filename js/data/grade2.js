@@ -56,6 +56,29 @@ window.DAO_DATA.grades[2] = {
               answer: "34",
               unit: "quyển",
               explain: "12 trừ 8 bằng 4 viết 4 nhớ 1; 1 thêm 1 bằng 2, 5 trừ 2 bằng 3. Kết quả là 34 quyển!"
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối mỗi phép cộng, trừ có nhớ trong phạm vi 100 với kết quả đúng:",
+              pairs: [
+                {
+                  left: "29 + 15",
+                  right: "44"
+                },
+                {
+                  left: "64 - 28",
+                  right: "36"
+                },
+                {
+                  left: "47 + 35",
+                  right: "82"
+                },
+                {
+                  left: "81 - 19",
+                  right: "62"
+                }
+              ],
+              explain: "Đặt tính thẳng cột hàng đơn vị và hàng chục, nhớ cộng hoặc trừ phần nhớ sang hàng chục."
             }
           ]
         },
@@ -74,9 +97,9 @@ window.DAO_DATA.grades[2] = {
                 { left: "1 dm", right: "10 cm" },
                 { left: "1 m", right: "100 cm" },
                 { left: "1 km", right: "1000 m" },
-                { left: "1 m", right: "10 dm" }
+                { left: "2 m", right: "20 dm" }
               ],
-              explain: "Ghi nhớ bảng đổi đơn vị độ dài: 1m = 10dm = 100cm và 1km = 1000m."
+              explain: "Ghi nhớ bảng đổi đơn vị độ dài: 1m = 10dm = 100cm, 2m = 20dm và 1km = 1000m."
             },
             {
               type: "quick_math_play",
@@ -110,6 +133,14 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Đơn vị đo khối lượng là ki-lô-gam (kg), còn đo sức chứa chất lỏng là lít (l)."
+            },
+            {
+              type: "quick_math_play",
+              prompt: "Bao gạo thứ nhất cân nặng 25 kg, bao gạo thứ hai cân nặng 17 kg. Hỏi cả hai bao gạo cân nặng tất cả bao nhiêu ki-lô-gam?",
+              expression: "25 + 17 = ?",
+              answer: "42",
+              unit: "kg",
+              explain: "Tổng cân nặng hai bao gạo là: 25 + 17 = 42 kg!"
             }
           ]
         },
@@ -136,7 +167,7 @@ window.DAO_DATA.grades[2] = {
                 { left: "2 x 8", right: "16" },
                 { left: "14 : 2", right: "7" },
                 { left: "5 x 9", right: "45" },
-                { left: "35 : 5", right: "7" }
+                { left: "40 : 5", right: "8" }
               ],
               explain: "Thuộc lòng bảng nhân chia 2 và 5 giúp em tính toán siêu tốc!"
             },
@@ -154,6 +185,23 @@ window.DAO_DATA.grades[2] = {
                 { text: "489", bucket: "b" }
               ],
               explain: "So sánh số có ba chữ số từ hàng trăm trước: 7 trăm > 5 trăm > 4 trăm > 3 trăm."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Số gồm 4 trăm, 0 chục và 7 đơn vị được viết như thế nào?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🔢🧮✨",
+                caption: "Số có ba chữ số"
+              },
+              options: [
+                "470",
+                "407",
+                "704",
+                "4007"
+              ],
+              answer: 1,
+              explain: "4 trăm viết chữ số 4 ở hàng trăm, 0 chục viết 0 ở hàng chục, 7 đơn vị viết 7 ở hàng đơn vị: số 407."
             }
           ]
         },
@@ -188,6 +236,29 @@ window.DAO_DATA.grades[2] = {
               answer: "40",
               unit: "cm",
               explain: "Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng: 14 + 26 = 40 cm."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối mỗi hình phẳng với đặc điểm số cạnh tương ứng:",
+              pairs: [
+                {
+                  left: "Hình tam giác",
+                  right: "Có 3 cạnh"
+                },
+                {
+                  left: "Hình tứ giác",
+                  right: "Có 4 cạnh bất kỳ"
+                },
+                {
+                  left: "Hình chữ nhật",
+                  right: "Có 4 góc vuông và 2 cạnh dài bằng nhau"
+                },
+                {
+                  left: "Hình tròn",
+                  right: "Đường cong khép kín không có góc"
+                }
+              ],
+              explain: "Nhận biết đúng số cạnh và góc giúp em phân biệt nhanh tam giác, tứ giác, hình chữ nhật và hình tròn."
             }
           ]
         }
@@ -242,6 +313,23 @@ window.DAO_DATA.grades[2] = {
               answerOrder: ["Đàn chim", "hót", "líu lo", "trên", "cành cây."],
               joinWith: " ",
               explain: "\"Đàn chim hót líu lo trên cành cây.\" — Câu văn vừa có từ chỉ sự vật, vừa có từ chỉ hoạt động."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Trong câu: \"Đàn chim én chao liệng trên bầu trời mùa xuân.\", từ nào là từ chỉ hoạt động?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🐦🌤️🌸",
+                caption: "Từ chỉ hoạt động"
+              },
+              options: [
+                "đàn chim",
+                "chao liệng",
+                "bầu trời",
+                "mùa xuân"
+              ],
+              answer: 1,
+              explain: "\"Chao liệng\" là từ chỉ hoạt động bay lượn của đàn chim én; các từ còn lại là từ chỉ sự vật."
             }
           ]
         },
@@ -289,6 +377,29 @@ window.DAO_DATA.grades[2] = {
               answerOrder: ["Anh em", "như", "thể", "tay", "chân."],
               joinWith: " ",
               explain: "\"Anh em như thể tay chân\" khuyên anh chị em trong nhà phải luôn đoàn kết, gắn bó."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối các cặp từ trái nghĩa với nhau thật chính xác:",
+              pairs: [
+                {
+                  left: "siêng năng",
+                  right: "lười biếng"
+                },
+                {
+                  left: "ngăn nắp",
+                  right: "bừa bộn"
+                },
+                {
+                  left: "dũng cảm",
+                  right: "nhút nhát"
+                },
+                {
+                  left: "thật thà",
+                  right: "gian dối"
+                }
+              ],
+              explain: "Từ trái nghĩa là những từ có nghĩa đối lập nhau hoàn toàn."
             }
           ]
         },
@@ -332,6 +443,43 @@ window.DAO_DATA.grades[2] = {
               answerOrder: ["Cô Hoa", "là", "cô", "giáo", "chủ nhiệm", "lớp em."],
               joinWith: " ",
               explain: "\"Cô Hoa là cô giáo chủ nhiệm lớp em.\" thuộc mẫu câu Ai là gì? (có từ \"là\")."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các câu văn sau vào đúng nhóm mẫu câu: Ai là gì? hay Ai làm gì?",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Mẫu câu Ai là gì?",
+                  color: "#8B5CF6",
+                  emoji: "🏷️"
+                },
+                {
+                  id: "b",
+                  label: "Mẫu câu Ai làm gì?",
+                  color: "#10B981",
+                  emoji: "🏃"
+                }
+              ],
+              items: [
+                {
+                  text: "Chú công an là người giữ trật tự phố phường.",
+                  bucket: "a"
+                },
+                {
+                  text: "Hoa phượng là loài hoa của tuổi học trò.",
+                  bucket: "a"
+                },
+                {
+                  text: "Các bạn nhỏ đang tưới cây ngoài vườn trường.",
+                  bucket: "b"
+                },
+                {
+                  text: "Mẹ em nấu bữa tối rất thơm ngon.",
+                  bucket: "b"
+                }
+              ],
+              explain: "Câu \"Ai là gì?\" dùng để giới thiệu, nhận xét (có từ \"là\"); câu \"Ai làm gì?\" kể về hoạt động."
             }
           ]
         },
@@ -389,6 +537,23 @@ window.DAO_DATA.grades[2] = {
               answerOrder: ["Ngàn hoa", "nở", "rực rỡ", "trong", "nắng", "xuân."],
               joinWith: " ",
               explain: "\"Ngàn hoa nở rực rỡ trong nắng xuân.\" — Một câu văn thật đẹp khép lại năm học Lớp 2!"
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Đọc đoạn ngắn: \"Mùa thu về, bầu trời trong xanh cao vời vợi. Những chiếc lá bàng chuyển sang màu đỏ thắm.\" Lá bàng mùa thu có màu gì?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🍂🍁🌤️",
+                caption: "Đọc hiểu cảnh sắc mùa thu"
+              },
+              options: [
+                "Màu xanh non",
+                "Màu đỏ thắm",
+                "Màu tím biếc",
+                "Màu trắng tinh"
+              ],
+              answer: 1,
+              explain: "Câu văn thứ hai nêu rõ: \"Những chiếc lá bàng chuyển sang màu đỏ thắm.\""
             }
           ]
         }
@@ -459,6 +624,23 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Luôn kiểm tra hạn sử dụng trước khi ăn uống để bảo vệ sức khỏe."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Để phòng tránh ngộ độc khi sử dụng thuốc chữa bệnh ở gia đình, việc nào là đúng?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "💊🩺🏠",
+                caption: "An toàn sử dụng thuốc"
+              },
+              options: [
+                "Tự ý lấy thuốc màu đẹp ra uống khi thấy mệt",
+                "Chỉ uống thuốc đúng liều lượng khi có người lớn hoặc bác sĩ hướng dẫn",
+                "Uống chung đơn thuốc của người khác",
+                "Đựng nước rửa chén vào vỏ chai nước ngọt"
+              ],
+              answer: 1,
+              explain: "Trẻ em tuyệt đối không tự ý uống thuốc; phải bảo quản thuốc và hóa chất có nhãn rõ ràng, xa tầm tay trẻ nhỏ."
             }
           ]
         },
@@ -503,6 +685,25 @@ window.DAO_DATA.grades[2] = {
               options: ["Màu đỏ", "Màu vàng nhấp nháy", "Màu xanh lá", "Đi bất cứ lúc nào"],
               answer: 2,
               explain: "Chỉ qua đường khi đèn tín hiệu người đi bộ chuyển màu xanh và quan sát kỹ xe hai bên."
+            },
+            {
+              type: "word_builder",
+              prompt: "Ghép quy tắc an toàn bắt buộc khi đi thuyền hoặc phà qua sông:",
+              hint: "Luôn mặc áo phao và ngồi yên vị trí.",
+              tokens: [
+                "ngồi ngay ngắn",
+                "áo phao",
+                "và",
+                "Mặc đúng"
+              ],
+              answerOrder: [
+                "Mặc đúng",
+                "áo phao",
+                "và",
+                "ngồi ngay ngắn"
+              ],
+              joinWith: " ",
+              explain: "Khi đi giao thông đường thủy, hành khách phải mặc áo phao đúng cách và không đùa nghịch nghiêng ngả."
             }
           ]
         },
@@ -564,6 +765,23 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Không xả rác xuống ao, hồ, sông, biển là cách thiết thực để bảo vệ hệ sinh thái nước."
+            },
+            {
+              type: "quiz_visual",
+              prompt: "Việc làm nào góp phần bảo vệ môi trường sống của tôm, cá dưới sông hồ?",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "🐟🌿💧",
+                caption: "Bảo vệ nguồn nước sạch"
+              },
+              options: [
+                "Vứt rác thải nhựa xuống dòng sông",
+                "Không xả rác bừa bãi và tham gia giữ sạch bờ sông, ao hồ",
+                "Đổ nước thải chưa xử lý thẳng ra suối",
+                "Dùng hóa chất độc hại đánh bắt cá"
+              ],
+              answer: 1,
+              explain: "Giữ nguồn nước sạch sẽ giúp các loài thủy sinh phát triển khỏe mạnh và bảo vệ sức khỏe con người."
             }
           ]
         },
@@ -623,6 +841,43 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Mặc trang phục phù hợp theo mùa giúp bảo vệ cơ thể trước thay đổi của thời tiết."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Phân loại các đặc điểm thời tiết và trang phục theo Mùa hạ (nóng) hay Mùa đông (lạnh) ở miền Bắc:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Mùa hạ (nóng bức)",
+                  color: "#F59E0B",
+                  emoji: "🌻"
+                },
+                {
+                  id: "b",
+                  label: "Mùa đông (giá rét)",
+                  color: "#0284C7",
+                  emoji: "🧣"
+                }
+              ],
+              items: [
+                {
+                  text: "Ve sầu kêu râm ran, hoa phượng nở đỏ",
+                  bucket: "a"
+                },
+                {
+                  text: "Mặc quần áo mỏng nhẹ, uống nhiều nước mát",
+                  bucket: "a"
+                },
+                {
+                  text: "Gió mùa đông bắc thổi lạnh buốt",
+                  bucket: "b"
+                },
+                {
+                  text: "Đội mũ len, đi tất ấm khi ra ngoài",
+                  bucket: "b"
+                }
+              ],
+              explain: "Mỗi mùa có đặc điểm thời tiết riêng, ta cần ăn mặc và sinh hoạt phù hợp để bảo vệ sức khỏe."
             }
           ]
         }
@@ -868,6 +1123,29 @@ window.DAO_DATA.grades[2] = {
               ],
               answer: 0,
               explain: "Giữ trật tự và tuân thủ nội quy tại nơi công cộng là nét đẹp của học sinh thanh lịch."
+            },
+            {
+              type: "drag_match",
+              prompt: "Nối tình huống khó khăn với người lớn đáng tin cậy em nên tìm để nhờ hỗ trợ:",
+              pairs: [
+                {
+                  left: "Bị đau bụng trong giờ học",
+                  right: "Cô giáo và nhân viên y tế trường"
+                },
+                {
+                  left: "Đi lạc ở trung tâm thương mại",
+                  right: "Chú bảo vệ hoặc nhân viên quầy thông tin"
+                },
+                {
+                  left: "Gặp sự cố điện tại nhà",
+                  right: "Bố mẹ hoặc ông bà ở nhà"
+                },
+                {
+                  left: "Thấy bạn bị bắt nạt ngoài sân",
+                  right: "Thầy cô tổng phụ trách hoặc giáo viên trực"
+                }
+              ],
+              explain: "Biết tìm đúng người tin cậy để xin giúp đỡ là kỹ năng tự bảo vệ rất quan trọng của học sinh lớp 2."
             }
           ]
         }
@@ -1378,6 +1656,43 @@ window.DAO_DATA.grades[2] = {
               answer: "75",
               unit: "nghìn đồng",
               explain: "50 + 25 = 75 nghìn đồng! Số tiền tiết kiệm đang lớn lên từng ngày rồi."
+            },
+            {
+              type: "sort_baskets",
+              prompt: "Tập chi tiêu thông minh: Phân loại thứ Cần thiết phải mua và thứ Chỉ muốn mua thêm:",
+              baskets: [
+                {
+                  id: "a",
+                  label: "Cần thiết cho học tập",
+                  color: "#10B981",
+                  emoji: "📚"
+                },
+                {
+                  id: "b",
+                  label: "Mong muốn giải trí thêm",
+                  color: "#EC4899",
+                  emoji: "🪀"
+                }
+              ],
+              items: [
+                {
+                  text: "Vở ô li mới khi đã viết hết vở cũ",
+                  bucket: "a"
+                },
+                {
+                  text: "Bút chì và cục tẩy bị mất",
+                  bucket: "a"
+                },
+                {
+                  text: "Bộ đồ chơi robot mới dù ở nhà đã có",
+                  bucket: "b"
+                },
+                {
+                  text: "Thanh kẹo màu sắc sặc sỡ",
+                  bucket: "b"
+                }
+              ],
+              explain: "Ưu tiên mua đồ dùng cần thiết trước rồi mới cân nhắc sở thích giúp em biết tiết kiệm thông minh."
             }
           ]
         },
@@ -1608,6 +1923,44 @@ window.DAO_DATA.grades[2] = {
               answerOrder: ["There", "are", "fourteen", "notebooks."],
               joinWith: " ",
               explain: "\"There are fourteen notebooks.\" nghĩa là \"Có 14 quyển vở\"."
+            },
+            {
+              type: "sort_baskets",
+              lang: "en",
+              prompt: "Phân loại các số đếm tiếng Anh: Từ 11 đến 15 hay Từ 16 đến 20?",
+              baskets: [
+                {
+                  id: "a",
+                  label: "11 – 15",
+                  color: "#0EA5E9",
+                  emoji: "🔢"
+                },
+                {
+                  id: "b",
+                  label: "16 – 20",
+                  color: "#8B5CF6",
+                  emoji: "🎯"
+                }
+              ],
+              items: [
+                {
+                  text: "eleven (11)",
+                  bucket: "a"
+                },
+                {
+                  text: "fourteen (14)",
+                  bucket: "a"
+                },
+                {
+                  text: "seventeen (17)",
+                  bucket: "b"
+                },
+                {
+                  text: "twenty (20)",
+                  bucket: "b"
+                }
+              ],
+              explain: "11–15 gồm eleven, twelve, thirteen, fourteen, fifteen; 16–20 gồm sixteen, seventeen, eighteen, nineteen, twenty."
             }
           ]
         },
@@ -1672,6 +2025,28 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Dùng \"Yes, please!\" khi đồng ý nhận lời mời và \"No, thanks!\" khi từ chối lịch sự."
+            },
+            {
+              type: "word_builder",
+              lang: "en",
+              prompt: "Sắp xếp các từ tiếng Anh thành câu: \"Tôi thích sữa và bánh mì.\"",
+              hint: "Bắt đầu bằng chủ ngữ \"I\".",
+              tokens: [
+                "bread.",
+                "and",
+                "like",
+                "I",
+                "milk"
+              ],
+              answerOrder: [
+                "I",
+                "like",
+                "milk",
+                "and",
+                "bread."
+              ],
+              joinWith: " ",
+              explain: "Câu hoàn chỉnh là: \"I like milk and bread.\" (Tôi thích sữa và bánh mì.)"
             }
           ]
         },
@@ -1716,6 +2091,32 @@ window.DAO_DATA.grades[2] = {
               options: ["Shirt", "Shoes", "Hat", "Dress"],
               answer: 1,
               explain: "\"Shoes\" nghĩa là đôi giày! (Shirt: áo sơ mi, Hat: mũ, Dress: váy)."
+            },
+            {
+              type: "story_choice",
+              lang: "en",
+              prompt: "Hôm nay trời mưa to: \"It is rainy today!\". Sóc Nâu nên mang theo món đồ nào khi ra ngoài?",
+              sceneEmoji: "🌧️",
+              character: "Sóc Nâu",
+              story: "Looking out of the window, Sóc Nâu sees heavy rain falling down.",
+              choices: [
+                {
+                  text: "Wear a raincoat and carry an umbrella.",
+                  correct: true,
+                  outcome: "Great choice! A raincoat (áo mưa) and an umbrella (cái ô) keep you dry."
+                },
+                {
+                  text: "Wear sunglasses and shorts only.",
+                  correct: false,
+                  outcome: "Sunglasses are for sunny days, not heavy rain!"
+                },
+                {
+                  text: "Run outside without shoes or coat.",
+                  correct: false,
+                  outcome: "You will get wet and catch a cold!"
+                }
+              ],
+              explain: "Khi trời mưa (rainy), ta cần mặc áo mưa (raincoat) hoặc che ô (umbrella)."
             }
           ]
         },
@@ -1777,6 +2178,25 @@ window.DAO_DATA.grades[2] = {
                 }
               ],
               explain: "Happy (vui), Sad (buồn), Sleepy (buồn ngủ), Hungry (đói bụng) là những từ chỉ cảm xúc quen thuộc."
+            },
+            {
+              type: "quiz_visual",
+              lang: "en",
+              prompt: "Sau khi chạy chơi rất khát nước, em nói cảm giác của mình bằng từ tiếng Anh nào?",
+              speech: "I am thirsty!",
+              visual: {
+                kind: "emoji_scene",
+                emojis: "💧🥤🏃",
+                caption: "Feelings"
+              },
+              options: [
+                "happy",
+                "thirsty",
+                "sleepy",
+                "cold"
+              ],
+              answer: 1,
+              explain: "\"Thirsty\" nghĩa là khát nước; \"happy\" là vui vẻ; \"sleepy\" là buồn ngủ; \"cold\" là lạnh."
             }
           ]
         }
