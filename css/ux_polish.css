@@ -297,9 +297,12 @@ body:has(.welcome-screen){
 .grade-jump{margin:24px 0}
 .subject-card{padding:0 15px 14px;border-radius:23px;gap:6px;--scenery:url("../assets/scenes/scene_nature_science.jpg")}
 [data-open-subject="toan"]{--scenery:url("../assets/scenes/scene_math.jpg")}
-:is([data-open-subject="tieng_anh"],[data-open-subject="tieng_viet"]){--scenery:url("../assets/scenes/scene_language.jpg")}
+[data-open-subject="tieng_viet"]{--scenery:url("../assets/scenes/scene_language.jpg")}
+[data-open-subject="tieng_anh"]{--scenery:url("../assets/scenes/scene_english.jpg")}
 :is([data-open-subject="nghe_thuat"],[data-open-subject="tin_hoc_cong_nghe"]){--scenery:url("../assets/scenes/scene_tech_art.jpg")}
-:is([data-open-subject="dao_duc"],[data-open-subject="hdtn"],[data-open-subject="the_chat"]){--scenery:url("../assets/scenes/scene_life_ethics.jpg")}
+[data-open-subject="dao_duc"]{--scenery:url("../assets/scenes/scene_ethics.jpg")}
+[data-open-subject="the_chat"]{--scenery:url("../assets/scenes/scene_pe.jpg")}
+[data-open-subject="hdtn"]{--scenery:url("../assets/scenes/scene_experience.jpg")}
 .subject-card-head{background:var(--scenery) center/cover,var(--sub-color);margin:0 -15px 6px;padding:10px 12px;min-height:100px;border-radius:20px 20px 0 0}
 .subject-icon-box{align-self:end;background:white;border-radius:18px;padding:4px;box-shadow:0 4px var(--sub-color);display:flex;transform:rotate(-6deg)}
 .subject-name{font-size:1.35rem}

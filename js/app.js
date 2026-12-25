@@ -559,11 +559,23 @@ var probes = [
       personalEntry() +
       '<div class="welcome-placement-cta">' +
       '<button type="button" class="btn btn-accent btn-large" id="btn-start-placement">🧭 Xếp lớp nhanh · 5 câu</button>' +
+      '<div class="welcome-report-row">' +
+      '<button type="button" class="btn-report-pill" id="btn-open-parent-report">📊 Báo cáo tiến độ 5 chặng</button>' +
+      '<a class="btn-report-pill" href="./missions/" style="text-decoration:none;">🚀 60 Nhiệm vụ lớp 2</a>' +
+      "</div>" +
       '<div class="welcome-or">Em đang học lớp mấy?</div>' +
       "</div>" +
       '<div class="welcome-grade-grid">' + gradeCards + "</div>" +
       "</div>" +
       "</section>";
+
+    var reportBtn = document.getElementById("btn-open-parent-report");
+    if (reportBtn) {
+      reportBtn.onclick = function () {
+        window.DaoAudio.playClick();
+        if (window.DaoParentReport) window.DaoParentReport.openModal();
+      };
+    }
 
     var nameInput = document.getElementById("input-child-name");
     var placementBtn = document.getElementById("btn-start-placement");
@@ -1777,6 +1789,7 @@ var probes = [
       "</div>" +
       "</div>" +
       "</div>" +
+      '<div class="parent-panel" style="margin-top:20px;" id="parent-report-mount"></div>' +
       '<div class="parent-panel" style="margin-top:20px;">' +
       "<h2>💾 Sao lưu &amp; Khôi phục tiến độ 1 chạm</h2>" +
       '<p class="setting-desc">Dữ liệu học tập tự động lưu trên thiết bị này. Phụ huynh có thể sao chép mã dưới đây để chuyển sang máy tính hoặc điện thoại khác.</p>' +
@@ -1800,6 +1813,10 @@ var probes = [
       "</div>" +
       "</div>" +
       "</section>";
+
+    if (window.DaoParentReport) {
+      window.DaoParentReport.mount(document.getElementById("parent-report-mount"), { compact: false });
+    }
 
     main.querySelectorAll("[data-parent-grade]").forEach(function (btn) {
       btn.onclick = function () {

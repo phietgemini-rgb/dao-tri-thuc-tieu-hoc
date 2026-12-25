@@ -1268,9 +1268,13 @@
   function getSubjectSceneImage(subjectId) {
     var s = String(subjectId || "").toLowerCase();
     if (s === "toan") return "./assets/scenes/scene_math.jpg";
-    if (s === "tieng_viet" || s === "tieng_anh") return "./assets/scenes/scene_language.jpg";
+    if (s === "tieng_viet") return "./assets/scenes/scene_language.jpg";
+    if (s === "tieng_anh") return "./assets/scenes/scene_english.jpg";
     if (s === "tnxh" || s === "khoa_hoc" || s === "lich_su_dia_li") return "./assets/scenes/scene_nature_science.jpg";
     if (s === "tin_hoc_cong_nghe" || s === "nghe_thuat") return "./assets/scenes/scene_tech_art.jpg";
+    if (s === "dao_duc") return "./assets/scenes/scene_ethics.jpg";
+    if (s === "the_chat") return "./assets/scenes/scene_pe.jpg";
+    if (s === "hdtn") return "./assets/scenes/scene_experience.jpg";
     return "./assets/scenes/scene_life_ethics.jpg";
   }
 

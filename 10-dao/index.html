@@ -2448,7 +2448,7 @@ function choose(i){
  renderStage(activeStage);
  add(foot,'‹ Các đảo',()=>{})
  if(i<10&&i!==6&&i!==7)add(foot,i===0?'Chơi 9 chuyến cứu hộ':'Chơi bản đầu',()=>openGame(i))
- foot.append(Family.btn(i>=10?'map':i,'🔊 Cách chơi'));panel.classList.toggle('dense',nums.length>6);panel.showModal();
+ foot.append(Family.btn(i>=10?'island_'+i:i,'🔊 Cách chơi'));panel.classList.toggle('dense',nums.length>6);panel.showModal();
  if(main.firstChild)main.firstChild.focus();
 }
 onkeydown=e=>{

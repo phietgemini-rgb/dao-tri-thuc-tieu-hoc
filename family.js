@@ -75,7 +75,7 @@
   if(trigger){trigger.textContent=trigger.dataset.title;trigger.classList.remove('busy');trigger=null}
   window.DaoSound?.setDucking(false,false)
  }
- function play(k,b){if(k===10)k='map';
+ function play(k,b){
   const same=trigger===b;stop();window.DaoAudio?.stopSpeech()
   if(same)return
   trigger=b;b.dataset.title=b.textContent;b.classList.add('busy');b.textContent='■ Dừng'
